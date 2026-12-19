@@ -1,0 +1,41 @@
+# Melete — ChatGPT-Desktop-Plugin (MCP App)
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+**Melete** hilft dir, einen ausdrücklich gewählten Gesprächsausschnitt in vier Bereichen (**Mensch → KI**, **KI → Mensch**, **Mit der Welt**, **Du selbst**) auszuwerten und ein kleines, prüfbares Experiment für das nächste Mal festzuhalten.
+
+> **GitHub · v0.1.0 · Vorschau**
+
+## Zielplattformen & Prüfstatus
+
+Gedacht für **ChatGPT Desktop (Work)** und **Codex** über `.agents/plugins/marketplace.json` (`melete-desktop` → `./plugins/melete`).
+
+- **Lokal geprüft:** Node.js MCP-Stdio-Server (keine Laufzeitabhängigkeiten), MCP-App-UI im Chrome-iframe (9 Sprachen, 8 Kulturen, Hell/Dunkel, 320–1280px) sowie lokaler PNG-/Offline-HTML-Export ausschließlich für öffentliche Karten (`H / A / S`).
+- **Offen auf realen Clients:** Echte Installation, Global-/Thread-Einstieg und Live-Modellaufrufe in ChatGPT Work und Codex.
+
+## Voraussetzungen & lokale Installation
+
+- **Node.js** (v22+ empfohlen; getestet mit Node.js 24), keine externen Laufzeitpakete.
+
+**Codex CLI** (0.178.0-alpha.5)
+
+```sh
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.1.0
+codex plugin add melete@melete-desktop
+```
+
+`Open Melete` · `open_melete` · `ui://melete/review-0.1.0.html`
+
+## Nutzung, lokaler Speicher & Deinstallation
+
+1. **Melete** öffnen und im aktuellen Chat das zu prüfende Material ausdrücklich auswählen. Es werden keine lokalen Chat-Logs gelesen und kein Modell automatisch gewechselt; es läuft stets das aktuelle Host-Modell.
+2. Berichte liegen in `~/.melete/chatgpt/reviews/`, exportierte PNG/HTML-Dateien in `~/.melete/chatgpt/exports/` (Rechte `0600`). Exporte schließen `I` (Du selbst), Quellen, Zusammenfassung, Experiment und Rohchats aus.
+3. Zum Löschen **Einstellungen → Plugin-Aufzeichnungen löschen** bestätigen; für vollständige Entfernung zusätzlich `~/.melete/chatgpt/` löschen und **Melete** in den Plugin-Einstellungen entfernen.
+
+## Lizenz
+
+Code: Apache-2.0 · Dokumentation & Raster: CC-BY-4.0
+
+## Wähle dein Melete
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) · [Melete Desktop](https://github.com/yancanny/chatgpt-plugin-melete)

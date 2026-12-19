@@ -1,0 +1,41 @@
+# Melete — десктоп-плагин для ChatGPT (MCP App)
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+
+**Melete** помогает разобрать явно выбранный вами фрагмент диалога по четырём направлениям (**Вы → ИИ**, **ИИ → Вы**, **С миром**, **Вы сами**) и выбрать один небольшой проверяемый эксперимент на следующий раз.
+
+> **GitHub · v0.1.0 · Предварительная версия**
+
+## Целевые клиенты и статус проверки
+
+Предназначено для **ChatGPT Desktop (Work)** и **Codex** через `.agents/plugins/marketplace.json` (`melete-desktop` → `./plugins/melete`).
+
+- **Проверено локально:** MCP stdio-сервер на Node.js (без сторонних зависимостей), UI MCP App в Chrome iframe (9 языков, 8 цивилизаций, светлая/тёмная тема, 320–1280px), локальный экспорт PNG и офлайн-HTML только с публичными карточками (`H / A / S`).
+- **Ожидает проверки в реальных клиентах:** живая установка, глобальный/тредовый вход и работа с моделью в десктопных ChatGPT Work и Codex.
+
+## Требования и локальная установка
+
+- **Node.js** (рекомендуется v22+; проверено на Node.js 24). Нулевые runtime-зависимости.
+
+**Codex CLI** (0.178.0-alpha.5)
+
+```sh
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.1.0
+codex plugin add melete@melete-desktop
+```
+
+`Open Melete` · `open_melete` · `ui://melete/review-0.1.0.html`
+
+## Первое использование, хранение и удаление
+
+1. Откройте **Melete** и явно выберите материал в текущей беседе. Плагин не читает локальные чаты на диске и не переключает модель автоматически — работает текущая модель хоста.
+2. Отчёты сохраняются в `~/.melete/chatgpt/reviews/`, экспорт PNG/HTML — в `~/.melete/chatgpt/exports/` (права `0600`). В экспорт не попадают раздел `I` («Вы сами»), первоисточники, итог, эксперимент и исходные сообщения.
+3. Очистка — через **Настройки → Очистить записи плагина** с подтверждением. Для полного удаления также удалите `~/.melete/chatgpt/` и отключите **Melete** в настройках плагинов.
+
+## Лицензия
+
+Код: Apache-2.0 · Документация и методика: CC-BY-4.0
+
+## Выберите свой Melete
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) · [Melete Desktop](https://github.com/yancanny/chatgpt-plugin-melete)
