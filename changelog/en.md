@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026.12.20
+
+- Added Free reflection as a sibling page after Self-observation, generated in the same single run by the AI you chose from selected redacted material with an optional grounded profile card; on by default and toggleable in More → Advanced, leaving no blank page when off or empty.
+- Updated PNG and offline HTML exports: localized "Me and AI…" headline with original timezone date (preserved on re-export), Free reflection first (up to 4 PNG pages without padding or mid-word truncation) followed by public cards, and a single localized melete-skill footer at the bottom (linked to GitHub in HTML).
+- Exports include the full Free reflection by default. Turn off the privacy option to export public observations and a Free reflection drawn from public cards. HTML also includes Self-observation by default.
+- Switched code license from Apache-2.0 to MITNC-1.0 (custom source-available license); Lens and docs remain CC BY 4.0, and prior Apache-2.0 releases keep their original authorization.
+
 ## 0.1.0 — 2026.12.20
 
 - GitHub preview (`0.1.0`) of the Melete desktop plugin & MCP App targeting ChatGPT Work and Codex.

@@ -165,12 +165,23 @@ try {
   await q('.mel-banner.is-ok').waitFor({timeout: 3000})
   assert.ok(prompts[0].includes('synthetic intention check'))
 
-  // 7. Save rich synthetic multi-page report (sentinel per domain, emoji, Japanese, German, unspaced long word, XSS attempt)
+  // 7. Save rich synthetic multi-page report (sentinel per domain, emoji, Japanese, German, unspaced long word, XSS attempt, plus Free Review)
   const longToken = 'Donaudampfschifffahrtsgesellschaftskapitaensmuetzenabzeichen_UNSPACED_SUPERLONGWORD_0123456789'
   const bigReport = {
     title: 'SENTINEL_SUMMARY_TITLE',
     summary: 'SENTINEL_SUMMARY_TEXT\n\nSecond paragraph of summary.',
     experiment: 'SENTINEL_EXPERIMENT_TEXT: Try checking one step earlier.',
+    rangeKind: 'year',
+    year: 2026,
+    freeReview: {
+      title: 'FREE_SENTINEL_TITLE',
+      subtitle: 'FREE_SENTINEL_SUBTITLE',
+      blocks: [
+        { type: 'prose', text: 'FREE_SENTINEL_BODY: Written independently from the selected material without private notes.' },
+        { type: 'unsupported-future-widget', text: 'FREE_FALLBACK_TEXT: Unknown layouts fall back safely to prose.' }
+      ],
+      profileCard: { heading: 'FREE_CARD_HEAD', items: [{ label: 'Habit', text: 'Verify before shipping.' }] }
+    },
     cards: [
       {
         domain: 'H',
@@ -227,24 +238,46 @@ try {
   assert.equal(await q('.mel-detail img').count(), 0, 'XSS img must not render')
   await shot('07-review-card-expanded')
 
-  // Switch across all 4 domains (H, A, S, I)
+  // Switch across all 5 domains (H, A, S, I, F)
+  assert.equal(await q('.mel-dom').count(), 5, 'Expected 5 domain tabs including Free reflection F')
   for (let i = 0; i < 4; i++) {
     await q('.mel-dom').nth(i).click()
     await q('.mel-observation').first().waitFor({timeout: 3000})
   }
+  await q('.mel-dom').nth(4).click()
+  await q('[data-melete-free-page="true"]').waitFor({timeout: 3000})
+  const freeText = await q('[data-melete-free-page="true"]').innerText()
+  assert.ok(freeText.includes('FREE_SENTINEL_TITLE') && freeText.includes('FREE_FALLBACK_TEXT'))
   await q('.mel-dom').nth(0).click()
 
-  // 8. Export error + Retry + Real HTML & Multi-page PNG export!
+  // 8. Export error + Retry + Real HTML (default includeSelf=true & explicit public includeSelf=false) & Multi-page PNG export!
   hostRejectMode = 'export'
   await click('[data-export-format="html"]')
   await q('.mel-export-card .mel-banner.is-err').waitFor({timeout: 3000})
   hostRejectMode = ''
   await click('.mel-export-card .mel-banner.is-err .mel-btn')
   await q('.mel-export-card .mel-banner.is-ok').waitFor({timeout: 5000})
+  const defaultHtmlFiles = await q('.mel-export-files li').allInnerTexts()
+  assert.equal(defaultHtmlFiles.length, 1)
+  const defaultHtmlPath = join(home, '.melete', 'chatgpt', 'exports', defaultHtmlFiles[0])
+  const defaultHtml = readFileSync(defaultHtmlPath, 'utf8')
+  assert.ok(defaultHtml.includes('I_PRIVATE_TITLE_MUST_NOT_EXPORT'), 'default HTML export (includeSelf=true) keeps authorized I card')
+  for (const leak of ['H_SOURCE_SECRET', 'A_SOURCE_SECRET', 'S_SOURCE_SECRET', 'SENTINEL_SUMMARY_TITLE', 'SENTINEL_SUMMARY_TEXT', 'SENTINEL_EXPERIMENT_TEXT', '<img']) {
+    assert.ok(!defaultHtml.includes(leak), 'default HTML export leaked: ' + leak)
+  }
+
+  // Uncheck includeSelf checkbox -> explicit public HTML export excludes I and keeps derived public free section
+  await q('[data-export-include-self="1"]').uncheck()
+  await click('[data-export-format="html"]')
+  await frame.waitForFunction((prev) => {
+    const li = document.querySelector('.mel-export-files li')
+    return li && li.textContent !== prev
+  }, defaultHtmlFiles[0], {timeout: 5000})
   const htmlFiles = await q('.mel-export-files li').allInnerTexts()
   assert.equal(htmlFiles.length, 1)
   const htmlExportPath = join(home, '.melete', 'chatgpt', 'exports', htmlFiles[0])
   const exportedHtml = readFileSync(htmlExportPath, 'utf8')
+  assert.ok(exportedHtml.includes('id="domain-F"'), 'public HTML export must include derived public free section')
   for (const ok of ['H_SENTINEL_TITLE', 'H_EVENT_UNIQUE_ONCE', 'H_TAIL_END_OK', 'A_SENTINEL_TITLE', 'A_TAIL_END_OK', 'S_SENTINEL_TITLE', 'S_TAIL_END_OK', 'H2_TAIL_END_OK', longToken]) {
     assert.ok(exportedHtml.includes(ok), 'HTML export missing: ' + ok)
   }
@@ -267,8 +300,27 @@ try {
   await htmlPage.close()
 
   // Export real multi-page PNG via UI button!
+  await frame.evaluate(() => {
+    const draw=CanvasRenderingContext2D.prototype.fillText
+    window.auditPngText=[]
+    CanvasRenderingContext2D.prototype.fillText=function(text,...args){
+      window.auditPngText.push(String(text))
+      return draw.call(this,text,...args)
+    }
+  })
   await click('[data-export-format="png"]')
   await q('.mel-export-card .mel-banner.is-ok').waitFor({timeout: 10000})
+  const publicPngText=await frame.evaluate(()=>window.auditPngText.join('\n'))
+  assert.ok(!publicPngText.includes('FREE_SENTINEL_TITLE'))
+  assert.ok(!publicPngText.includes('I_PRIVATE_TITLE_MUST_NOT_EXPORT'))
+
+  await q('[data-export-include-self="1"]').check()
+  await frame.evaluate(()=>{window.auditPngText=[]})
+  await click('[data-export-format="png"]')
+  await q('.mel-export-card .mel-banner.is-ok').waitFor({timeout: 10000})
+  const fullPngText=await frame.evaluate(()=>window.auditPngText.join('\n'))
+  assert.ok(fullPngText.includes('FREE_SENTINEL_TITLE'),'default PNG keeps the full Free reflection')
+  assert.ok(!fullPngText.includes('I_PRIVATE_TITLE_MUST_NOT_EXPORT'))
   const pngFiles = await q('.mel-export-files li').allInnerTexts()
   assert.ok(pngFiles.length >= 2, 'Expected multi-page PNG (>=2 pages), got ' + pngFiles.length)
   for (let i = 0; i < pngFiles.length; i++) {

@@ -1,4 +1,5 @@
 import {exportReport} from './export.mjs'
+import {buildCoverMeta, formatDateInTimeZone, normalizeFreeReview, yearInTimeZone} from './free-review.mjs'
 import {createInterface} from 'node:readline'
 import {readFileSync, mkdirSync, readdirSync, lstatSync, writeFileSync, renameSync, unlinkSync} from 'node:fs'
 import {join,basename} from 'node:path'
@@ -13,29 +14,72 @@ const entrypoints = [{type:'global'},{type:'thread'}]
 const panel = {ui:{resourceUri:uri,entrypoints},'openai/ui':{entrypoints},'openai/outputTemplate':uri}
 const folder = join(homedir(),'.melete','chatgpt','reviews')
 const string = maxLength => ({type:'string',minLength:1,maxLength})
-const object = properties => ({type:'object',properties,required:Object.keys(properties),additionalProperties:false})
+const integer = (minimum,maximum) => ({type:'integer',minimum,maximum})
+const object = (properties,optional={}) => ({
+  type:'object',
+  properties:{...properties,...optional},
+  required:Object.keys(properties),
+  additionalProperties:false
+})
+const freeReviewSchema = {
+  description:'Optional Free Review written freely from the user-selected redacted material (never include private I items, secrets, or identifiers). Contains blocks (prose/heading/quote/callout/list/pair/timeline/divider with optional priority 1-3) or body, optional shareBlocks for 4-page export, and an optional grounded profileCard. Omit if the user opted out.',
+  anyOf:[{type:'object',additionalProperties:true},{type:'null'}]
+}
+const rangeMetaOptional = {
+  rangeKind:{type:'string',enum:['year','month','days','custom','all']},
+  year:integer(2000,2100),
+  month:integer(1,12),
+  days:integer(1,3660),
+  range:string(120),
+  timezone:string(80)
+}
+const storedMetaOptional = {
+  ...rangeMetaOptional,
+  createdDateLocal:string(20),
+  createdYearLocal:integer(2000,2100),
+  coverDate:string(80),
+  freeReview:freeReviewSchema
+}
 const card = object({domain:{type:'string',enum:['H','A','S','I']},title:string(180),eventTitle:string(350),body:string(2000),source:string(500)})
 const storedCard = object({domain:{type:'string',enum:['H','A','S','I']},title:string(180),eventTitle:string(350),body:string(2352),source:string(500)})
-const report = object({title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:card},experiment:string(600)})
-const storedReport = object({title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:storedCard},experiment:string(600)})
+const report = object(
+  {title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:card},experiment:string(600)},
+  {...rangeMetaOptional,freeReview:freeReviewSchema}
+)
+const storedReport = object(
+  {title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:storedCard},experiment:string(600)},
+  storedMetaOptional
+)
 const annotations = readOnlyHint => ({readOnlyHint,destructiveHint:false,openWorldHint:false})
 const tools = [
  {name:'open_melete',title:'Melete',description:'Open the Melete review page. No access to chat history.',inputSchema:object({}),annotations:annotations(true),_meta:panel},
- {name:'save_review',description:'Save one de-identified review locally only on explicit request. Use only user-selected evidence. H = human collaboration, A = AI performance, S = social impact, I = self-observation. Each title is a judgment. eventTitle describes the event. body explains it. source identifies a turn and a short redacted excerpt. Omit unsupported domains. Include one testable experiment.',inputSchema:report,annotations:annotations(false)},
+ {name:'save_review',description:'Save one de-identified review locally only on explicit request. Use only user-selected evidence. H = human collaboration, A = AI performance, S = social impact, I = self-observation. Each title is a judgment. eventTitle describes the event. body explains it. source identifies a turn and a short redacted excerpt. Omit unsupported domains. Include one testable experiment. Unless the user opted out, also include freeReview (free prose blocks + optional grounded profileCard, strictly de-identified without private I items) in the same single call.',inputSchema:report,annotations:annotations(false)},
  {name:'review_list',description:'Show local reports in the Melete page.',inputSchema:object({}),annotations:annotations(true),_meta:{ui:{visibility:['app']}}},
- {name:'review_export',description:'Save public observations to local files from the app.',inputSchema:object({id:string(36),format:{type:'string',enum:['png','html']},lang:string(2),labels:object({H:string(120),A:string(120),S:string(120)}),images:{type:'array',minItems:0,maxItems:32,items:string(5000000)}}),annotations:annotations(false),_meta:{ui:{visibility:['app']}}},
+ {name:'review_export',description:'Save observations to local files from the app. HTML defaults to includeSelf=true (includes authorized I observations without raw sources); includeSelf=false writes public HTML. PNG files are rendered in the app without I cards, with Free reflection selected using the app’s privacy option.',inputSchema:object({id:string(36),format:{type:'string',enum:['png','html']},lang:string(2),labels:object({H:string(120),A:string(120),S:string(120)},{I:string(120)}),images:{type:'array',minItems:0,maxItems:32,items:string(5000000)}},{includeSelf:{type:'boolean'}}),annotations:annotations(false),_meta:{ui:{visibility:['app']}}},
  {name:'review_clear',description:'Delete local Melete desktop reports only after confirmation in Settings.',inputSchema:object({confirmed:{type:'boolean',enum:[true]},ids:{type:'array',minItems:1,maxItems:100000,items:string(36)}}),annotations:{...annotations(false),destructiveHint:true},_meta:{ui:{visibility:['app']}}}
 ]
 
 function validate(schema,x){
+ if(schema.anyOf) return
  if(schema.enum && !schema.enum.includes(x)) throw Error()
  if(schema.type==='object'){
-   if(!x || typeof x!=='object' || Array.isArray(x) || Object.keys(x).length!==schema.required.length) throw Error()
-   for(const k of schema.required)validate(schema.properties[k],x[k])
+   if(!x || typeof x!=='object' || Array.isArray(x)) throw Error()
+   if(schema.additionalProperties===false){
+     const keys=Object.keys(x)
+     for(const k of keys){
+       if(!Object.hasOwn(schema.properties,k)) throw Error()
+     }
+     for(const k of (schema.required||[])){
+       if(!Object.hasOwn(x,k)) throw Error()
+     }
+     for(const k of keys) validate(schema.properties[k],x[k])
+   }
  } else if(schema.type==='array'){
    if(!Array.isArray(x)||x.length<schema.minItems||x.length>schema.maxItems)throw Error()
    x.forEach(v=>validate(schema.items,v))
  } else if(schema.type==='string' && (typeof x!=='string'||!x.trim()||x.length>schema.maxLength))throw Error()
+ else if(schema.type==='integer' && (!Number.isInteger(x)||x<schema.minimum||x>schema.maximum))throw Error()
+ else if(schema.type==='boolean' && typeof x!=='boolean')throw Error()
 }
 function files(){
  mkdirSync(folder,{recursive:true,mode:0o700})
@@ -44,7 +88,8 @@ function files(){
 }
 function save(data){
  validate(report,data)
- for(const c of data.cards){
+ const next={...data,cards:data.cards.map(c=>({...c}))}
+ for(const c of next.cards){
    c.eventTitle=c.eventTitle.trim()
    if(c.title.trim()===c.eventTitle||/[\r\n]/.test(c.eventTitle)) throw Error()
    const analysis=c.body.trim()
@@ -52,10 +97,47 @@ function save(data){
    if(!rest)throw Error()
    c.body=c.eventTitle+'\n\n'+rest
  }
+ if(Object.hasOwn(next,'freeReview')){
+   let normalized=null
+   try{
+     const rawSize=JSON.stringify(next.freeReview??null).length
+     if(rawSize<=40000) normalized=normalizeFreeReview(next.freeReview)
+   }catch{
+     normalized=null
+   }
+   if(normalized) next.freeReview=normalized
+   else delete next.freeReview
+ }
  files()
  const id=randomUUID()
+ const now=new Date()
+ const date=now.toISOString()
+ let timezone=typeof next.timezone==='string'&&next.timezone.trim()?next.timezone.trim():''
+ if(!timezone){
+   try{timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch{timezone='UTC'}
+ }
+ const createdDateLocal=formatDateInTimeZone(now,timezone)
+ const createdYearLocal=yearInTimeZone(now,timezone)||now.getFullYear()
+ const cover=buildCoverMeta({
+   date,
+   range:next.range,
+   rangeKind:next.rangeKind,
+   year:next.year,
+   month:next.month,
+   days:next.days,
+   meta:{createdAt:date,timezone,createdDateLocal,createdYearLocal,rangeKind:next.rangeKind,year:next.year,month:next.month,days:next.days,range:next.range}
+ },'en')
+ const record={
+   ...next,
+   id,
+   date,
+   timezone,
+   ...(createdDateLocal?{createdDateLocal}:{}),
+   ...(Number.isInteger(createdYearLocal)?{createdYearLocal}:{}),
+   ...(cover.subtitleDate?{coverDate:cover.subtitleDate}:{})
+ }
  const target=join(folder,'melete-'+id+'.json')
- writeFileSync(target+'.tmp',JSON.stringify({...data,id,date:new Date().toISOString()}),{mode:0o600,flag:'wx'})
+ writeFileSync(target+'.tmp',JSON.stringify(record),{mode:0o600,flag:'wx'})
  renameSync(target+'.tmp',target)
  return id
 }
@@ -67,7 +149,14 @@ function reports(){
      const {id,date,...r}=JSON.parse(readFileSync(f,'utf8'))
      if(typeof date!=='string'||typeof id!=='string'||!f.endsWith('melete-'+id+'.json'))continue
      validate(storedReport,r)
-     rows.push({...r,id,date})
+     const out={...r,id,date}
+     if(Object.hasOwn(out,'freeReview')){
+       let normalized=null
+       try{ normalized=normalizeFreeReview(out.freeReview) }catch{ normalized=null }
+       if(normalized) out.freeReview=normalized
+       else delete out.freeReview
+     }
+     rows.push(out)
    }catch{/* An unreadable file must not block the other reports. */}
  }
  return rows.sort((a,b)=>b.date.localeCompare(a.date))
@@ -84,8 +173,9 @@ function call({name,args}){
    case 'review_list':return result('Melete',{_meta:{reports:reports()}})
    case 'review_export':{
      const r=reports().find(row=>row.id===args.id)
-     const out=exportReport(join(folder,'..','exports'),r,args.format,args.lang,args.labels,args.images)
-     return result('Melete',{structuredContent:{files:out}})
+     const includeSelf=args.format==='html'?(args.includeSelf!==false):false
+     const out=exportReport(join(folder,'..','exports'),r,args.format,args.lang,args.labels,args.images,{includeSelf})
+     return result('Melete',{structuredContent:{files:out,includeSelf}})
    }
    case 'review_clear':{
      // Only remove the records displayed when the user confirmed. Another

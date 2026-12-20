@@ -4,13 +4,13 @@
 
 **Melete** hilft dir, einen ausdrücklich gewählten Gesprächsausschnitt in vier Bereichen (**Mensch → KI**, **KI → Mensch**, **Mit der Welt**, **Du selbst**) auszuwerten und ein kleines, prüfbares Experiment für das nächste Mal festzuhalten.
 
-> **GitHub · v0.1.0 · Vorschau**
+> **GitHub · v0.2.0 · Vorschau**
 
 ## Zielplattformen & Prüfstatus
 
 Gedacht für **ChatGPT Desktop (Work)** und **Codex** über `.agents/plugins/marketplace.json` (`melete-desktop` → `./plugins/melete`).
 
-- **Lokal geprüft:** Node.js MCP-Stdio-Server (keine Laufzeitabhängigkeiten), MCP-App-UI im Chrome-iframe (9 Sprachen, 8 Kulturen, Hell/Dunkel, 320–1280px) sowie lokaler PNG-/Offline-HTML-Export ausschließlich für öffentliche Karten (`H / A / S`).
+- **Lokal geprüft:** Node.js MCP-Stdio-Server (keine Laufzeitabhängigkeiten), MCP-App-UI im Chrome-iframe (9 Sprachen, 8 Kulturen, Hell/Dunkel, 320–1280px).
 - **Offen auf realen Clients:** Echte Installation, Global-/Thread-Einstieg und Live-Modellaufrufe in ChatGPT Work und Codex.
 
 ## Voraussetzungen & lokale Installation
@@ -20,21 +20,21 @@ Gedacht für **ChatGPT Desktop (Work)** und **Codex** über `.agents/plugins/mar
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.1.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.2.0
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete` · `open_melete` · `ui://melete/review-0.1.0.html`
+`Open Melete` · `open_melete` · `ui://melete/review-0.2.0.html`
 
 ## Nutzung, lokaler Speicher & Deinstallation
 
 1. **Melete** öffnen und im aktuellen Chat das zu prüfende Material ausdrücklich auswählen. Es werden keine lokalen Chat-Logs gelesen und kein Modell automatisch gewechselt; es läuft stets das aktuelle Host-Modell.
-2. Berichte liegen in `~/.melete/chatgpt/reviews/`, exportierte PNG/HTML-Dateien in `~/.melete/chatgpt/exports/` (Rechte `0600`). Exporte schließen `I` (Du selbst), Quellen, Zusammenfassung, Experiment und Rohchats aus.
+2. Berichte liegen in `~/.melete/chatgpt/reviews/`, exportierte PNG/HTML-Dateien in `~/.melete/chatgpt/exports/` (Rechte `0600`). Der Export enthält standardmäßig den vollständigen freien Rückblick. Ohne diese Option enthält er nur öffentliche Beobachtungen und einen Rückblick aus öffentlichen Karten. HTML enthält standardmäßig auch „Du selbst“. Der Export lässt Originalquellen, Zusammenfassung, nächstes Experiment und ursprüngliche Gespräche aus. Prüfe die Datei vor dem Teilen.
 3. Zum Löschen **Einstellungen → Plugin-Aufzeichnungen löschen** bestätigen; für vollständige Entfernung zusätzlich `~/.melete/chatgpt/` löschen und **Melete** in den Plugin-Einstellungen entfernen.
 
 ## Lizenz
 
-Code: Apache-2.0 · Dokumentation & Raster: CC-BY-4.0
+Code: ab v0.2.0 Wechsel von Apache-2.0 auf MITNC-1.0 (benutzerdefinierte Source-Available-Lizenz, `LicenseRef-MITNC-1.0`; frühere Versionen behalten Apache-2.0) · Dokumentation & Raster: CC-BY-4.0
 
 ## Wähle dein Melete
 

@@ -4,7 +4,7 @@
 
 **Melete** helps you look back at how you and AI worked together on a selected piece of conversation—separating what you steered, how the AI behaved, what reached the outside world, and what you noticed about yourself—and pick one concrete small experiment for next time.
 
-> **GitHub · v0.1.0 · Preview**
+> **GitHub · v0.2.0 · Preview**
 
 ## Target Surfaces & Verification Status
 
@@ -14,7 +14,7 @@ Target desktop surfaces: **ChatGPT Desktop (Work)** and **Codex**, packaged as a
 | --- | --- | --- |
 | Local MCP stdio server (`plugins/melete/server.mjs`) | **Verified** | Tested with Node.js, MCP SDK client, and `node --test test/*.mjs` (zero runtime dependencies). |
 | MCP App UI (9 languages, 8 civilizations, light/dark, 320–1280px) | **Verified** | Tested in local Chrome iframe over real stdio MCP transport with synthetic data. |
-| Local PNG & offline HTML export + privacy boundary | **Verified** | Verified H/A/S-only export, escaping, multi-page PNG rendering, and exclusion of domain `I`, sources, summary, and experiment. |
+| Local PNG & offline HTML export | **Verified in Chrome** | Tested public PNG, HTML with Self-observation on and off, escaping, and multi-page export with synthetic reports. |
 | Live install & panel entrypoints in ChatGPT Work / Codex desktop apps | **Pending** | Real desktop Work & Codex host rendering, global/thread entrypoint behavior, and live model invocation remain to be verified on target apps. |
 
 ## Requirements
@@ -24,11 +24,11 @@ Target desktop surfaces: **ChatGPT Desktop (Work)** and **Codex**, packaged as a
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.1.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.2.0
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete` · `open_melete` · `ui://melete/review-0.1.0.html`
+`Open Melete` · `open_melete` · `ui://melete/review-0.2.0.html`
 
 ## First Use & Material Selection
 
@@ -41,7 +41,7 @@ codex plugin add melete@melete-desktop
 ## Local Storage & Export Scope
 
 - **Saved reports:** `~/.melete/chatgpt/reviews/melete-<uuid>.json` (file mode `0600`).
-- **Exported files (PNG / offline HTML):** `~/.melete/chatgpt/exports/Melete-<uuid>.*`, containing **only public observation cards (`H`, `A`, `S`)**. Domain `I` (Yourself), original sources, summary, next experiment, and raw chat logs are excluded. Review exported files before sharing publicly.
+- **Exported files:** `~/.melete/chatgpt/exports/Melete-<uuid>.*`. Exports include the full Free reflection by default. Turn off the privacy option to export public observations and a Free reflection drawn from public cards. HTML also includes Self-observation by default. Exports omit original sources, the summary, the next experiment, and raw conversations. Review the file before sharing.
 - No external network requests, telemetry, or cloud sync.
 
 ## Clearing Data & Uninstalling
@@ -52,7 +52,7 @@ codex plugin add melete@melete-desktop
 
 ## License
 
-- Code: Apache-2.0 (`LICENSE`, `NOTICE`)
+- Code: starting from v0.2.0, license switched from Apache-2.0 to **MITNC-1.0** (custom source-available license, `LicenseRef-MITNC-1.0`; see `LICENSE`, `NOTICE`). Prior Apache-2.0 releases and copies retain their original Apache-2.0 authorization.
 - Melete Lens & documentation: CC-BY-4.0
 
 ## Choose your Melete

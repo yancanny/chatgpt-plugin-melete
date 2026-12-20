@@ -805,7 +805,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .mel-body:last-child { margin-bottom: 0; }
 
-/* 4-Domain Animated Tiles */
+/* 4/5-Domain Animated Tiles */
 .mel-domains {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -814,8 +814,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
   width: 100%;
   margin: 16px auto 20px;
 }
+.mel-domains.has-free {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
 @media (max-width: 620px) {
-  .mel-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mel-domains, .mel-domains.has-free { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 .mel-dom {
   position: relative;
@@ -1211,6 +1215,34 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .mel-ver span { color: var(--ac); margin-left: 6px; font-size: 12.5px; font-weight: 500; }
 .mel-log { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.75; color: var(--t2); }
 .mel-log li { margin-bottom: 4px; }
+.mel-log-link { display: inline-block; margin-top: 8px; font-size: 12.5px; color: var(--ac); text-decoration: underline; text-underline-offset: 2px; }
+.mel-adv-sub { margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+.mel-adv-subhead { width: 100%; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 500; color: var(--t2); cursor: pointer; }
+.mel-adv-subhead:hover { color: var(--t1); }
+.mel-toggle-row { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: var(--t1); cursor: pointer; }
+.mel-toggle-row input { margin-top: 3px; accent-color: var(--ac); cursor: pointer; }
+.mel-free-card { border-left: 3px solid var(--ac2); display: flex; flex-direction: column; gap: 12px; }
+.mel-free-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 0; color: var(--t1); line-height: 1.35; }
+.mel-free-sub { margin: 0; font-size: 14px; color: var(--t2); line-height: 1.65; }
+.mel-free-h { font-family: var(--font-display); font-size: 17.5px; font-weight: 600; margin: 8px 0 0; color: var(--t1); }
+.mel-free-quote { margin: 4px 0; padding: 10px 14px; border-left: 3px solid var(--ac); background: color-mix(in srgb, var(--ac) 7%, transparent); border-radius: 0 var(--rad-sm) var(--rad-sm) 0; }
+.mel-free-quote p { margin: 0; font-family: var(--font-display); font-size: 15px; line-height: 1.7; color: var(--t1); }
+.mel-free-quote cite { display: block; margin-top: 4px; font-size: 12.5px; color: var(--t3); font-style: normal; }
+.mel-free-callout { padding: 12px 14px; border-radius: var(--rad-md); border: 1px solid var(--border-subtle); background: color-mix(in srgb, var(--base) 65%, transparent); }
+.mel-free-k { font-size: 12px; font-weight: 600; color: var(--ac); letter-spacing: 0.04em; margin-bottom: 4px; }
+.mel-free-list { margin: 2px 0; }
+.mel-free-list ul { margin: 4px 0 0; padding-left: 20px; color: var(--t1); font-size: 15px; line-height: 1.75; }
+.mel-free-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .mel-free-pair { grid-template-columns: 1fr; } }
+.mel-free-pair-col { padding: 11px 13px; border-radius: var(--rad-md); border: 1px solid var(--border-subtle); background: color-mix(in srgb, var(--base) 65%, transparent); }
+.mel-free-tl ol { list-style: none; margin: 4px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+.mel-free-tl-when { font-size: 12px; font-weight: 600; color: var(--ac); margin-right: 6px; }
+.mel-free-div { border: 0; border-top: 1px dashed var(--border-subtle); margin: 4px 0; }
+.mel-free-profile { margin-top: 6px; padding: 14px 16px; border-radius: var(--rad-md); border: 1px solid color-mix(in srgb, var(--ac2) 38%, var(--border-subtle)); background: color-mix(in srgb, var(--base) 72%, transparent); display: flex; flex-direction: column; gap: 8px; }
+.mel-free-profile-h { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--t1); margin: 0; }
+.mel-free-profile-item { font-size: 14px; line-height: 1.65; color: var(--t1); display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.mel-free-profile-item b { color: var(--ac); font-weight: 600; }
+.mel-free-attr { margin: 4px 0 0; font-size: 12px; color: var(--t3); }
 
 @media (max-width: 420px) {
   .mel-navbar { padding: 12px 12px 0; }
@@ -1238,6 +1270,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
   var STORAGE_LANG_KEY = 'melete.chatgpt.lang';
   var STORAGE_STYLE_KEY = 'melete.chatgpt.style';
+  var STORAGE_FREE_KEY = 'melete.chatgpt.freeReview';
   var DOMAINS = ['H', 'A', 'S', 'I'];
   var LANGS = ['zh', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt'];
   var STYLE_IDS = ['greek', 'chinese', 'babylonian', 'indian', 'egyptian', 'roman', 'maya', 'inca'];
@@ -1908,7 +1941,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: '导出与分享',
       exportTitle: '导出公开观察',
       exportScope: '本次导出 {n} 张公开观察卡（{domains}）。',
-      exportPrivacy: '排除「自己」、原文出处、总评、下次实验与原始对话；公开分享前请自行核对内容。',
+      exportPrivacy: "导出不含原文出处、总评、下次实验和原始对话。公开分享前请核对内容。",
+      exportSelfLabel: "包含自由复盘全文（HTML 同时包含自我观察）",
       exportPngBtn: '导出长图 (PNG)',
       exportHtmlBtn: '导出离线 HTML',
       exportingPng: '正在生成长图…',
@@ -1941,16 +1975,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '取消',
       clearDone: '已清空本插件记录。',
       settingsChangelog: '更新日志',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026.12.20',
       changelogItems: [
-        '新增 Melete 的 ChatGPT 桌面插件与 MCP App 页面：支持八大古文明主题、线描建筑背景、星空日月、印章与众声瀑布流。',
-        '支持在当前对话中通过宿主当前模型发起复盘（可选意图，不读本机磁盘聊天），并支持窄/宽窗口自适应。',
-        '复盘记录支持四域阅读、事件与判断双标题、原地展开原文出处、下次实验，以及公开观察的长图 (PNG) 与离线 HTML 导出。',
-        '内置「你的新世界」方法库，支持九语自动跟随宿主与八文明切换、二次确认清空本插件记录。'
+        "新增「自由复盘」页：与四个维度并排在「给自己的信」之后，由你选用的 AI 在同一次复盘中基于本次选定脱敏材料自由书写正文与有依据的固定展示模块；默认开启，可在「更多 → 高级」关闭，关闭或无内容时不留空页。",
+        "更新分享导出顺序与版式：PNG 与离线 HTML 先展示「我和 AI 的……」标题与生成日期，再排自由复盘（长图最多 4 张，不凑页、不截断），后接常规公开卡片，最后仅在末尾放一次 melete-skill 引导页脚（HTML 带 GitHub 链接）；重导旧报告保留原日期与年份。",
+        "默认导出完整的自由复盘。关闭隐私选项后，只导出公开观察和基于公开卡片的自由复盘。HTML 默认还包含自我观察。",
+        "代码许可证从 Apache-2.0 切换为 MITNC-1.0（自定义源码可用许可）；照见图谱与文档保持 CC BY 4.0，此前按 Apache-2.0 发布的旧版与副本原授权不受影响。"
       ],
+      changelogFullLink: '在 GitHub 查看完整更新日志',
       settingsAbout: '关于',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · 代码 MITNC-1.0（源码可用许可）· 图谱与文档 CC BY 4.0',
 
       retry: '重试',
       refresh: '刷新',
@@ -2029,7 +2064,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: 'Export & share',
       exportTitle: 'Export public observations',
       exportScope: 'Includes {n} public observation cards ({domains}).',
-      exportPrivacy: 'Excludes Yourself, original sources, summary, experiment, and raw chats. Review carefully before sharing publicly.',
+      exportPrivacy: "Exports omit original sources, the summary, the next experiment, and raw conversations. Review the file before sharing.",
+      exportSelfLabel: "Include the full Free reflection (HTML also includes Self-observation)",
       exportPngBtn: 'Export PNG',
       exportHtmlBtn: 'Export offline HTML',
       exportingPng: 'Generating PNG…',
@@ -2062,16 +2098,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancel',
       clearDone: 'Plugin records cleared.',
       settingsChangelog: 'Changelog',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Added the Melete ChatGPT desktop plugin & MCP App UI with 8 ancient civilization themes, architectural line-art backdrops, starry sky & sun/moon, emblems, and clickable Voices waterfall.',
-        'Starts debriefs on explicitly selected chat material via the current host model (optional intention, no disk chat reading) with responsive narrow/wide layouts.',
-        'Debrief records feature four-domain reading, distinct judgment & event titles, in-place expandable sources, next experiment, and local PNG / offline HTML export of public observations.',
-        'Includes Your New World method library, 9-language host auto-follow, 8-civilization switcher, and confirmed record clearing.'
+        "Added Free reflection as a sibling page after Self-observation, generated in the same single run by the AI you chose from selected redacted material with an optional grounded profile card; on by default and toggleable in More → Advanced, leaving no blank page when off or empty.",
+        "Updated PNG and offline HTML exports: localized \"Me and AI…\" headline with original timezone date (preserved on re-export), Free reflection first (up to 4 PNG pages without padding or mid-word truncation) followed by public cards, and a single localized melete-skill footer at the bottom (linked to GitHub in HTML).",
+        "Exports include the full Free reflection by default. Turn off the privacy option to export public observations and a Free reflection drawn from public cards. HTML also includes Self-observation by default.",
+        "Switched code license from Apache-2.0 to MITNC-1.0 (custom source-available license); Lens and docs remain CC BY 4.0, and prior Apache-2.0 releases keep their original authorization."
       ],
+      changelogFullLink: 'View full changelog on GitHub',
       settingsAbout: 'About',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0 (source-available code) · CC BY 4.0 (Lens & docs)',
 
       retry: 'Retry',
       refresh: 'Refresh',
@@ -2150,7 +2187,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: '書き出し・共有',
       exportTitle: '公開観察を書き出す',
       exportScope: '公開観察カード {n} 件（{domains}）を書き出します。',
-      exportPrivacy: '「自分自身」・元の出典・総評・次の実験・元の会話は含まれません。公開前に内容をご確認ください。',
+      exportPrivacy: "元の出典、総評、次の実験、元の会話は書き出しに含めません。共有前に内容をご確認ください。",
+      exportSelfLabel: "自由な振り返りの全文を含める（HTML は「自分自身」も含む）",
       exportPngBtn: 'PNG 画像を書き出す',
       exportHtmlBtn: 'オフライン HTML を書き出す',
       exportingPng: 'PNG を生成中…',
@@ -2183,16 +2221,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'キャンセル',
       clearDone: 'プラグイン記録を消去しました。',
       settingsChangelog: '更新履歴',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Melete ChatGPT デスクトッププラグインと MCP App UI を追加。8つの古代文明テーマ、建築線画、星空・日月、印章、「みんなの声」カードに対応。',
-        '現在の会話で明示的に選んだ材料をホストの現在モデルで振り返り、広幅・狭幅ウィンドウに適応。',
-        '4視点の感想戦記録、二重タイトル、出典のその場展開、次の実験、公開観察の PNG・オフライン HTML 書き出しに対応。',
-        '「あなたの新しい世界」方法ライブラリ、9言語のホスト自動連動、8文明切替、確認付き記録消去を搭載。'
+        "「自由振り返り」ページを追加：「自分への手紙」の隣に並び、選んだ AI が同じ1回の生成で本文と根拠ある任意カードを作成します（既定オン、「もっと見る → 詳細設定」でオフ可、空ページを残しません）。",
+        "PNG・オフライン HTML 書き出しを更新：「わたしと AI の……」見出しと初回生成時の日付（再書き出し時も維持）、自由振り返りを先頭に最大4枚、続けて通常の公開カード、末尾に1回だけ melete-skill 案内フッター（HTML は GitHub リンク付き）を配置。",
+        "既定では自由な振り返りの全文が含まれます。オフにすると公開の観察と公開カードに基づく振り返りだけが含まれます。HTML は既定で「自分自身」も含みます。",
+        "コードのライセンスを Apache-2.0 から MITNC-1.0（独自のソース公開ライセンス）へ切り替え。図譜と文書は CC BY 4.0 のまま、旧 Apache-2.0 版の許諾も維持されます。"
       ],
+      changelogFullLink: 'GitHub で完全な更新履歴を見る',
       settingsAbout: 'このプラグインについて',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0（ソース公開コード）· CC BY 4.0（図譜と文書）',
 
       retry: '再試行',
       refresh: '更新',
@@ -2271,7 +2310,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: '내보내기 · 공유',
       exportTitle: '공개 관찰 내보내기',
       exportScope: '공개 관찰 카드 {n}장({domains})을 내보냅니다.',
-      exportPrivacy: '「자기 자신」, 원문 출처, 총평, 다음 실험 및 원본 대화는 제외됩니다. 공개하기 전에 내용을 확인해 주세요.',
+      exportPrivacy: "원문 출처, 총평, 다음 실험 및 원본 대화는 내보내기에서 제외됩니다. 공유 전에 확인하세요.",
+      exportSelfLabel: "자유 회고 전문 포함(HTML에는 자기 관찰도 포함)",
       exportPngBtn: 'PNG 이미지 내보내기',
       exportHtmlBtn: '오프라인 HTML 내보내기',
       exportingPng: 'PNG 생성 중…',
@@ -2304,16 +2344,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '취소',
       clearDone: '플러그인 기록을 모두 지웠습니다.',
       settingsChangelog: '변경 기록',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Melete ChatGPT 데스크톱 플러그인과 MCP App UI를 추가했습니다(8대 고대 문명 테마, 건축 선화, 별하늘·해와 달, 인장, 목소리 카드).',
-        '현재 대화에서 직접 선택한 자료를 현재 호스트 모델로 복기하며 좁은·넓은 창 레이아웃에 반응합니다.',
-        '네 영역 복기 기록, 이중 제목, 원문 출처 제자리 펼치기, 다음 실험, 공개 관찰 PNG 및 오프라인 HTML 내보내기를 지원합니다.',
-        '「당신의 새 세계」 방법 라이브러리, 9개 언어 호스트 자동 연동, 8문명 전환, 확인 후 기록 비우기를 포함합니다.'
+        "「자유 회고」 페이지를 추가했습니다: 자기 관찰 탭 뒤에 나란히 배치되며 선택한 AI가 한 번의 실행으로 본문과 근거 있는 선택 카드를 함께 작성합니다(기본 켜짐, 더보기 → 고급에서 끄기 가능, 빈 페이지 없음).",
+        "PNG·오프라인 HTML 내보내기를 개선했습니다: 현지화된 「나와 AI의…」 제목과 최초 생성 날짜(재내보내기 시 유지), 자유 회고 우선 배치(PNG 최대 4장), 공개 카드, 마지막 하단 1회 melete-skill 안내 푸터(HTML 링크 포함).",
+        "기본으로 자유 회고 전문을 내보냅니다. 옵션을 끄면 공개 관찰과 공개 카드에 근거한 자유 회고만 내보냅니다. HTML은 기본적으로 자기 관찰도 포함합니다.",
+        "코드 라이선스를 Apache-2.0에서 MITNC-1.0(커스텀 소스 공개 라이선스)으로 전환했습니다. 렌즈와 문서는 CC BY 4.0을 유지하며 기존 Apache-2.0 배포본의 권리도 그대로 유지됩니다."
       ],
+      changelogFullLink: 'GitHub에서 전체 변경 로그 보기',
       settingsAbout: '정보',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0(소스 공개 코드) · CC BY 4.0(렌즈 및 문서)',
 
       retry: '다시 시도',
       refresh: '새로고침',
@@ -2392,7 +2433,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: 'Exportar y compartir',
       exportTitle: 'Exportar observaciones públicas',
       exportScope: 'Incluye {n} tarjetas públicas ({domains}).',
-      exportPrivacy: 'Excluye Tú mismo, fuentes originales, resumen, experimento y chats originales. Revisa el contenido antes de compartirlo.',
+      exportPrivacy: "La exportación omite las fuentes originales, el resumen, el próximo experimento y las conversaciones originales. Revisa el archivo antes de compartirlo.",
+      exportSelfLabel: "Incluir la reflexión libre completa (HTML también incluye Tú mismo)",
       exportPngBtn: 'Exportar PNG',
       exportHtmlBtn: 'Exportar HTML sin conexión',
       exportingPng: 'Generando PNG…',
@@ -2425,16 +2467,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros del plugin borrados.',
       settingsChangelog: 'Registro de cambios',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Añadido el plugin de escritorio Melete para ChatGPT y su MCP App con 8 civilizaciones, arquitectura en líneas, cielo estrellado, sol/luna y cascada de Voces.',
-        'Inicia análisis con el modelo actual del host sobre material seleccionado en la conversación y diseño adaptable.',
-        'Historial en cuatro ámbitos, doble título, fuente desplegable en el sitio, próximo experimento y exportación local a PNG y HTML sin conexión.',
-        'Incluye biblioteca de métodos «Tu nuevo mundo», 9 idiomas siguiendo al host, 8 estilos y borrado con confirmación.'
+        "Añadida la página «Reflexión libre» junto a la observación personal, generada en una sola pasada por la IA que elegiste con texto libre y tarjeta opcional con base real (activa por defecto, desactivable en Más → Avanzado, sin páginas vacías).",
+        "Actualizada la exportación PNG y HTML sin conexión: titular «La IA y yo…» con la fecha original en tu zona horaria (conservada al reexportar), Reflexión libre primero (máx. 4 imágenes PNG), luego las tarjetas públicas y un único pie melete-skill al final (con enlace a GitHub en HTML).",
+        "La exportación incluye la reflexión libre completa por defecto. Al desactivar la opción, solo incluye observaciones públicas y una reflexión libre basada en tarjetas públicas. El HTML también incluye Tú mismo por defecto.",
+        "Cambio de licencia del código de Apache-2.0 a MITNC-1.0 (licencia personalizada de código disponible); el marco y los textos siguen bajo CC BY 4.0 y las versiones previas conservan Apache-2.0."
       ],
+      changelogFullLink: 'Ver historial completo en GitHub',
       settingsAbout: 'Acerca de',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0 (código fuente disponible) · CC BY 4.0 (marco y textos)',
 
       retry: 'Reintentar',
       refresh: 'Actualizar',
@@ -2513,7 +2556,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: 'Exporter et partager',
       exportTitle: 'Exporter les observations publiques',
       exportScope: 'Inclut {n} cartes publiques ({domains}).',
-      exportPrivacy: 'Exclut Vous-même, les sources originales, le résumé, l’expérience et les échanges bruts. Relisez avant de partager.',
+      exportPrivacy: "L’export omet les sources originales, le bilan, la prochaine expérience et les échanges bruts. Relisez le fichier avant de le partager.",
+      exportSelfLabel: "Inclure la réflexion libre intégrale (le HTML inclut aussi Vous-même)",
       exportPngBtn: 'Exporter en PNG',
       exportHtmlBtn: 'Exporter en HTML hors ligne',
       exportingPng: 'Génération du PNG…',
@@ -2546,16 +2590,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Annuler',
       clearDone: 'Données du plugin effacées.',
       settingsChangelog: 'Journal des changements',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Ajout du plugin bureau Melete pour ChatGPT et de son MCP App avec 8 civilisations, architecture en lignes, ciel étoilé, soleil/lune et cascade de Voix.',
-        'Lance le débrief sur les éléments sélectionnés via le modèle actuel de l’hôte avec mise en page adaptative.',
-        'Historique en quatre domaines, double titre, source dépliable sur place, prochaine expérience et export local PNG / HTML hors ligne.',
-        'Inclut « Votre nouveau monde » (méthodes), suivi auto en 9 langues, 8 styles et effacement confirmé.'
+        "Ajout de la page « Réflexion libre » après l’observation de soi, générée en une seule passe par l’IA choisie avec texte libre et carte facultative fondée (activée par défaut, désactivable dans Plus → Avancé, sans page vide).",
+        "Mise à jour des exports PNG et HTML hors ligne : titre « L’IA et moi… » avec date locale d’origine (préservée lors des réexports), Réflexion libre d’abord (4 images PNG max), puis cartes publiques et pied de page unique melete-skill en fin de série (avec lien GitHub en HTML).",
+        "L’export inclut par défaut la réflexion libre intégrale. Une fois l’option désactivée, seules les observations publiques et une réflexion fondée sur les cartes publiques sont exportées. Le HTML inclut aussi Vous-même par défaut.",
+        "Passage de la licence du code d’Apache-2.0 à MITNC-1.0 (licence personnalisée à code source disponible) ; la grille et la documentation restent sous CC BY 4.0 et les anciennes versions gardent Apache-2.0."
       ],
+      changelogFullLink: 'Voir l’historique complet sur GitHub',
       settingsAbout: 'À propos',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0 (code source disponible) · CC BY 4.0 (grille et docs)',
 
       retry: 'Réessayer',
       refresh: 'Actualiser',
@@ -2634,7 +2679,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: 'Exportieren & teilen',
       exportTitle: 'Öffentliche Beobachtungen exportieren',
       exportScope: 'Enthält {n} öffentliche Karten ({domains}).',
-      exportPrivacy: 'Ohne „Du selbst“, Originalquellen, Zusammenfassung, Experiment und Rohchats. Vor dem Teilen bitte prüfen.',
+      exportPrivacy: "Der Export lässt Originalquellen, Zusammenfassung, nächstes Experiment und ursprüngliche Gespräche aus. Prüfe die Datei vor dem Teilen.",
+      exportSelfLabel: "Vollständigen freien Rückblick einbeziehen (HTML enthält auch „Du selbst“)",
       exportPngBtn: 'Als PNG exportieren',
       exportHtmlBtn: 'Als Offline-HTML exportieren',
       exportingPng: 'PNG wird erstellt…',
@@ -2667,16 +2713,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Abbrechen',
       clearDone: 'Plugin-Aufzeichnungen gelöscht.',
       settingsChangelog: 'Änderungsprotokoll',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Melete ChatGPT Desktop-Plugin und MCP App UI hinzugefügt: 8 antike Kulturen, Linien-Architektur, Sternenhimmel, Sonne/Mond und Stimmen-Stream.',
-        'Startet Nachlesen über das aktuelle Host-Modell für gewählte Gesprächsinhalte mit responsivem Layout.',
-        'Vier-Bereiche-Ansicht, Doppel-Titel, direkt aufklappbare Quellen, nächstes Experiment sowie lokaler PNG- und Offline-HTML-Export.',
-        'Enthält „Deine neue Welt“-Methoden, 9-Sprachen-Synchronisierung, 8-Kulturen-Auswahl und bestätigtes Löschen.'
+        "Seite „Freier Rückblick“ nach der Selbstbeobachtung hinzugefügt: wird im selben Durchlauf von der gewählten KI samt optionaler fundierter Karte erzeugt (standardmäßig aktiv, unter Mehr → Erweitert abschaltbar, ohne Leerseite).",
+        "PNG- und Offline-HTML-Export aktualisiert: „KI und ich…“-Titel mit ursprünglichem lokalem Datum (bleibt beim Re-Export erhalten), Freier Rückblick zuerst (max. 4 PNG-Seiten), danach öffentliche Karten und einmalige melete-skill-Fußzeile am Ende (mit GitHub-Link im HTML).",
+        "Der Export enthält standardmäßig den vollständigen freien Rückblick. Ohne diese Option enthält er nur öffentliche Beobachtungen und einen Rückblick aus öffentlichen Karten. HTML enthält standardmäßig auch „Du selbst“.",
+        "Code-Lizenz von Apache-2.0 auf MITNC-1.0 (benutzerdefinierte Source-Available-Lizenz) umgestellt; Lens und Doku bleiben CC BY 4.0, frühere Apache-2.0-Versionen behalten ihre ursprüngliche Lizenz."
       ],
+      changelogFullLink: 'Vollständiges Änderungsprotokoll auf GitHub',
       settingsAbout: 'Über',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0 (Source-Available-Code) · CC BY 4.0 (Lens & Doku)',
 
       retry: 'Erneut versuchen',
       refresh: 'Aktualisieren',
@@ -2755,7 +2802,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: 'Экспорт и публикация',
       exportTitle: 'Экспорт публичных наблюдений',
       exportScope: 'Будет экспортировано {n} публичных карточек ({domains}).',
-      exportPrivacy: 'Исключены раздел «Вы сами», первоисточники, итог, эксперимент и исходные чаты. Проверьте перед публикацией.',
+      exportPrivacy: "В файл не входят первоисточники, итог, следующий эксперимент и исходные беседы. Проверьте файл перед публикацией.",
+      exportSelfLabel: "Включить полный свободный разбор (HTML также включает раздел «Вы сами»)",
       exportPngBtn: 'Экспорт PNG',
       exportHtmlBtn: 'Экспорт офлайн-HTML',
       exportingPng: 'Создание PNG…',
@@ -2788,16 +2836,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Отмена',
       clearDone: 'Записи плагина очищены.',
       settingsChangelog: 'История изменений',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Добавлен десктоп-плагин Melete для ChatGPT и MCP App: 8 древних цивилизаций, архитектурная графика, звёздное небо, солнце/луна и карточки «Голоса».',
-        'Запуск разбора по выбранным материалам беседы через текущую модель хоста с адаптивной вёрсткой.',
-        'Четыре направления разбора, двойные заголовки, раскрытие первоисточников на месте, эксперимент и локальный экспорт PNG / офлайн-HTML.',
-        'Библиотека методов «Ваш новый мир», авто-синхронизация 9 языков, 8 цивилизаций и очистка с подтверждением.'
+        "Добавлена страница «Свободный разбор» рядом с самонаблюдением: создаётся выбранным ИИ за один запуск вместе с опциональной карточкой на основе фактов (включена по умолчанию, отключается в Ещё → Дополнительно без пустых страниц).",
+        "Обновлён экспорт PNG и офлайн-HTML: заголовок «Я и ИИ…» с исходной локальной датой (сохраняется при повторном экспорте), сначала Свободный разбор (до 4 PNG-страниц), затем публичные карточки и один нижний блок melete-skill в конце (со ссылкой на GitHub в HTML).",
+        "По умолчанию экспорт включает полный свободный разбор. При отключении остаются публичные наблюдения и разбор на основе публичных карточек. HTML по умолчанию также включает раздел «Вы сами».",
+        "Лицензия кода изменена с Apache-2.0 на MITNC-1.0 (пользовательская лицензия с доступным исходным кодом); матрица и документация остаются под CC BY 4.0, прежние выпуски Apache-2.0 сохраняют исходные права."
       ],
+      changelogFullLink: 'Полный журнал изменений на GitHub',
       settingsAbout: 'О плагине',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0 (код с доступным исходником) · CC BY 4.0 (матрица и доки)',
 
       retry: 'Повторить',
       refresh: 'Обновить',
@@ -2876,7 +2925,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
       exportKicker: 'Exportar e compartilhar',
       exportTitle: 'Exportar observações públicas',
       exportScope: 'Inclui {n} cards públicos ({domains}).',
-      exportPrivacy: 'Exclui Você mesmo, fontes originais, resumo, experimento e conversas brutas. Revise antes de compartilhar.',
+      exportPrivacy: "A exportação omite fontes originais, resumo, experimento seguinte e conversas originais. Revise o arquivo antes de compartilhá-lo.",
+      exportSelfLabel: "Incluir a reflexão livre completa (HTML também inclui Você mesmo)",
       exportPngBtn: 'Exportar PNG',
       exportHtmlBtn: 'Exportar HTML offline',
       exportingPng: 'Gerando PNG…',
@@ -2909,16 +2959,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros do plugin limpos.',
       settingsChangelog: 'Registro de alterações',
-      changelogVer: '0.1.0',
+      changelogVer: '0.2.0',
       changelogDate: '2026-12-20',
       changelogItems: [
-        'Adicionado o plugin desktop Melete para ChatGPT e MCP App: 8 civilizações, arquitetura em linhas, céu estrelado, sol/lua e cascata de Vozes.',
-        'Inicia análises com o modelo atual do host sobre o material selecionado na conversa, com layout responsivo.',
-        'Registros em quatro domínios, título duplo, fonte expansível no local, próximo experimento e exportação local em PNG e HTML offline.',
-        'Inclui biblioteca «Seu novo mundo», 9 idiomas seguindo o host, 8 civilizações e limpeza confirmada.'
+        "Adicionada a página «Reflexão livre» após a auto-observação, gerada na mesma execução pela IA escolhida com texto livre e cartão opcional com base real (ativa por padrão, desativável em Mais → Avançado, sem página vazia).",
+        "Atualizada a exportação PNG e HTML offline: título «Eu e a IA…» com a data local original (mantida ao reexportar), Reflexão livre primeiro (até 4 imagens PNG), seguida pelos cartões públicos e um único rodapé melete-skill ao final (com link para o GitHub no HTML).",
+        "A exportação inclui a reflexão livre completa por padrão. Ao desativar a opção, ficam somente observações públicas e uma reflexão livre baseada em cartões públicos. O HTML também inclui Você mesmo por padrão.",
+        "Licença do código alterada de Apache-2.0 para MITNC-1.0 (licença personalizada de código disponível); o guia e a documentação permanecem em CC BY 4.0 e versões anteriores mantêm Apache-2.0."
       ],
+      changelogFullLink: 'Ver registro completo no GitHub',
       settingsAbout: 'Sobre',
-      aboutText: 'Melete · Apache-2.0',
+      aboutText: 'Melete · MITNC-1.0 (código disponível) · CC BY 4.0 (guia e docs)',
 
       retry: 'Tentar novamente',
       refresh: 'Atualizar',
@@ -2961,15 +3012,24 @@ button, input, textarea, select { font: inherit; color: inherit; }
   var initLangPref = loadPref(STORAGE_LANG_KEY, LANGS, 'auto');
   var initLang = initLangPref === 'auto' ? readHostLocale() : initLangPref;
   var initStylePref = loadPref(STORAGE_STYLE_KEY, STYLE_IDS, 'auto');
+  var initFreePref = (function () {
+    try {
+      var v = window.localStorage && window.localStorage.getItem(STORAGE_FREE_KEY);
+      if (v === '0' || v === 'false') return false;
+    } catch (_) {}
+    return true;
+  })();
 
   var state = {
     langPref: initLangPref,
     lang: initLang,
     stylePref: initStylePref,
     style: initStylePref === 'auto' ? defaultStyleForLang(initLang) : initStylePref,
+    enableFreeReview: initFreePref,
     tab: 'home',
     intent: '',
     moreOpen: false,
+    advOpen: false,
     activeVoice: null,
 
     starting: false,
@@ -3059,7 +3119,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
       date: str(r.date).trim(),
       summary: str(r.summary).trim(),
       cards: cards,
-      experiment: str(r.experiment).trim()
+      experiment: str(r.experiment).trim(),
+      freeReview: window.meleteFree ? window.meleteFree.normalizeFreeReview(r.freeReview) : null,
+      timezone: str(r.timezone).trim(),
+      createdDateLocal: str(r.createdDateLocal).trim(),
+      createdYearLocal: Number.isInteger(r.createdYearLocal) ? r.createdYearLocal : undefined,
+      coverDate: str(r.coverDate).trim(),
+      rangeKind: str(r.rangeKind).trim(),
+      year: Number.isInteger(r.year) ? r.year : undefined,
+      month: Number.isInteger(r.month) ? r.month : undefined,
+      days: Number.isInteger(r.days) ? r.days : undefined,
+      range: str(r.range).trim()
     };
   }
   function normalizeMethod(raw) {
@@ -3161,6 +3231,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
       svgEl('circle', { cx: '12', cy: '12', r: '10' }),
       svgEl('line', { x1: '2', y1: '12', x2: '22', y2: '12' }),
       svgEl('path', { d: 'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z' })
+    ]);
+    if (d === 'F') return svgEl('svg', base, [
+      svgEl('path', { d: 'M12 19l7-7 3 3-7 7-3-3z' }),
+      svgEl('path', { d: 'M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' }),
+      svgEl('path', { d: 'M2 2l7.586 7.586' })
     ]);
     return svgEl('svg', { class: 'mel-dom-icon mel-dom-icon-I', viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, [
       svgEl('path', { d: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' })
@@ -3315,7 +3390,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
     try {
       var api = getApi('start');
-      await api.start(state.intent.trim(), state.lang);
+      await api.start(state.intent.trim(), state.lang, { enableFreeReview: state.enableFreeReview });
       state.startSent = true;
     } catch (err) {
       state.startError = errMessage(err);
@@ -3384,8 +3459,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
     try {
       var api = getApi('export');
-      var labels = { H: t('domH'), A: t('domA'), S: t('domS') };
-      var files = await api.export(report, format, state.lang, labels);
+      var labels = { H: t('domH'), A: t('domA'), S: t('domS'), I: t('domI') };
+      var includeSelf = state.exportIncludeSelf !== false;
+      var files = await api.export(report, format, state.lang, labels, { includeSelf: includeSelf });
       state.exportResult = {
         reviewId: report.id,
         format: format,
@@ -3655,7 +3731,41 @@ button, input, textarea, select { font: inherit; color: inherit; }
             onClick: function () { toggleChip(c); }
           }, [c]);
         })),
-        ta
+        ta,
+        (function () {
+          var fl = window.meleteFree ? window.meleteFree.freeReviewLabels(state.lang) : { adv: 'Advanced', toggle: 'Include Free reflection', hint: '' };
+          var subKids = [
+            el('button', {
+              type: 'button',
+              className: 'mel-adv-subhead',
+              'aria-expanded': state.advOpen ? 'true' : 'false',
+              onClick: function () { state.advOpen = !state.advOpen; render(); }
+            }, [
+              el('span', { text: fl.adv }),
+              el('span', { style: { fontSize: '11px', color: 'var(--t3)' }, text: state.advOpen ? t('collapse') : t('expand') })
+            ])
+          ];
+          if (state.advOpen) {
+            var cb = el('input', {
+              type: 'checkbox',
+              'data-melete-free-toggle': 'true',
+              onChange: function (e) {
+                state.enableFreeReview = Boolean(e.target.checked);
+                savePref(STORAGE_FREE_KEY, state.enableFreeReview ? '1' : '0');
+                render();
+              }
+            });
+            cb.checked = state.enableFreeReview;
+            subKids.push(el('label', { className: 'mel-toggle-row' }, [
+              cb,
+              el('span', null, [
+                el('span', { style: { display: 'block', fontWeight: '500' }, text: fl.toggle }),
+                el('span', { className: 'mel-sub', style: { display: 'block', marginTop: '2px' }, text: fl.hint })
+              ])
+            ]));
+          }
+          return el('div', { className: 'mel-adv-sub' }, subKids);
+        })()
       ]));
     }
 
@@ -3776,22 +3886,32 @@ button, input, textarea, select { font: inherit; color: inherit; }
     if (current.summary) coverKids = coverKids.concat(renderParagraphs(current.summary, 'mel-body'));
     wrap.appendChild(el('article', { className: 'mel-card' }, coverKids));
 
-    // 4-Domain Selector
+    // 4/5-Domain Selector (Free reflection F sits right after I when present)
+    var freeObj = window.meleteFree ? window.meleteFree.normalizeFreeReview(current.freeReview) : null;
+    var fl = window.meleteFree ? window.meleteFree.freeReviewLabels(state.lang) : { tab: 'Free reflection', sub: '', cardHeading: '', attr: '' };
+    var visibleDomains = freeObj ? DOMAINS.concat(['F']) : DOMAINS;
+    if (visibleDomains.indexOf(state.activeDomain) === -1) state.activeDomain = firstNonEmptyDomain(current);
     var domainMeta = {
       H: { title: t('domH'), sub: t('domHsub'), color: 'var(--dH)', empty: t('emptyH') },
       A: { title: t('domA'), sub: t('domAsub'), color: 'var(--dA)', empty: t('emptyA') },
       S: { title: t('domS'), sub: t('domSsub'), color: 'var(--dS)', empty: t('emptyS') },
-      I: { title: t('domI'), sub: t('domIsub'), color: 'var(--dI)', empty: t('emptyI') }
+      I: { title: t('domI'), sub: t('domIsub'), color: 'var(--dI)', empty: t('emptyI') },
+      F: { title: fl.tab, sub: fl.attr, color: 'var(--ac2)', empty: '' }
     };
-    var counts = { H: 0, A: 0, S: 0, I: 0 };
+    var counts = { H: 0, A: 0, S: 0, I: 0, F: freeObj ? freeObj.blocks.length : 0 };
     current.cards.forEach(function (c) { if (counts[c.domain] !== undefined) counts[c.domain]++; });
 
-    wrap.appendChild(el('div', { className: 'mel-domains', role: 'tablist', 'aria-label': t('domainsAria') }, DOMAINS.map(function (d) {
+    wrap.appendChild(el('div', {
+      className: 'mel-domains' + (freeObj ? ' has-free' : ''),
+      role: 'tablist',
+      'aria-label': t('domainsAria')
+    }, visibleDomains.map(function (d) {
       var meta = domainMeta[d];
       return el('button', {
         type: 'button',
         role: 'tab',
         className: 'mel-dom',
+        'data-domain': d,
         'aria-selected': state.activeDomain === d ? 'true' : 'false',
         style: { '--dc': meta.color },
         onClick: function () {
@@ -3804,21 +3924,88 @@ button, input, textarea, select { font: inherit; color: inherit; }
       }, [
         el('div', { className: 'mel-dom-header' }, [
           renderDomainIcon(d),
-          el('span', { className: 'mel-dom-count', text: t('cardsCount').replace('{n}', String(counts[d])) })
+          d === 'F'
+            ? el('span', { className: 'mel-dom-count', text: '✦' })
+            : el('span', { className: 'mel-dom-count', text: t('cardsCount').replace('{n}', String(counts[d])) })
         ]),
         el('span', { className: 'mel-dom-title', text: meta.title }),
         el('span', { className: 'mel-dom-sub', text: meta.sub })
       ]);
     })));
 
-    // Domain Observation Cards (In-place expand + deduplicated eventTitle)
+    // Domain Observation Cards or Free Reflection Scrollable Page
     var activeMeta = domainMeta[state.activeDomain] || domainMeta.H;
     var activeCards = current.cards.filter(function (c) { return c.domain === state.activeDomain; });
     var panelClass = 'mel-panel' + (state.animateDomainPanel ? ' is-entering' : '');
     state.animateDomainPanel = false;
     var panel = el('div', { className: panelClass, role: 'tabpanel' });
 
-    if (!activeCards.length) {
+    if (state.activeDomain === 'F' && freeObj) {
+      var freeKids = [el('div', { className: 'mel-theme', text: fl.tab })];
+      if (freeObj.title) freeKids.push(el('h3', { className: 'mel-free-title', text: freeObj.title }));
+      if (freeObj.subtitle) freeKids.push(el('p', { className: 'mel-free-sub', text: freeObj.subtitle }));
+      freeObj.blocks.forEach(function (b) {
+        if (b.type === 'divider') { freeKids.push(el('hr', { className: 'mel-free-div' })); return; }
+        if (b.type === 'heading') { freeKids.push(el('h4', { className: 'mel-free-h', text: b.text })); return; }
+        if (b.type === 'prose') { freeKids.push(el('p', { className: 'mel-body', text: b.text })); return; }
+        if (b.type === 'quote') {
+          var qKids = [el('p', { text: b.text })];
+          if (b.cite) qKids.push(el('cite', { text: '— ' + b.cite }));
+          freeKids.push(el('blockquote', { className: 'mel-free-quote' }, qKids));
+          return;
+        }
+        if (b.type === 'callout') {
+          var cKids = [];
+          if (b.label) cKids.push(el('div', { className: 'mel-free-k', text: b.label }));
+          cKids.push(el('p', { className: 'mel-body', text: b.text }));
+          freeKids.push(el('div', { className: 'mel-free-callout' }, cKids));
+          return;
+        }
+        if (b.type === 'list') {
+          var lKids = [];
+          if (b.title) lKids.push(el('div', { className: 'mel-free-k', text: b.title }));
+          lKids.push(el('ul', null, (b.items || []).map(function (it) { return el('li', { text: it }); })));
+          freeKids.push(el('div', { className: 'mel-free-list' }, lKids));
+          return;
+        }
+        if (b.type === 'pair') {
+          var lCol = [];
+          if (b.leftLabel) lCol.push(el('div', { className: 'mel-free-k', text: b.leftLabel }));
+          lCol.push(el('p', { className: 'mel-body', text: b.left }));
+          var rCol = [];
+          if (b.rightLabel) rCol.push(el('div', { className: 'mel-free-k', text: b.rightLabel }));
+          rCol.push(el('p', { className: 'mel-body', text: b.right }));
+          freeKids.push(el('div', { className: 'mel-free-pair' }, [
+            el('div', { className: 'mel-free-pair-col' }, lCol),
+            el('div', { className: 'mel-free-pair-col' }, rCol)
+          ]));
+          return;
+        }
+        if (b.type === 'timeline') {
+          var tKids = [];
+          if (b.title) tKids.push(el('div', { className: 'mel-free-k', text: b.title }));
+          tKids.push(el('ol', null, (b.items || []).map(function (it) {
+            var row = [];
+            if (it.when) row.push(el('span', { className: 'mel-free-tl-when', text: it.when }));
+            row.push(el('span', { text: it.text }));
+            return el('li', null, row);
+          })));
+          freeKids.push(el('div', { className: 'mel-free-tl' }, tKids));
+        }
+      });
+      if (freeObj.profileCard && freeObj.profileCard.items && freeObj.profileCard.items.length) {
+        var pcKids = [el('h4', { className: 'mel-free-profile-h', text: freeObj.profileCard.heading || fl.cardHeading })];
+        freeObj.profileCard.items.forEach(function (it) {
+          var row = [];
+          if (it.label) row.push(el('b', { text: it.label }));
+          row.push(el('span', { text: it.text }));
+          pcKids.push(el('div', { className: 'mel-free-profile-item' }, row));
+        });
+        freeKids.push(el('aside', { className: 'mel-free-profile' }, pcKids));
+      }
+      freeKids.push(el('p', { className: 'mel-free-attr', text: fl.attr }));
+      panel.appendChild(el('article', { className: 'mel-card mel-free-card', 'data-melete-free-page': 'true' }, freeKids));
+    } else if (!activeCards.length) {
       panel.appendChild(el('div', { className: 'mel-card mel-state-card' }, [
         el('p', { className: 'mel-state-desc', text: activeMeta.empty })
       ]));
@@ -3900,10 +4087,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
     // EXPORT_SLOT
     var publicCards = current.cards.filter(function (c) { return c.domain !== 'I'; });
-    if (publicCards.length > 0) {
+    if (publicCards.length > 0 || Boolean(freeObj)) {
       var presentDomains = ['H', 'A', 'S'].filter(function (d) {
         return publicCards.some(function (c) { return c.domain === d; });
-      }).map(function (d) { return domainMeta[d].title; }).join(' / ');
+      }).map(function (d) { return domainMeta[d].title; });
+      if (freeObj) presentDomains.unshift(fl.tab);
+      presentDomains = presentDomains.join(' / ');
       var isExporting = Boolean(state.exportingFormat);
       var pngKids = state.exportingFormat === 'png'
         ? [el('span', { className: 'mel-spinner', 'aria-hidden': 'true' }), el('span', { text: t('exportingPng') })]
@@ -3920,6 +4109,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
           text: t('exportScope').replace('{n}', String(publicCards.length)).replace('{domains}', presentDomains)
         }),
         el('p', { className: 'mel-export-note', text: t('exportPrivacy') }),
+        el('label', { className: 'mel-export-opt', style: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', marginBottom: '10px', cursor: 'pointer' } }, [
+          el('input', {
+            type: 'checkbox',
+            'data-export-include-self': '1',
+            checked: state.exportIncludeSelf !== false,
+            onChange: function (e) { state.exportIncludeSelf = Boolean(e.target.checked); render(); }
+          }),
+          el('span', { text: t('exportSelfLabel') })
+        ]),
         el('div', { className: 'mel-export-actions' }, [
           el('button', {
             type: 'button',
@@ -4110,7 +4308,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
         el('div', { className: 'mel-set-label', text: t('settingsChangelog') }),
         el('div', { className: 'mel-set-ctrl' }, [
           el('p', { className: 'mel-ver' }, [t('changelogVer'), el('span', { text: t('changelogDate') })]),
-          el('ul', { className: 'mel-log' }, t('changelogItems').map(function (line) { return el('li', { text: line }); }))
+          el('ul', { className: 'mel-log' }, t('changelogItems').map(function (line) { return el('li', { text: line }); })),
+          el('a', {
+            className: 'mel-log-link',
+            href: 'https://github.com/yancanny/chatgpt-plugin-melete/blob/main/CHANGELOG.md',
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            text: t('changelogFullLink')
+          })
         ]),
 
         el('div', { className: 'mel-hr' }),

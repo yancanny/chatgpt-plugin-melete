@@ -1,5 +1,12 @@
 # Registro de alterações
 
+## 0.2.0 — 2026.12.20
+
+- Adicionada a página «Reflexão livre» após a auto-observação, gerada na mesma execução pela IA escolhida com texto livre e cartão opcional com base real (ativa por padrão, desativável em Mais → Avançado, sem página vazia).
+- Atualizada a exportação PNG e HTML offline: título «Eu e a IA…» com a data local original (mantida ao reexportar), Reflexão livre primeiro (até 4 imagens PNG), seguida pelos cartões públicos e um único rodapé melete-skill ao final (com link para o GitHub no HTML).
+- A exportação inclui a reflexão livre completa por padrão. Ao desativar a opção, ficam somente observações públicas e uma reflexão livre baseada em cartões públicos. O HTML também inclui Você mesmo por padrão.
+- Licença do código alterada de Apache-2.0 para MITNC-1.0 (licença personalizada de código disponível); o guia e a documentação permanecem em CC BY 4.0 e versões anteriores mantêm Apache-2.0.
+
 ## 0.1.0 — 2026.12.20
 
 - Versão local inicial (`0.1.0`) do plugin desktop Melete e MCP App para ChatGPT Work e Codex.

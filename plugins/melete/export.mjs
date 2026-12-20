@@ -1,7 +1,16 @@
 import {writeFileSync, mkdirSync, lstatSync} from 'node:fs'
 import {join} from 'node:path'
 import {randomUUID} from 'node:crypto'
+import {
+  buildCoverMeta,
+  freeReviewLabels,
+  normalizeFreeReview,
+  promoFooterHtml,
+  renderFreeReviewSectionHtml,
+} from './free-review.mjs'
+
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+
 function splitCardBody(c){
  const paras=String(c.body||'').replace(/\r\n?/g,'\n').split(/\n[ \t]*\n/).map(s=>s.trim()).filter(Boolean)
  const ev=String(c.eventTitle||'').trim()
@@ -14,21 +23,67 @@ function splitCardBody(c){
  }
  return {ev,rest:paras}
 }
-export function exportReport(dir,r,format,lang,labels,images){
+
+function buildPublicFreeReviewFromCards(publicCards,lang){
+ if(!Array.isArray(publicCards)||!publicCards.length)return null
+ const fl=freeReviewLabels(lang)
+ const blocks=publicCards.slice(0,8).map((c,i)=>{
+  const {ev,rest}=splitCardBody(c)
+  const summary=rest[0]||ev||''
+  const text=[c.title,summary].filter(Boolean).join('：')
+  return text?{type:'prose',priority:i<3?1:2,text}:null
+ }).filter(Boolean)
+ if(!blocks.length)return null
+ return normalizeFreeReview({title:fl.tab,blocks})
+}
+
+export function exportReport(dir,r,format,lang,labels,images,opts={}){
  if(!r||!Array.isArray(r.cards))throw Error()
- const cards=r.cards.filter(c=>c.domain!=='I')
- if(!cards.length||!/^(zh|en|ko|ja|es|fr|de|pt|ru)$/.test(lang))throw Error()
+ const includeSelf=format==='html'?(opts?.includeSelf!==false):false
+ const publicCards=r.cards.filter(c=>c.domain!=='I')
+ const cards=includeSelf?r.cards:publicCards
+ // In public mode (includeSelf=false or PNG), never release a shared-context freeReview;
+ // derive a strictly public summary from validated H/A/S card analysis only.
+ const fullFree=normalizeFreeReview(r.freeReview)
+ const publicFree=normalizeFreeReview(r.publicFreeReview)
+ const free=includeSelf
+  ?(fullFree||publicFree)
+  :(publicFree||(fullFree?buildPublicFreeReviewFromCards(publicCards,lang):null))
+ if((!cards.length&&!free)||!/^(zh|en|ko|ja|es|fr|de|pt|ru)$/.test(lang))throw Error()
+ const cover=buildCoverMeta({
+  date:r.date,
+  range:r.range,
+  rangeKind:r.rangeKind,
+  year:r.year,
+  month:r.month,
+  days:r.days,
+  meta:{
+   createdAt:r.date,
+   timezone:r.timezone,
+   createdDateLocal:r.createdDateLocal,
+   createdYearLocal:r.createdYearLocal,
+   coverDate:r.coverDate,
+   rangeKind:r.rangeKind,
+   year:r.year,
+   month:r.month,
+   days:r.days,
+   range:r.range,
+  }
+ },lang)
  const base='Melete-'+randomUUID()
  const outputs=[]
  if(format==='html'){
    if(Array.isArray(images)&&images.length)throw Error()
+   const freeHtml=free?'<section id="domain-F" class="free-section">'+renderFreeReviewSectionHtml(free,lang)+'</section>':''
    const items=cards.map(c=>{
     const {ev,rest}=splitCardBody(c)
     const evHtml=ev?'<p class="ev">'+esc(ev)+'</p>':''
     const bodyHtml=rest.map(p=>'<p>'+esc(p)+'</p>').join('')
     return '<article><strong>'+esc(labels[c.domain]||c.domain)+'</strong><h2>'+esc(c.title)+'</h2>'+evHtml+bodyHtml+'</article>'
    }).join('')
-   outputs.push([base+'.html',`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>Melete</title><style>:root{--bg:#faf6ef;--ink:#222e38;--sub:#4a5a68;--hd:#274963;--ac:#94512a;--ln:#d6ccbc;--evbg:rgba(50,91,126,.06)}@media(prefers-color-scheme:dark){:root{--bg:#151412;--ink:#ece7de;--sub:#bfb8aa;--hd:#9dbde0;--ac:#e2a27c;--ln:rgba(255,255,255,.14);--evbg:rgba(157,189,224,.09)}}body{background:var(--bg);color:var(--ink);margin:4vh auto;max-width:760px;padding:0 5vw 6vh;font:16.5px/1.78 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}h1{font-family:Georgia,serif;color:var(--hd);margin:0 0 1rem;font-size:1.9rem}h2{font-family:Georgia,serif;color:var(--hd);line-height:1.35;margin:.35rem 0 .7rem;font-size:1.32rem}strong{color:var(--ac);font-size:.86rem;letter-spacing:.04em}p{white-space:pre-wrap;margin:.65rem 0}p.ev{color:var(--sub);background:var(--evbg);border-inline-start:3px solid var(--hd);padding:.5rem .8rem;border-radius:4px;margin:.6rem 0 .9rem}article{border-top:1px solid var(--ln);padding:1.45em 0;break-inside:avoid}</style><main><h1>Melete</h1>${items}</main></html>`])
+   const subtitle=cover.subtitleDate?'<p class="cover-date">'+esc(cover.subtitleDate)+'</p>':''
+   const footer='<footer class="promo">'+promoFooterHtml(lang,cover.footerYear)+'</footer>'
+   outputs.push([base+'.html',`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${esc(cover.title)} · Melete</title><style>:root{--bg:#faf6ef;--card:#fffdf7;--ink:#222e38;--sub:#4a5a68;--hd:#274963;--ac:#94512a;--ln:#d6ccbc;--evbg:rgba(50,91,126,.06)}@media(prefers-color-scheme:dark){:root{--bg:#151412;--card:#1e1c19;--ink:#ece7de;--sub:#bfb8aa;--hd:#9dbde0;--ac:#e2a27c;--ln:rgba(255,255,255,.14);--evbg:rgba(157,189,224,.09)}}body{background:var(--bg);color:var(--ink);margin:4vh auto;max-width:760px;padding:0 5vw 6vh;font:16.5px/1.78 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}header.cover{margin-bottom:1.5rem}header.cover .brand{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600;margin:0 0 .3rem}h1{font-family:Georgia,serif;color:var(--hd);margin:0 0 .35rem;font-size:1.95rem;line-height:1.25}p.cover-date{margin:0;color:var(--sub);font-size:.9rem;font-variant-numeric:tabular-nums}h2{font-family:Georgia,serif;color:var(--hd);line-height:1.35;margin:.35rem 0 .7rem;font-size:1.32rem}strong{color:var(--ac);font-size:.86rem;letter-spacing:.04em}p{white-space:pre-wrap;margin:.65rem 0}p.ev{color:var(--sub);background:var(--evbg);border-inline-start:3px solid var(--hd);padding:.5rem .8rem;border-radius:4px;margin:.6rem 0 .9rem}article{border-top:1px solid var(--ln);padding:1.45em 0;break-inside:avoid}.free-section{border-top:1px solid var(--ln);padding:1.4em 0}.fr-title{font-family:Georgia,serif;color:var(--hd);font-size:1.4rem;margin:0 0 .45rem}.fr-sub{color:var(--sub);font-size:.95rem;margin:0 0 1rem}.fr-h{font-family:Georgia,serif;color:var(--hd);font-size:1.15rem;margin:1.15rem 0 .45rem}.fr-p{margin:.7rem 0}.fr-quote{margin:1rem 0;padding:.7rem 1rem;border-inline-start:3px solid var(--ac);background:var(--evbg);border-radius:0 8px 8px 0}.fr-quote p{margin:0;font-style:italic}.fr-quote cite{display:block;margin-top:.35rem;font-size:.86rem;color:var(--sub);font-style:normal}.fr-callout{margin:1rem 0;padding:.85rem 1rem;border:1px solid var(--ln);border-radius:10px;background:var(--card)}.fr-callout-k,.fr-pair-k{font-size:.8rem;color:var(--ac);font-weight:600;margin-bottom:.25rem}.fr-list,.fr-tl{margin:.85rem 0}.fr-list-k{font-weight:600;color:var(--hd);margin-bottom:.35rem}.fr-list ul{margin:.25rem 0 0;padding-inline-start:1.25rem}.fr-list li{margin:.3rem 0}.fr-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0}@media(max-width:560px){.fr-pair{grid-template-columns:1fr}}.fr-pair-col{padding:.75rem .9rem;border:1px solid var(--ln);border-radius:10px;background:var(--card)}.fr-tl ol{list-style:none;margin:.3rem 0 0;padding:0;border-inline-start:2px solid var(--ln);padding-inline-start:1rem}.fr-tl li{margin:.55rem 0}.fr-tl-w{display:inline-block;font-size:.82rem;color:var(--ac);font-weight:600;margin-inline-end:.5rem}.fr-div{border:0;border-top:1px dashed var(--ln);margin:1.25rem 0}.fr-profile{margin:1.35rem 0 .4rem;padding:1rem 1.15rem;border:1px solid var(--ln);border-radius:12px;background:var(--card)}.fr-profile-k{font-family:Georgia,serif;font-size:1.08rem;color:var(--hd);font-weight:600;margin:0 0 .6rem}.fr-profile-grid{display:grid;gap:.55rem}.fr-profile-item{display:flex;flex-wrap:wrap;gap:.35rem .6rem;font-size:.95rem}.fr-profile-item b{color:var(--ac);font-weight:600}.fr-attr{margin-top:.9rem;font-size:.82rem;color:var(--sub)}footer.promo{margin-top:2rem;padding-top:1.1rem;border-top:1px dashed var(--ln);font-size:.86rem;color:var(--sub);line-height:1.65}footer.promo a{color:var(--ac);text-decoration:underline;text-underline-offset:2px}</style><main><header class="cover"><p class="brand">Melete</p><h1>${esc(cover.title)}</h1>${subtitle}</header>${freeHtml}${items}${footer}</main></html>`])
  }else{
    if(!Array.isArray(images)||!images.length)throw Error()
    for(const [i,data] of images.entries()){

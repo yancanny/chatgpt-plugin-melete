@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 0.2.0 — 2026.12.20
+
+- Seite „Freier Rückblick“ nach der Selbstbeobachtung hinzugefügt: wird im selben Durchlauf von der gewählten KI samt optionaler fundierter Karte erzeugt (standardmäßig aktiv, unter Mehr → Erweitert abschaltbar, ohne Leerseite).
+- PNG- und Offline-HTML-Export aktualisiert: „KI und ich…“-Titel mit ursprünglichem lokalem Datum (bleibt beim Re-Export erhalten), Freier Rückblick zuerst (max. 4 PNG-Seiten), danach öffentliche Karten und einmalige melete-skill-Fußzeile am Ende (mit GitHub-Link im HTML).
+- Der Export enthält standardmäßig den vollständigen freien Rückblick. Ohne diese Option enthält er nur öffentliche Beobachtungen und einen Rückblick aus öffentlichen Karten. HTML enthält standardmäßig auch „Du selbst“.
+- Code-Lizenz von Apache-2.0 auf MITNC-1.0 (benutzerdefinierte Source-Available-Lizenz) umgestellt; Lens und Doku bleiben CC BY 4.0, frühere Apache-2.0-Versionen behalten ihre ursprüngliche Lizenz.
+
 ## 0.1.0 — 2026.12.20
 
 - Erste lokale Entwicklungsversion (`0.1.0`) des Melete Desktop-Plugins & MCP App für ChatGPT Work und Codex.

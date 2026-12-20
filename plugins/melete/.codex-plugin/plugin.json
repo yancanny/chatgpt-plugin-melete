@@ -1,9 +1,9 @@
 {
   "name":"melete",
-  "version":"0.1.0",
+  "version":"0.2.0",
   "description":"Review a selected conversation with evidence and one experiment. 复盘选定的协作片段，核对出处，试一个小改变。",
   "repository":"https://github.com/yancanny/chatgpt-plugin-melete",
-  "license":"Apache-2.0 AND CC-BY-4.0",
+  "license":"LicenseRef-MITNC-1.0 AND CC-BY-4.0",
   "skills":"./skills/",
   "mcpServers":"./.mcp.json",
   "interface":{

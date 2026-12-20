@@ -4,7 +4,7 @@
 
 **Melete** 帮你复盘一段你明确选定的 AI 协作记录——从「人用 AI」「AI 对你」「与社会」「自己」四个方向照见具体事实与判断，并留下一个可检验的小实验。
 
-> **GitHub · v0.1.0 · 预览版**
+> **GitHub · v0.2.0 · 预览版**
 
 ## 目标平台与验证状态
 
@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | 本机 MCP stdio 服务（`plugins/melete/server.mjs`） | **已实测** | 已用 Node.js、MCP SDK 客户端与 `node --test test/*.mjs` 验证，运行零第三方依赖。 |
 | MCP App 界面（九语、八文明、浅深色、320–1280px） | **已实测** | 已在本机 Chrome iframe + 真实 stdio MCP 进程下用虚构数据验证与人工看图核对。 |
-| 长图 (PNG) 与离线 HTML 导出及隐私边界 | **已实测** | 已实测仅导出 `H / A / S` 公开卡、安全转义、多页分页，并排除 `I` 域、出处、总评与实验。 |
+| 长图 (PNG) 与离线 HTML 导出 | **已在 Chrome 实测** | 用合成报告验证公开 PNG、HTML 自我观察开关、安全转义和多页导出。 |
 | 真实 ChatGPT Work / Codex 桌面端安装与入口 | **待验证** | 真实桌面 Work 与 Codex 内的插件加载、全局/会话双入口表现及真实模型联调待宿主实机验证。 |
 
 ## 运行要求
@@ -24,11 +24,11 @@
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.1.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.2.0
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete` · `open_melete` · `ui://melete/review-0.1.0.html`
+`Open Melete` · `open_melete` · `ui://melete/review-0.2.0.html`
 
 ## 首次使用与材料选择
 
@@ -41,7 +41,7 @@ codex plugin add melete@melete-desktop
 ## 本机保存与导出范围
 
 - **复盘记录：** 保存在 `~/.melete/chatgpt/reviews/melete-<uuid>.json`（权限 `0600`）。
-- **导出文件（PNG / 离线 HTML）：** 保存在 `~/.melete/chatgpt/exports/Melete-<uuid>.*`，**仅包含公开观察卡（`H`、`A`、`S`）**，自动排除「自己（`I`）」、原文出处、总评、下次实验与原始对话；公开分享前仍请自行核对。
+- **导出文件（PNG / 离线 HTML）：** 保存在 `~/.melete/chatgpt/exports/Melete-<uuid>.*`。默认导出完整的自由复盘。关闭隐私选项后，只导出公开观察和基于公开卡片的自由复盘。HTML 默认还包含自我观察。 导出不含原文出处、总评、下次实验和原始对话。公开分享前请核对内容。
 - 全程无外部联网请求、无遥测上报、无云端同步。
 
 ## 清理与卸载
@@ -52,7 +52,7 @@ codex plugin add melete@melete-desktop
 
 ## 许可
 
-- 代码：Apache-2.0（见 `LICENSE`、`NOTICE`）
+- 代码：自 v0.2.0 起许可证从 Apache-2.0 切换为 **MITNC-1.0**（自定义源码可用许可，`LicenseRef-MITNC-1.0`，见 `LICENSE`、`NOTICE`）；此前按 Apache-2.0 发布的旧版与副本仍保留原授权。
 - 照见图谱与文档：CC-BY-4.0
 
 ## 选择适合你的 Melete

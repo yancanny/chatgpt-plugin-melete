@@ -11,6 +11,28 @@
  pt:'Analise em português o material que selecionei nesta conversa e salve a revisão localmente.',
  ru:'Разбери на русском языке выбранные мной материалы этой беседы и сохрани отчёт на устройстве.'
  }
+ const freeOn={
+  zh:'同时在同一轮 save_review 中附上自由复盘（freeReview：基于本次选定脱敏材料的自由正文 blocks 及有依据的固定展示模块 profileCard；无依据则省略该卡，不把私密自我观察或敏感信息写入），不要额外追问风格。',
+  en:'In the same save_review call, also include freeReview (free-form prose blocks from the selected redacted material plus an optional grounded profileCard; omit profileCard if unsupported, keep private self-observations out, and do not ask follow-up style questions).',
+  ja:'同じ save_review 呼び出しに freeReview（選んだ匿名化資料に基づく自由記述 blocks と根拠のある任意 profileCard。私的な自己観察は入れず、スタイル確認の追加質問はしない）も含めてください。',
+  ko:'같은 save_review 호출에 freeReview(선택한 익명화 자료 기반의 자유 본문 blocks와 근거 있는 선택적 profileCard; 사적 자기 관찰 제외, 스타일 추가 질문 금지)도 함께 담아 주세요.',
+  fr:'Dans le même appel save_review, ajoute aussi freeReview (texte libre en blocks à partir de ma sélection anonymisée et profileCard facultative si fondée, sans observations privées I et sans question supplémentaire de style).',
+  de:'Füge im selben save_review-Aufruf auch freeReview hinzu (freie Prosa-Blocks aus meiner anonymisierten Auswahl plus optionale fundierte profileCard, ohne private I-Beobachtungen und ohne Stil-Rückfragen).',
+  es:'En la misma llamada a save_review incluye también freeReview (texto libre en blocks a partir de mi selección anonimizada y profileCard opcional si tiene base, sin observaciones privadas I ni preguntas extra de estilo).',
+  pt:'Na mesma chamada de save_review inclua também freeReview (prosa livre em blocks com base na minha seleção anonimizada e profileCard opcional se houver base, sem observações privadas I nem perguntas extras de estilo).',
+  ru:'В том же вызове save_review добавь freeReview (свободный текст в blocks на основе выбранного обезличенного материала и необязательную profileCard при наличии оснований, без личных наблюдений I и дополнительных вопросов о стиле).'
+ }
+ const freeOff={
+  zh:'本次已关闭自由复盘，请省略 freeReview。',
+  en:'Free reflection is turned off for this run; omit freeReview.',
+  ja:'今回は自由振り返りがオフのため、freeReview は省略してください。',
+  ko:'이번 실행에서는 자유 회고가 꺼져 있으므로 freeReview를 생략해 주세요.',
+  fr:'La réflexion libre est désactivée pour cette fois ; omets freeReview.',
+  de:'Der freie Rückblick ist diesmal deaktiviert; lasse freeReview weg.',
+  es:'La reflexión libre está desactivada esta vez; omite freeReview.',
+  pt:'A reflexão livre está desativada desta vez; omita freeReview.',
+  ru:'Свободный разбор отключён для этого запуска; пропусти freeReview.'
+ }
  const normalize=x=>String(x||'').toLowerCase().split(/[-_]/)[0]
  let locale,serial=0
  const pending=new Map()
@@ -42,7 +64,7 @@
     pending.delete(m.id)
    }
  })
- const ready=request('ui/initialize',{appInfo:{name:'melete',version:'0.1.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(res=>{
+ const ready=request('ui/initialize',{appInfo:{name:'melete',version:'0.2.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(res=>{
    post({method:'ui/notifications/initialized',params:{}})
    context(res.hostContext)
    return true
@@ -69,17 +91,28 @@
     if(!Array.isArray(rows))throw Error('host')
     return rows
    },
-   async export(r,format,lang,labels){
-     const cards=(r?.cards||[]).filter(c=>c.domain!=='I').map(c=>({...c,label:labels[c.domain]}))
-     if(!cards.length)throw Error('empty')
-     const images=format==='png'?pages(cards,lang):[]
-     const response=await tool('review_export',{id:r.id,format,lang,labels,images})
+   async export(r,format,lang,labels,opts){
+     const includeFullFree=opts?.includeSelf!==false
+     const includeSelf=format==='html'&&includeFullFree
+     const publicCards=(r?.cards||[]).filter(c=>c.domain!=='I').map(c=>({...c,label:labels[c.domain]}))
+     const exportCards=includeSelf?(r?.cards||[]).map(c=>({...c,label:labels[c.domain]||c.domain})):publicCards
+     const fullFree=window.meleteFree?.normalizeFreeReview(r?.freeReview)
+     const publicFree=window.meleteFree?.normalizeFreeReview(r?.publicFreeReview)
+     let free=includeFullFree?(fullFree||publicFree||null):(publicFree||null)
+     if(format==='png'&&!free&&fullFree&&publicCards.length){
+         const fl=window.meleteFree.freeReviewLabels(lang)
+         const blocks=publicCards.slice(0,8).map((c,i)=>({type:'prose',priority:i<3?1:2,text:[c.title,String(c.body||'').split(/\n[ \t]*\n/).slice(1).join(' ').trim()||c.eventTitle].filter(Boolean).join('：')})).filter(b=>b.text)
+         free=window.meleteFree.normalizeFreeReview({title:fl.tab,blocks})
+     }
+     if(!exportCards.length&&!free)throw Error('empty')
+     const images=format==='png'?pages(publicCards,lang,{freeReview:free,report:r}):[]
+     const response=await tool('review_export',{id:r.id,format,lang,labels,images,includeSelf})
      const files=response?.structuredContent?.files
      if(!Array.isArray(files)||!files.length)throw Error('host')
      return files
    },
    async clear(ids){if(ids.length)await tool('review_clear',{confirmed:true,ids})},
-   async start(intent,lang){
+   async start(intent,lang,opts){
     const followUp={
       zh:'如果范围不清楚，请先问我要片段。只用我选的内容，脱敏后调用一次 save_review，每张卡附出处，最后给一个可检验的小实验。',
       en:'If unclear, ask me for an excerpt first. Use only my selection. Call save_review once with a redacted report, a source for each card and a testable experiment.',
@@ -91,7 +124,9 @@
       pt:'Em caso de dúvida, peça um trecho. Use apenas minha seleção anonimizada e chame save_review uma vez com uma fonte por cartão e um experimento verificável.',
       ru:'Если нужно, запроси фрагмент. Обезличь только выбранное, укажи источник для каждой карточки, добавь проверяемый эксперимент и вызови save_review один раз.'
     }
-    const text=['Melete · '+(prompts[lang]||prompts.en),followUp[lang]||followUp.en,String(intent||'').slice(0,500)].join('\n').trim()
+    const wantFree=!opts||opts.enableFreeReview!==false
+    const freeLine=(wantFree?freeOn:freeOff)[lang]||(wantFree?freeOn.en:freeOff.en)
+    const text=['Melete · '+(prompts[lang]||prompts.en),followUp[lang]||followUp.en,freeLine,String(intent||'').slice(0,500)].join('\n').trim()
     if(await ready)return request('ui/message',{role:'user',content:[{type:'text',text}]})
     if(window.openai?.sendFollowUpMessage)return openai.sendFollowUpMessage({prompt:text})
     throw Error('host')
