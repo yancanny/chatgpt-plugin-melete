@@ -118,7 +118,7 @@ export class AppServerClient {
       this.pending.clear()
     })
     await this.request('initialize', {
-      clientInfo: { name: 'melete-review', title: 'Melete Review', version: '0.5.0' },
+      clientInfo: { name: 'melete-review', title: 'Melete Review', version: '0.5.1' },
       capabilities: { experimentalApi: false },
     })
     this.notify('initialized', {})

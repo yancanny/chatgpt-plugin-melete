@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 0.5.1 — 2026.12.21 · Prisma Max
+
+- Les quatre onglets principaux gardent leur position quand vous changez de page, même si la barre de défilement apparaît ou disparaît.
+
 ## 0.2.0 — 2026.12.20
 
 - Ajout de la page « Réflexion libre » après l’observation de soi, générée en une seule passe par l’IA choisie avec texte libre et carte facultative fondée (activée par défaut, désactivable dans Plus → Avancé, sans page vide).

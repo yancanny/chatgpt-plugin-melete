@@ -111,6 +111,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
   color: var(--t1);
   font-family: var(--font-body);
   background:
@@ -275,6 +276,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   flex-wrap: wrap;
 }
 .mel-tab {
+  font-weight: 500;
   font-size: var(--text-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -296,7 +298,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
   color: var(--ac);
   border-color: color-mix(in srgb, var(--ac) 48%, transparent);
   background: color-mix(in srgb, var(--paper) 65%, transparent);
-  font-weight: 500;
 }
 .mel-tab-badge {
   font-size: 11px;
@@ -2041,16 +2042,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '取消',
       clearDone: '已清空本插件记录。',
       settingsChangelog: '更新日志',
-      changelogVer: '0.5.0',
-      changelogDate: '2026.12.20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026.12.21',
       changelogItems: [
-        "万花筒新增 9 件官方新器物（协作配料表、取舍切口、借来的掌声、片尾字幕、多米诺、同字异物、跨轮回响、删剩下的诗、协作天气图），支持深浅纸墨色与零 JS 离线 HTML；并修复分享长图多页拼接压缩清晰度问题。",
-        "破坏性变更（Pro → Max）：本版因结构瘦身移除早期旧格式兼容，升级为 Melete 2026.12.20 · Prisma Max；以 Prisma Pro 格式为起始基线，旧文件不会被删除，如需保留早期排版请先导出。",
-        "常规复盘默认最多展示 4 张卡，其余收进底部「展开其余 N 条观察（完整档案）」折叠区。 优化 Codex 本机复盘提示词：标题取消单一「……者」模具，改为 4–16 字起伏节奏与四域差异口气（H 偶发直白点破代价、A 去术语查账、S 克制编辑、I 直白可靠伙伴）；自由复盘改为精选 4–6 张与新增自动居中排布的 flow 关系流转图解卡，修复 Bento 宽度溢出行。",
-        "侧边栏显示名更新为 Melete Review（插件清单暂仅支持单一静态名称）。",
-        "接入 Codex 官方 app-server v2 本机历史读取与独立临时只读任务：覆盖当前账号活跃与归档会话，按 60,000 字符智能预算精读并显示实时进度与「取消」，不向当前聊天发送指令消息；无内置 CLI 时优雅降级。",
-        "提示词补齐云端历史/记忆软规则（对齐 melete-skill）：若官方内置能力可用且获准会一并只读参考，否则跳过并如实说明覆盖范围。",
-        "Prisma Pro 界面完全拉齐：互动万花筒支持筛选、置顶底色主卡、盲盒 3 选 1 布局、真实 SVG 思维导图与白名单静态 SVG 图解；扉页总评默认折叠，「启用 AI 自由复盘」迁入设置页并附 i 隐私提醒。"
+        "切换四个主页面时，导航标签保持原位，包括滚动条出现或消失时。"
       ],
       changelogFullLink: '在 GitHub 查看完整更新日志',
       settingsAbout: '关于',
@@ -2167,16 +2162,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancel',
       clearDone: 'Plugin records cleared.',
       settingsChangelog: 'Changelog',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "Added 9 new official Kaleidoscope artifacts (ingredients, cutout, applause SOLO, credits, domino, volvelle, echo, erasure poem, weather map) with Light/Dark editorial styling and zero-JS offline HTML; fixed multi-page share PNG stitching.",
-        "Breaking change (Pro → Max): Edition upgraded to Melete 2026.12.20 · Prisma Max after removing pre-Prisma legacy layout branches. Prisma Pro is the new baseline; old files are never auto-deleted—export legacy layouts before upgrading.",
-        "Caps each domain view at 4 observation cards by default with a collapsible full-archive toggle below. Refined Codex review prompts: replaced the rigid noun-label title template with varied 4–16 CJK-char (or equivalent) pacing and four domain voices (H occasional candid cost notes, A plain-language auditing, S restrained editor, I caring-blunt partner); narrowed free reflection to 4–6 cards, added auto-laid-out flow diagrams with centered rows and edge-label pills, and fixed Bento row overflow.",
-        "Renamed sidebar display label to Melete Review (plugin manifests currently support a single static display name).",
-        "Added direct local Codex history reading and independent ephemeral read-only execution via official codex app-server v2 (active + archived threads for currentAccountOnly, smart 60,000-char digest, live progress, cancel support, honest coverage note, and graceful fallback when the bundled CLI is unavailable).",
-        "Aligned cloud history/memory guidance with melete-skill: no empty toggle in Settings; prompts include official built-in history/memory read-only when available and skip cleanly otherwise.",
-        "Brought the in-app Prisma Pro UI to full parity: interactive kaleidoscope cards (filters, pinned baseline card, 3-way blind-box layout, real SVG mindmap, sanitized static-SVG diagrams), collapsible cover overview, and Enable AI free reflection moved into Settings with an i privacy note."
+        "The four main tabs stay in place as you switch pages, including when the scrollbar appears or disappears."
       ],
       changelogFullLink: 'View full changelog on GitHub',
       settingsAbout: 'About',
@@ -2293,16 +2282,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'キャンセル',
       clearDone: 'プラグイン記録を消去しました。',
       settingsChangelog: '更新履歴',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "万華鏡に9種の新表現（配合表、切り抜き、拍手とSOLO、エンドロール、ドミノ、回転辞書、反響メモ、消し残し詩、協働天気図）を追加し、共有画像の縦長結合を修正。",
-        "破壊的変更（Pro → Max）：旧形式の互換分岐を整理したため、Melete 2026.12.20 · Prisma Max へ昇格しました。Prisma Pro を基準とし、古いファイルは自動削除されません。旧レイアウトを残したい場合は先に書き出してください。",
-        "各領域の初期表示を最大4枚とし、残りを下部の全アーカイブ折りたたみに格納しました。 Codex 振り返りプロンプトを刷新：画一的なタイトル型をやめ、4領域の口調と自由振り返り4〜6枚・自動レイアウトの flow 図解カードを追加し、Bento 行のはみ出しを修正しました。",
-        "サイドバーの表示名を Melete Review に変更（マニフェスト仕様上、単一の固定名のみ対応）。",
-        "公式 codex app-server v2 によるローカル Codex 履歴読み取りと独立した一時読み取り専用タスクを追加（現在アカウントの通常・アーカイブ済みスレッドを対象、60,000文字のスマート要約、進捗表示とキャンセル、カバレッジ明記、CLI 非搭載時はフォールバック）。",
-        "クラウド履歴・メモリの指針を melete-skill と揃え、設定に空トグルは置かず、公式の組み込み機能がある場合のみ読み取り専用で参照します。",
-        "Prisma Pro のインタラクティブ万華鏡 UI（絞り込み、固定のベースラインカード、3種レイアウト、SVG マインドマップ、安全な静的 SVG 図解）と折りたたみ概要に対応し、「AI 自由振り返りを有効にする」を設定画面の i プライバシー案内付きへ移動。"
+        "ページを切り替えてスクロールバーの表示が変わっても、四つのメインタブが同じ位置に留まります。"
       ],
       changelogFullLink: 'GitHub で完全な更新履歴を見る',
       settingsAbout: 'このプラグインについて',
@@ -2419,16 +2402,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '취소',
       clearDone: '플러그인 기록을 모두 지웠습니다.',
       settingsChangelog: '변경 기록',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "만화경 공식 오브젝트 9종(성분표, 오려내기, 박수 SOLO, 크레딧, 도미노, 회전 사전, 회상 연결, 지워 남긴 시, 협업 일기도)을 추가하고 공유 PNG 병합 버그를 수정했습니다.",
-        "호환성 변경(Pro → Max): 이전 레거시 레이아웃 분기를 정리해 Melete 2026.12.20 · Prisma Max로 승격했습니다. Prisma Pro를 기준으로 삼으며 기존 파일은 자동 삭제되지 않습니다. 이전 레이아웃을 보존하려면 먼저 내보내세요.",
-        "영역별 기본 표시를 최대 4장으로 제한하고 나머지를 하단 전체 보관함 접기에 담았습니다. Codex 복기 프롬프트 개선: 획일적 제목 틀을 벗어나 4개 영역 말투, 자유 복기 4~6장, 자동 정렬 flow 흐름도 카드를 추가하고 Bento 줄 넘침을 수정했습니다.",
-        "사이드바 표시 이름을 Melete Review로 변경했습니다(플러그인 매니페스트는 단일 고정 이름만 지원).",
-        "공식 codex app-server v2 기반 로컬 Codex 기록 조회와 독립된 임시 읽기 전용 실행을 추가했습니다(현재 계정의 활성·보관 스레드 포함, 60,000자 스마트 요약, 실시간 진행·취소, 실제 범위 표시, CLI 미탑재 시 폴백).",
-        "클라우드 기록/메모리 안내를 melete-skill에 맞춰 빈 설정 토글 없이 공식 내장 기능이 있을 때만 읽기 전용으로 참고합니다.",
-        "Prisma Pro 인터랙티브 만화경 UI(필터, 고정 기준 카드, 3종 레이아웃, 실제 SVG 마인드맵, 안전한 정적 SVG 도표)와 접히는 요약을 맞추고, AI 자유 회고 켜기 옵션을 설정 화면의 i 개인정보 안내와 함께 이동했습니다."
+        "페이지를 전환할 때 스크롤바가 나타나거나 사라져도 네 개의 주요 탭 위치가 유지됩니다."
       ],
       changelogFullLink: 'GitHub에서 전체 변경 로그 보기',
       settingsAbout: '정보',
@@ -2545,16 +2522,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros del plugin borrados.',
       settingsChangelog: 'Registro de cambios',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "Añadidos 9 nuevos artefactos oficiales al caleidoscopio (ingredientes, recorte, aplauso SOLO, créditos, dominó, volvelle, eco, poema borrado y mapa del tiempo) y corregida la exportación PNG.",
-        "Cambio incompatible (Pro → Max): Se eliminaron ramas de diseño anteriores a Prisma, elevando la edición a Melete 2026.12.20 · Prisma Max. Prisma Pro es la base; los archivos antiguos no se borran automáticamente (expórtalos antes si deseas conservar su diseño).",
-        "Limita cada ámbito a 4 tarjetas iniciales con archivo completo plegable. Mejora los prompts de Codex: títulos variados, voces diferenciadas por ámbito, reflexión libre de 4–6 tarjetas, diagramas flow autoalineados y corrección de desbordamiento Bento.",
-        "Se cambió el nombre visible en la barra lateral a Melete Review (el manifiesto solo admite un nombre estático).",
-        "Se añadió lectura local del historial de Codex y ejecución independiente de solo lectura mediante codex app-server v2 (hilos activos y archivados de la cuenta actual, resumen inteligente de 60.000 caracteres, progreso en vivo, cancelación, cobertura transparente y reserva si falta el CLI).",
-        "Regla de historial/memoria en la nube alineada con melete-skill: sin interruptor vacío en Ajustes; solo se incluye si el entorno ofrece capacidad oficial integrada.",
-        "Paridad completa con Prisma Pro: caleidoscopio interactivo (filtros, tarjeta base fija, 3 diseños, mapa mental SVG real y diagramas SVG estáticos seguros), resumen plegable y opción de reflexión libre movida a Ajustes con aviso i de privacidad."
+        "Las cuatro pestañas principales mantienen su posición al cambiar de página, incluso cuando aparece o desaparece la barra de desplazamiento."
       ],
       changelogFullLink: 'Ver historial completo en GitHub',
       settingsAbout: 'Acerca de',
@@ -2671,16 +2642,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Annuler',
       clearDone: 'Données du plugin effacées.',
       settingsChangelog: 'Journal des changements',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "Ajout de 9 nouveaux objets officiels au kaléidoscope et correction de la fusion des images PNG partagées.",
-        "Changement majeur (Pro → Max) : suppression des anciens formats antérieurs à Prisma et passage à Melete 2026.12.20 · Prisma Max. Prisma Pro devient la base ; les anciens fichiers ne sont jamais supprimés automatiquement (exportez-les avant si besoin).",
-        "Limite chaque domaine à 4 cartes par défaut avec archive complète repliable. Prompts Codex affinés : titres variés, tons propres à chaque domaine, réflexion libre 4–6 cartes, schémas flow auto-agencés et correction du débordement Bento.",
-        "Nom affiché dans la barre latérale mis à jour en Melete Review (le manifeste n’accepte qu’un nom statique unique).",
-        "Lecture locale de l’historique Codex et tâche indépendante en lecture seule via codex app-server v2 (fils actifs et archivés du compte courant, synthèse intelligente de 60 000 caractères, progression en direct, annulation, couverture explicite et repli sans CLI).",
-        "Règle cloud alignée sur melete-skill : pas d’option vide dans Réglages ; l’historique/mémoire officiel intégré est inclus uniquement s’il est disponible.",
-        "Parité complète Prisma Pro : kaléidoscope interactif (filtres, carte de repère épinglée, 3 mises en page, carte mentale SVG réelle, schémas SVG statiques sûrs), aperçu repliable et activation déplacée dans Réglages avec note de confidentialité i."
+        "Les quatre onglets principaux gardent leur position quand vous changez de page, même si la barre de défilement apparaît ou disparaît."
       ],
       changelogFullLink: 'Voir l’historique complet sur GitHub',
       settingsAbout: 'À propos',
@@ -2797,16 +2762,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Abbrechen',
       clearDone: 'Plugin-Aufzeichnungen gelöscht.',
       settingsChangelog: 'Änderungsprotokoll',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "9 neue offizielle Kaleidoskop-Elemente ergänzt und PNG-Zusammenführung beim Export behoben.",
-        "Breaking Change (Pro → Max): Ältere Layout-Zweige vor Prisma wurden entfernt, die Edition steigt auf Melete 2026.12.20 · Prisma Max. Prisma Pro ist die neue Basis; alte Dateien werden nicht automatisch gelöscht (bei Bedarf vorher exportieren).",
-        "Begrenzt jeden Bereich standardmäßig auf 4 Karten mit einklappbarem Vollarchiv. Codex-Prompts verfeinert: abwechslungsreiche Titel, bereichsspezifischer Ton, 4–6 Karten im freien Rückblick, automatische flow-Diagramme und korrigierter Bento-Zeilenumbruch.",
-        "Anzeigename in der Seitenleiste auf Melete Review geändert (das Manifest unterstützt derzeit nur einen statischen Namen).",
-        "Direktes Lesen lokaler Codex-Verläufe und unabhängige schreibgeschützte Ausführung über codex app-server v2 (aktive und archivierte Threads des aktuellen Kontos, intelligentes 60.000-Zeichen-Budget, Fortschritt, Abbruch, transparente Abdeckung und Fallback ohne CLI).",
-        "Cloud-Regel an melete-skill angeglichen: kein leerer Schalter in den Einstellungen; offizielle integrierte Verlaufs-/Speicherfunktionen werden nur genutzt, wenn verfügbar.",
-        "Volle Prisma-Pro-Parität: interaktives Kaleidoskop (Filter, angeheftete Basiskarte, 3 Layouts, echte SVG-Mindmap, geprüfte statische SVG-Diagramme), klappbarer Überblick und Schalter für freien Rückblick in den Einstellungen mit Datenschutz-Hinweis i."
+        "Beim Seitenwechsel bleiben die vier Hauptregister an ihrer Position, auch wenn die Bildlaufleiste ein- oder ausgeblendet wird."
       ],
       changelogFullLink: 'Vollständiges Änderungsprotokoll auf GitHub',
       settingsAbout: 'Über',
@@ -2923,16 +2882,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Отмена',
       clearDone: 'Записи плагина очищены.',
       settingsChangelog: 'История изменений',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "Добавлены 9 новых официальных элементов калейдоскопа и исправлено склеивание PNG при экспорте.",
-        "Несовместимое изменение (Pro → Max): убраны устаревшие ветки макетов до Prisma, выпуск повышен до Melete 2026.12.20 · Prisma Max. Базовым форматом становится Prisma Pro; старые файлы не удаляются автоматически (экспортируйте их заранее при необходимости).",
-        "По умолчанию в каждом разделе до 4 карточек с раскрываемым полным архивом. Обновлены промпты Codex: живые заголовки, тон по разделам, свободный разбор на 4–6 карточек, авто-схемы flow и исправленный перенос строк в Bento.",
-        "Название в боковой панели обновлено на Melete Review (манифест плагина пока поддерживает только одно статическое имя).",
-        "Добавлено прямое чтение локальной истории Codex и независимый временный запуск только для чтения через codex app-server v2 (активные и архивные диалоги текущего аккаунта, умный лимит 60 000 символов, прогресс, отмена, прозрачный охват и откат без встроенного CLI).",
-        "Правило облачной истории и памяти согласовано с melete-skill: без пустого переключателя в настройках; официальные встроенные возможности учитываются только при наличии.",
-        "Полный паритет интерфейса Prisma Pro: интерактивный калейдоскоп (фильтры, закреплённая базовая карточка, 3 макета, настоящая SVG-карта мыслей и безопасные статические SVG-схемы), сворачиваемый обзор и переключатель свободного разбора в настройках с подсказкой i."
+        "Четыре основные вкладки остаются на месте при переключении страниц, даже при появлении или исчезновении полосы прокрутки."
       ],
       changelogFullLink: 'Полный журнал изменений на GitHub',
       settingsAbout: 'О плагине',
@@ -3049,16 +3002,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros do plugin limpos.',
       settingsChangelog: 'Registro de alterações',
-      changelogVer: '0.5.0',
-      changelogDate: '2026-12-20',
+      changelogVer: '0.5.1',
+      changelogDate: '2026-12-21',
       changelogItems: [
-        "Adicionados 9 novos artefatos oficiais ao caleidoscópio e corrigida a junção de imagens PNG.",
-        "Mudança incompatível (Pro → Max): ramos de layout anteriores ao Prisma foram removidos e a edição subiu para Melete 2026.12.20 · Prisma Max. Prisma Pro passa a ser a base; arquivos antigos não são apagados automaticamente (exporte-os antes se quiser manter o layout).",
-        "Limita cada domínio a 4 cartões iniciais com arquivo completo recolhível. Prompts Codex aprimorados: títulos variados, vozes por domínio, reflexão livre com 4–6 cartões, diagramas flow automáticos e correção de estouro Bento.",
-        "Nome exibido na barra lateral atualizado para Melete Review (o manifesto aceita apenas um nome estático único).",
-        "Adicionada leitura local do histórico do Codex e execução independente somente leitura via codex app-server v2 (conversas ativas e arquivadas da conta atual, resumo inteligente de 60.000 caracteres, progresso ao vivo, cancelamento, cobertura explícita e fallback sem CLI).",
-        "Regra de nuvem alinhada ao melete-skill: sem interruptor vazio em Configurações; recursos oficiais integrados são usados apenas quando disponíveis.",
-        "Paridade completa Prisma Pro: caleidoscópio interativo (filtros, cartão base fixado, 3 layouts, mapa mental SVG real e diagramas SVG estáticos seguros), resumo recolhível e opção de reflexão livre movida para Configurações com aviso i de privacidade."
+        "As quatro abas principais mantêm a posição ao trocar de página, mesmo quando a barra de rolagem aparece ou desaparece."
       ],
       changelogFullLink: 'Ver registro completo no GitHub',
       settingsAbout: 'Sobre',

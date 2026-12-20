@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.5.1 — 2026.12.21 · Prisma Max
+
+- Beim Seitenwechsel bleiben die vier Hauptregister an ihrer Position, auch wenn die Bildlaufleiste ein- oder ausgeblendet wird.
+
 ## 0.2.0 — 2026.12.20
 
 - Seite „Freier Rückblick“ nach der Selbstbeobachtung hinzugefügt: wird im selben Durchlauf von der gewählten KI samt optionaler fundierter Karte erzeugt (standardmäßig aktiv, unter Mehr → Erweitert abschaltbar, ohne Leerseite).

@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.5.1 — 2026.12.21 · Prisma Max
+
+- As quatro abas principais mantêm a posição ao trocar de página, mesmo quando a barra de rolagem aparece ou desaparece.
+
 ## 0.2.0 — 2026.12.20
 
 - Adicionada a página «Reflexão livre» após a auto-observação, gerada na mesma execução pela IA escolhida com texto livre e cartão opcional com base real (ativa por padrão, desativável em Mais → Avançado, sem página vazia).

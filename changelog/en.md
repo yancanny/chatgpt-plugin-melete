@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 2026.12.21 · Prisma Max
+
+- The four main tabs stay in place as you switch pages, including when the scrollbar appears or disappears.
+
 ## 0.2.0 — 2026.12.20
 
 - Added Free reflection as a sibling page after Self-observation, generated in the same single run by the AI you chose from selected redacted material with an optional grounded profile card; on by default and toggleable in More → Advanced, leaving no blank page when off or empty.

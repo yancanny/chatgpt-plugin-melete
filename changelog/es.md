@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.5.1 — 2026.12.21 · Prisma Max
+
+- Las cuatro pestañas principales mantienen su posición al cambiar de página, incluso cuando aparece o desaparece la barra de desplazamiento.
+
 ## 0.2.0 — 2026.12.20
 
 - Añadida la página «Reflexión libre» junto a la observación personal, generada en una sola pasada por la IA que elegiste con texto libre y tarjeta opcional con base real (activa por defecto, desactivable en Más → Avanzado, sin páginas vacías).

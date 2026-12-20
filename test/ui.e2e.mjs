@@ -43,6 +43,8 @@ page.on('request', r => {
 let hostRejectMode = '' // '' | 'start' | 'export' | 'list'
 let hostDisconnect = false
 const prompts = []
+const startRequests = []
+let completedReportId
 
 try {
   const serverCwd = resolve('plugins/melete')
@@ -67,6 +69,16 @@ try {
       }
     }
     if (method === 'tools/call') {
+      if (params.name === 'review_start') {
+        if (hostRejectMode === 'start') return {isError: true, content: [{type: 'text', text: 'Denied'}]}
+        startRequests.push(params.arguments)
+        return {structuredContent: {jobId: 'synthetic-job', phase: 'scanning'}}
+      }
+      if (params.name === 'review_status') {
+        return {structuredContent: completedReportId
+          ? {status: 'done', reportId: completedReportId}
+          : {status: 'running', phase: 'reading'}}
+      }
       if (hostRejectMode === 'list' && params.name === 'review_list') return {isError: true, content: [{type: 'text', text: 'Denied'}]}
       if (hostRejectMode === 'export' && params.name === 'review_export') return {isError: true, content: [{type: 'text', text: 'Export denied'}]}
       return client.callTool(params)
@@ -163,7 +175,8 @@ try {
   hostRejectMode = ''
   await click('.mel-banner.is-err .mel-btn')
   await q('.mel-banner.is-ok').waitFor({timeout: 3000})
-  assert.ok(prompts[0].includes('synthetic intention check'))
+  assert.equal(startRequests[0]?.intention, 'synthetic intention check')
+  assert.deepEqual(prompts, [], 'Independent review must not post a follow-up message')
 
   // 7. Save rich synthetic multi-page report (sentinel per domain, emoji, Japanese, German, unspaced long word, XSS attempt, plus Free Review)
   const longToken = 'Donaudampfschifffahrtsgesellschaftskapitaensmuetzenabzeichen_UNSPACED_SUPERLONGWORD_0123456789'
@@ -223,8 +236,8 @@ try {
   const savedBig = await client.callTool({name: 'save_review', arguments: bigReport})
   assert.ok(savedBig.structuredContent.id)
 
-  // Refresh from Home banner -> lands on Reviews with new report
-  await click('.mel-banner.is-ok .mel-btn-primary')
+  // Completing the independent job opens the new report in Reviews.
+  completedReportId = savedBig.structuredContent.id
   await q('.mel-domains').waitFor({timeout: 4000})
   await shot('06-reviews-1120-dark')
 
@@ -385,6 +398,26 @@ try {
     const setText = await q('.mel-card').innerText()
     assert.ok(setText.length > 40)
   }
+
+  // Main tabs keep the same position on short and long pages.
+  const tabPositions = () => q('.mel-tab').evaluateAll(tabs =>
+    tabs.map(tab => {
+      const {left, top} = tab.getBoundingClientRect()
+      return [left, top]
+    }))
+  await sendCtx({locale: 'en'})
+  await frame.waitForFunction(() => document.documentElement.lang === 'en')
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({width, height: 760})
+    await q('.mel-tab').nth(0).click()
+    const initial = await tabPositions()
+    for (const index of [1, 2, 3, 0]) {
+      await q('.mel-tab').nth(index).click()
+      assert.equal(await q('.mel-tab').nth(index).getAttribute('aria-current'), 'page')
+      assert.deepEqual(await tabPositions(), initial, `Tab position changed at ${width}px`)
+    }
+  }
+  await q('.mel-tab').nth(3).click()
 
   // Cancel clear -> keeps reports; Confirm clear -> empties reports
   await click('.mel-btn-danger')

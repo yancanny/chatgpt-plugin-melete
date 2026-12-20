@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 — 2026.12.21 · Prisma Max
+
+### 中文
+- 切换四个主页面时，导航标签保持原位，包括滚动条出现或消失时。
+
+### English
+- The four main tabs stay in place as you switch pages, including when the scrollbar appears or disappears.
+
 ## 0.5.0 — 2026.12.21 · Prisma Max
 
 ### 中文
