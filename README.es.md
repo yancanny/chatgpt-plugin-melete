@@ -4,7 +4,7 @@
 
 **Melete** te ayuda a revisar un fragmento de conversación elegido explícitamente por ti en cuatro ámbitos (**Tú → IA**, **IA → Tú**, **Con el mundo**, **Tú mismo**) y proponer un pequeño experimento verificable para la próxima vez.
 
-> **GitHub · v0.2.0 · Vista previa**
+> **GitHub · v0.3.0 · Vista previa**
 
 ## Plataformas objetivo y estado de verificación
 
@@ -20,11 +20,11 @@ Dirigido a **ChatGPT Desktop (Work)** y **Codex** mediante `.agents/plugins/mark
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.2.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.0
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete` · `open_melete` · `ui://melete/review-0.2.0.html`
+`Open Melete` · `open_melete` · `ui://melete/review-0.3.0.html`
 
 ## Primer uso, guardado local y desinstalación
 

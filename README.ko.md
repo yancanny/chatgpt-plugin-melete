@@ -4,7 +4,7 @@
 
 **Melete**는 현재 대화에서 직접 선택한 협업 구간을 「나 → AI」「AI → 나」「사회와 함께」「자기 자신」 네 영역으로 돌아보고, 다음에 시도할 작은 실험 한 가지를 정리해 주는 로컬 도구입니다.
 
-> **GitHub · v0.2.0 · 미리 보기**
+> **GitHub · v0.3.0 · 미리 보기**
 
 ## 대상 환경 및 검증 상태
 
@@ -20,11 +20,11 @@
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.2.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.0
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete` · `open_melete` · `ui://melete/review-0.2.0.html`
+`Open Melete` · `open_melete` · `ui://melete/review-0.3.0.html`
 
 ## 처음 사용하기와 자료 선택
 

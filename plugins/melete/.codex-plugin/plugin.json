@@ -1,19 +1,22 @@
 {
-  "name":"melete",
-  "version":"0.2.0",
-  "description":"Review a selected conversation with evidence and one experiment. 复盘选定的协作片段，核对出处，试一个小改变。",
-  "repository":"https://github.com/yancanny/chatgpt-plugin-melete",
-  "license":"LicenseRef-MITNC-1.0 AND CC-BY-4.0",
-  "skills":"./skills/",
-  "mcpServers":"./.mcp.json",
-  "interface":{
-    "displayName":"Melete",
-    "developerName":"Melete contributors",
-    "category":"Productivity",
-    "shortDescription":"Reflect on a conversation · 复盘一段协作",
-    "brandColor":"#BF8358",
-    "logo":"./assets/icon-180.png",
-    "composerIcon":"./assets/icon-180.png",
-    "defaultPrompt":["Open Melete","打开 Melete 复盘"]
+  "name": "melete",
+  "version": "0.3.0",
+  "description": "Review a selected conversation with evidence and one experiment. 复盘选定的协作片段，核对出处，试一个小改变。",
+  "repository": "https://github.com/yancanny/chatgpt-plugin-melete",
+  "license": "LicenseRef-MITNC-1.0 AND CC-BY-4.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Melete",
+    "developerName": "Melete contributors",
+    "category": "Productivity",
+    "shortDescription": "Reflect on a conversation · 复盘一段协作",
+    "brandColor": "#BF8358",
+    "logo": "./assets/icon-180.png",
+    "composerIcon": "./assets/icon-180.png",
+    "defaultPrompt": [
+      "Open Melete",
+      "打开 Melete 复盘"
+    ]
   }
 }

@@ -4,7 +4,7 @@
 
 **Melete** hilft dir, einen ausdrücklich gewählten Gesprächsausschnitt in vier Bereichen (**Mensch → KI**, **KI → Mensch**, **Mit der Welt**, **Du selbst**) auszuwerten und ein kleines, prüfbares Experiment für das nächste Mal festzuhalten.
 
-> **GitHub · v0.2.0 · Vorschau**
+> **GitHub · v0.3.0 · Vorschau**
 
 ## Zielplattformen & Prüfstatus
 
@@ -20,11 +20,11 @@ Gedacht für **ChatGPT Desktop (Work)** und **Codex** über `.agents/plugins/mar
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.2.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.0
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete` · `open_melete` · `ui://melete/review-0.2.0.html`
+`Open Melete` · `open_melete` · `ui://melete/review-0.3.0.html`
 
 ## Nutzung, lokaler Speicher & Deinstallation
 

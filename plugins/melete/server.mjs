@@ -22,7 +22,7 @@ const object = (properties,optional={}) => ({
   additionalProperties:false
 })
 const freeReviewSchema = {
-  description:'Optional Free Review written freely from the user-selected redacted material (never include private I items, secrets, or identifiers). Contains blocks (prose/heading/quote/callout/list/pair/timeline/divider with optional priority 1-3) or body, optional shareBlocks for 4-page export, and an optional grounded profileCard. Omit if the user opted out.',
+  description:'Optional Prisma Pro Free Review (single version) written in a candid partner voice from public H/A/S events and curated redacted short quotes (never include private I items, secrets, or identifiers). Contains optional coverKind, layout (editorial/bento/masonry), voice, tasteProfile ({heading, items:[{label,text,evidence}]}), and cards (6-12 items from mindmap/modeMeter/miniMock/flipCard/spectrum/dotMatrix/splitBar/pills/timeline/stamp/note/customDiagram with priority 1-3 and tone rose/indigo/amber/jade/plum/sky). Legacy blocks format is also accepted. Omit if the user opted out.',
   anyOf:[{type:'object',additionalProperties:true},{type:'null'}]
 }
 const rangeMetaOptional = {
@@ -38,13 +38,15 @@ const storedMetaOptional = {
   createdDateLocal:string(20),
   createdYearLocal:integer(2000,2100),
   coverDate:string(80),
+  coverKind:string(24),
+  freeReviewSource:string(32),
   freeReview:freeReviewSchema
 }
 const card = object({domain:{type:'string',enum:['H','A','S','I']},title:string(180),eventTitle:string(350),body:string(2000),source:string(500)})
 const storedCard = object({domain:{type:'string',enum:['H','A','S','I']},title:string(180),eventTitle:string(350),body:string(2352),source:string(500)})
 const report = object(
   {title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:card},experiment:string(600)},
-  {...rangeMetaOptional,freeReview:freeReviewSchema}
+  {...rangeMetaOptional,coverKind:string(24),freeReview:freeReviewSchema}
 )
 const storedReport = object(
   {title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:storedCard},experiment:string(600)},
@@ -53,7 +55,7 @@ const storedReport = object(
 const annotations = readOnlyHint => ({readOnlyHint,destructiveHint:false,openWorldHint:false})
 const tools = [
  {name:'open_melete',title:'Melete',description:'Open the Melete review page. No access to chat history.',inputSchema:object({}),annotations:annotations(true),_meta:panel},
- {name:'save_review',description:'Save one de-identified review locally only on explicit request. Use only user-selected evidence. H = human collaboration, A = AI performance, S = social impact, I = self-observation. Each title is a judgment. eventTitle describes the event. body explains it. source identifies a turn and a short redacted excerpt. Omit unsupported domains. Include one testable experiment. Unless the user opted out, also include freeReview (free prose blocks + optional grounded profileCard, strictly de-identified without private I items) in the same single call.',inputSchema:report,annotations:annotations(false)},
+ {name:'save_review',description:'Save one de-identified review locally only on explicit request. Use only user-selected evidence. H = human collaboration, A = AI performance, S = social impact, I = self-observation. Each title is a judgment (or single-focus cover title paired with coverKind). eventTitle describes the event. body explains it. source identifies a turn and a short redacted excerpt. Omit unsupported domains. Include one testable experiment. Unless the user opted out, also include Prisma Pro freeReview (tasteProfile + 6-12 declarative kaleidoscope cards in a candid partner voice using public H/A/S events and curated redacted short quotes, strictly without private I items) in the same single call.',inputSchema:report,annotations:annotations(false)},
  {name:'review_list',description:'Show local reports in the Melete page.',inputSchema:object({}),annotations:annotations(true),_meta:{ui:{visibility:['app']}}},
  {name:'review_export',description:'Save observations to local files from the app. HTML defaults to includeSelf=true (includes authorized I observations without raw sources); includeSelf=false writes public HTML. PNG files are rendered in the app without I cards, with Free reflection selected using the app’s privacy option.',inputSchema:object({id:string(36),format:{type:'string',enum:['png','html']},lang:string(2),labels:object({H:string(120),A:string(120),S:string(120)},{I:string(120)}),images:{type:'array',minItems:0,maxItems:32,items:string(5000000)}},{includeSelf:{type:'boolean'}}),annotations:annotations(false),_meta:{ui:{visibility:['app']}}},
  {name:'review_clear',description:'Delete local Melete desktop reports only after confirmation in Settings.',inputSchema:object({confirmed:{type:'boolean',enum:[true]},ids:{type:'array',minItems:1,maxItems:100000,items:string(36)}}),annotations:{...annotations(false),destructiveHint:true},_meta:{ui:{visibility:['app']}}}
@@ -105,7 +107,12 @@ function save(data){
    }catch{
      normalized=null
    }
-   if(normalized) next.freeReview=normalized
+   if(normalized){
+     if(normalized.mode==='kaleidoscope' && !normalized.layout){
+       normalized.layout='editorial'
+     }
+     next.freeReview=normalized
+   }
    else delete next.freeReview
  }
  files()

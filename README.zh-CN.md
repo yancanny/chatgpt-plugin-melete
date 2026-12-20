@@ -4,7 +4,7 @@
 
 **Melete** 帮你复盘一段你明确选定的 AI 协作记录——从「人用 AI」「AI 对你」「与社会」「自己」四个方向照见具体事实与判断，并留下一个可检验的小实验。
 
-> **GitHub · v0.2.0 · 预览版**
+> **GitHub · v0.3.0 · 预览版**
 
 ## 目标平台与验证状态
 
@@ -24,11 +24,11 @@
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.2.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.0
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete` · `open_melete` · `ui://melete/review-0.2.0.html`
+`Open Melete` · `open_melete` · `ui://melete/review-0.3.0.html`
 
 ## 首次使用与材料选择
 
