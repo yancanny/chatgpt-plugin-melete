@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0 — 2026.12.20 · Prisma Max
+
+> **破坏性变更 / Breaking Change**：由于本轮进行了结构瘦身、移除了早期旧格式兼容路径，对外期号由 `Prisma Pro` 升级为 **`Melete 2026.12.20 · Prisma Max`**。从本版起以 Prisma Pro 数据格式为起始基线，不再渲染早期旧版排版；历史文件不会被自动删除，打开时会温和提示重新生成或手动删除。**如需保留早期复盘的完整排版，请先将其导出为离线详细 HTML 或长图。**
+
+### 中文
+- **版本升级说明（Pro → Max）**：本版完成兼容包袱瘦身，以 Prisma Pro 为起始基线，对外期号由 `Pro` 升级为 **`Max`**（`Melete 2026.12.20 · Prisma Max`）。
+- **版本与提示词同步**：`codex-runner.mjs`、插件清单与各语言 README 同步升级至 `v0.4.0` / `Prisma Max`，保持与 DSH、Antigravity、Magpie、Skill 一致。
+- **更新日志九语同步**：插件内置更新日志同步更新至 `0.4.0` 并附破坏性变更提示。
+
+### English
+- **Edition upgrade (Pro → Max)**: This release slims down pre-Prisma legacy layout branches and sets Prisma Pro as the baseline, upgrading the edition from `Pro` to **`Max`** (`Melete 2026.12.20 · Prisma Max`).
+- **Breaking change**: Earlier legacy review layouts are no longer rendered. Existing files are never auto-deleted—export any older review to offline HTML or PNG before upgrading if you want to keep its legacy layout.
+- **Version & prompt sync**: Updated `codex-runner.mjs`, plugin manifest, and READMEs to `v0.4.0` / `Prisma Max` in parity with DSH, Antigravity, Magpie, and Skill.
+- **In-app 9-language changelog**: Updated the embedded changelog to `0.4.0` with the breaking-change notice.
+
 ## 0.3.2 — 2026.12.20 · Prisma Pro
 
 ### 中文
