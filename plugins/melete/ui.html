@@ -1261,8 +1261,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .mel-kp-taste-item span { display: block; margin-top: 4px; font-size: 11px; color: var(--t3); }
 .mel-kp-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 11px; align-items: stretch; }
 .mel-kp-grid > .mel-kp-card { grid-column: span 6; }
-.mel-kp-grid[data-layout="editorial"] > .mel-kp-wide { grid-column: span 12; }
-.mel-kp-grid[data-layout="bento"] > .mel-kp-wide { grid-column: span 7; }
+.mel-kp-grid[data-layout="editorial"] > .mel-kp-wide, .mel-kp-grid[data-layout="bento"] > .mel-kp-wide { grid-column: span 12; }
+.mel-kp-flow-bg { fill: var(--base); stroke: none; }
+.mel-archive-wrap { display: flex; justify-content: center; margin: 6px 0 14px; }
+.mel-archive-toggle { font: inherit; font-size: 13px; color: var(--t2); background: var(--surface-card, rgba(255,255,255,.04)); border: 1px dashed var(--border-subtle); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.mel-archive-toggle:hover { color: var(--t1); border-color: var(--ac); }
 .mel-kp-grid[data-layout="masonry"] { display: block; columns: 2; column-gap: 11px; }
 .mel-kp-grid[data-layout="masonry"] > .mel-kp-card { break-inside: avoid; margin-bottom: 11px; }
 .mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; border-radius: 16px; padding: 15px 16px; border: 1px solid rgba(var(--kt),.28); background: linear-gradient(155deg,rgba(var(--kt),.12),var(--base) 62%); display: flex; flex-direction: column; gap: 8px; }
@@ -2038,9 +2041,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '取消',
       clearDone: '已清空本插件记录。',
       settingsChangelog: '更新日志',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026.12.20',
       changelogItems: [
+        "常规复盘默认最多展示 4 张卡，其余收进底部「展开其余 N 条观察（完整档案）」折叠区。 优化 Codex 本机复盘提示词：标题取消单一「……者」模具，改为 4–16 字起伏节奏与四域差异口气（H 偶发直白点破代价、A 去术语查账、S 克制编辑、I 直白可靠伙伴）；自由复盘改为精选 4–6 张与新增自动居中排布的 flow 关系流转图解卡，修复 Bento 宽度溢出行。",
         "侧边栏显示名更新为 Melete Review（插件清单暂仅支持单一静态名称）。",
         "接入 Codex 官方 app-server v2 本机历史读取与独立临时只读任务：覆盖当前账号活跃与归档会话，按 60,000 字符智能预算精读并显示实时进度与「取消」，不向当前聊天发送指令消息；无内置 CLI 时优雅降级。",
         "提示词补齐云端历史/记忆软规则（对齐 melete-skill）：若官方内置能力可用且获准会一并只读参考，否则跳过并如实说明覆盖范围。",
@@ -2161,9 +2165,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancel',
       clearDone: 'Plugin records cleared.',
       settingsChangelog: 'Changelog',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "Caps each domain view at 4 observation cards by default with a collapsible full-archive toggle below. Refined Codex review prompts: replaced the rigid noun-label title template with varied 4–16 CJK-char (or equivalent) pacing and four domain voices (H occasional candid cost notes, A plain-language auditing, S restrained editor, I caring-blunt partner); narrowed free reflection to 4–6 cards, added auto-laid-out flow diagrams with centered rows and edge-label pills, and fixed Bento row overflow.",
         "Renamed sidebar display label to Melete Review (plugin manifests currently support a single static display name).",
         "Added direct local Codex history reading and independent ephemeral read-only execution via official codex app-server v2 (active + archived threads for currentAccountOnly, smart 60,000-char digest, live progress, cancel support, honest coverage note, and graceful fallback when the bundled CLI is unavailable).",
         "Aligned cloud history/memory guidance with melete-skill: no empty toggle in Settings; prompts include official built-in history/memory read-only when available and skip cleanly otherwise.",
@@ -2284,9 +2289,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'キャンセル',
       clearDone: 'プラグイン記録を消去しました。',
       settingsChangelog: '更新履歴',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "各領域の初期表示を最大4枚とし、残りを下部の全アーカイブ折りたたみに格納しました。 Codex 振り返りプロンプトを刷新：画一的なタイトル型をやめ、4領域の口調と自由振り返り4〜6枚・自動レイアウトの flow 図解カードを追加し、Bento 行のはみ出しを修正しました。",
         "サイドバーの表示名を Melete Review に変更（マニフェスト仕様上、単一の固定名のみ対応）。",
         "公式 codex app-server v2 によるローカル Codex 履歴読み取りと独立した一時読み取り専用タスクを追加（現在アカウントの通常・アーカイブ済みスレッドを対象、60,000文字のスマート要約、進捗表示とキャンセル、カバレッジ明記、CLI 非搭載時はフォールバック）。",
         "クラウド履歴・メモリの指針を melete-skill と揃え、設定に空トグルは置かず、公式の組み込み機能がある場合のみ読み取り専用で参照します。",
@@ -2407,9 +2413,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '취소',
       clearDone: '플러그인 기록을 모두 지웠습니다.',
       settingsChangelog: '변경 기록',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "영역별 기본 표시를 최대 4장으로 제한하고 나머지를 하단 전체 보관함 접기에 담았습니다. Codex 복기 프롬프트 개선: 획일적 제목 틀을 벗어나 4개 영역 말투, 자유 복기 4~6장, 자동 정렬 flow 흐름도 카드를 추가하고 Bento 줄 넘침을 수정했습니다.",
         "사이드바 표시 이름을 Melete Review로 변경했습니다(플러그인 매니페스트는 단일 고정 이름만 지원).",
         "공식 codex app-server v2 기반 로컬 Codex 기록 조회와 독립된 임시 읽기 전용 실행을 추가했습니다(현재 계정의 활성·보관 스레드 포함, 60,000자 스마트 요약, 실시간 진행·취소, 실제 범위 표시, CLI 미탑재 시 폴백).",
         "클라우드 기록/메모리 안내를 melete-skill에 맞춰 빈 설정 토글 없이 공식 내장 기능이 있을 때만 읽기 전용으로 참고합니다.",
@@ -2530,9 +2537,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros del plugin borrados.',
       settingsChangelog: 'Registro de cambios',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "Limita cada ámbito a 4 tarjetas iniciales con archivo completo plegable. Mejora los prompts de Codex: títulos variados, voces diferenciadas por ámbito, reflexión libre de 4–6 tarjetas, diagramas flow autoalineados y corrección de desbordamiento Bento.",
         "Se cambió el nombre visible en la barra lateral a Melete Review (el manifiesto solo admite un nombre estático).",
         "Se añadió lectura local del historial de Codex y ejecución independiente de solo lectura mediante codex app-server v2 (hilos activos y archivados de la cuenta actual, resumen inteligente de 60.000 caracteres, progreso en vivo, cancelación, cobertura transparente y reserva si falta el CLI).",
         "Regla de historial/memoria en la nube alineada con melete-skill: sin interruptor vacío en Ajustes; solo se incluye si el entorno ofrece capacidad oficial integrada.",
@@ -2653,9 +2661,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Annuler',
       clearDone: 'Données du plugin effacées.',
       settingsChangelog: 'Journal des changements',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "Limite chaque domaine à 4 cartes par défaut avec archive complète repliable. Prompts Codex affinés : titres variés, tons propres à chaque domaine, réflexion libre 4–6 cartes, schémas flow auto-agencés et correction du débordement Bento.",
         "Nom affiché dans la barre latérale mis à jour en Melete Review (le manifeste n’accepte qu’un nom statique unique).",
         "Lecture locale de l’historique Codex et tâche indépendante en lecture seule via codex app-server v2 (fils actifs et archivés du compte courant, synthèse intelligente de 60 000 caractères, progression en direct, annulation, couverture explicite et repli sans CLI).",
         "Règle cloud alignée sur melete-skill : pas d’option vide dans Réglages ; l’historique/mémoire officiel intégré est inclus uniquement s’il est disponible.",
@@ -2776,9 +2785,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Abbrechen',
       clearDone: 'Plugin-Aufzeichnungen gelöscht.',
       settingsChangelog: 'Änderungsprotokoll',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "Begrenzt jeden Bereich standardmäßig auf 4 Karten mit einklappbarem Vollarchiv. Codex-Prompts verfeinert: abwechslungsreiche Titel, bereichsspezifischer Ton, 4–6 Karten im freien Rückblick, automatische flow-Diagramme und korrigierter Bento-Zeilenumbruch.",
         "Anzeigename in der Seitenleiste auf Melete Review geändert (das Manifest unterstützt derzeit nur einen statischen Namen).",
         "Direktes Lesen lokaler Codex-Verläufe und unabhängige schreibgeschützte Ausführung über codex app-server v2 (aktive und archivierte Threads des aktuellen Kontos, intelligentes 60.000-Zeichen-Budget, Fortschritt, Abbruch, transparente Abdeckung und Fallback ohne CLI).",
         "Cloud-Regel an melete-skill angeglichen: kein leerer Schalter in den Einstellungen; offizielle integrierte Verlaufs-/Speicherfunktionen werden nur genutzt, wenn verfügbar.",
@@ -2899,9 +2909,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Отмена',
       clearDone: 'Записи плагина очищены.',
       settingsChangelog: 'История изменений',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "По умолчанию в каждом разделе до 4 карточек с раскрываемым полным архивом. Обновлены промпты Codex: живые заголовки, тон по разделам, свободный разбор на 4–6 карточек, авто-схемы flow и исправленный перенос строк в Bento.",
         "Название в боковой панели обновлено на Melete Review (манифест плагина пока поддерживает только одно статическое имя).",
         "Добавлено прямое чтение локальной истории Codex и независимый временный запуск только для чтения через codex app-server v2 (активные и архивные диалоги текущего аккаунта, умный лимит 60 000 символов, прогресс, отмена, прозрачный охват и откат без встроенного CLI).",
         "Правило облачной истории и памяти согласовано с melete-skill: без пустого переключателя в настройках; официальные встроенные возможности учитываются только при наличии.",
@@ -3022,9 +3033,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros do plugin limpos.',
       settingsChangelog: 'Registro de alterações',
-      changelogVer: '0.3.1',
+      changelogVer: '0.3.2',
       changelogDate: '2026-12-20',
       changelogItems: [
+        "Limita cada domínio a 4 cartões iniciais com arquivo completo recolhível. Prompts Codex aprimorados: títulos variados, vozes por domínio, reflexão livre com 4–6 cartões, diagramas flow automáticos e correção de estouro Bento.",
         "Nome exibido na barra lateral atualizado para Melete Review (o manifesto aceita apenas um nome estático único).",
         "Adicionada leitura local do histórico do Codex e execução independente somente leitura via codex app-server v2 (conversas ativas e arquivadas da conta atual, resumo inteligente de 60.000 caracteres, progresso ao vivo, cancelamento, cobertura explícita e fallback sem CLI).",
         "Regra de nuvem alinhada ao melete-skill: sem interruptor vazio em Configurações; recursos oficiais integrados são usados apenas quando disponíveis.",
@@ -3117,6 +3129,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
     selectedReviewId: '',
     activeDomain: 'H',
     expandedCards: {},
+    archiveOpen: {},
 
     methodsLang: '',
     methodsLoading: false,
@@ -4087,7 +4100,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
         var setKs = function (k, v) { state.kpState[k] = v; render(); };
         var catOf = function (c) {
           var t = String(c.type || 'note').toLowerCase();
-          if (['mindmap', 'modemeter', 'minimock', 'spectrum', 'dotmatrix', 'splitbar', 'timeline', 'customdiagram'].indexOf(t) !== -1) return 'visual';
+          if (['mindmap', 'flow', 'modemeter', 'minimock', 'spectrum', 'dotmatrix', 'splitbar', 'timeline', 'customdiagram'].indexOf(t) !== -1) return 'visual';
           if (['stamp', 'quote', 'flipcard'].indexOf(t) !== -1) return 'quote';
           return 'sharp';
         };
@@ -4244,6 +4257,51 @@ button, input, textarea, select { font: inherit; color: inherit; }
                 el('span', { text: (it.label ? it.label + ' ' : '') + (i === ti ? (it.text || '') : '') })
               ].filter(Boolean));
             }))]));
+          } else if (t === 'flow' && Array.isArray(c.nodes) && c.nodes.length >= 2) {
+            var fnodes = c.nodes;
+            var fcols = fnodes.length <= 4 ? fnodes.length : Math.ceil(fnodes.length / 2);
+            var frows = Math.ceil(fnodes.length / fcols);
+            var fW = 560, fBoxW = Math.min(132, Math.floor((fW - 40 - (fcols - 1) * 34) / Math.max(1, fcols))), fBoxH = 44;
+            var fGapX = fcols > 1 ? Math.floor((fW - 40 - fcols * fBoxW) / (fcols - 1)) : 0;
+            var fRowH = 104, fH = frows * fRowH + 16;
+            var fPos = {};
+            fnodes.forEach(function (n, ni) {
+              var rr = Math.floor(ni / fcols), cc = ni % fcols;
+              var rc = Math.min(fcols, fnodes.length - rr * fcols);
+              var rw = rc * fBoxW + (rc - 1) * fGapX;
+              var sx = Math.round((fW - rw) / 2);
+              var fx = sx + cc * (fBoxW + fGapX), fy = 18 + rr * fRowH;
+              fPos[n.id] = { x: fx, y: fy, cx: fx + fBoxW / 2, cy: fy + fBoxH / 2, right: fx + fBoxW, bottom: fy + fBoxH };
+            });
+            var fSvg = svgEl('svg', { class: 'mel-kp-svg', viewBox: '0 0 ' + fW + ' ' + fH, role: 'img', 'aria-label': c.title || 'flow' });
+            (c.edges || []).forEach(function (ed) {
+              var a = fPos[ed.from], b = fPos[ed.to];
+              if (!a || !b) return;
+              var sr = Math.abs(a.cy - b.cy) < 10;
+              var dStr = sr && b.x >= a.x ? 'M' + a.right + ',' + a.cy + ' L' + (b.x - 4) + ',' + b.cy : sr ? 'M' + a.x + ',' + a.cy + ' L' + (b.right + 4) + ',' + b.cy : 'M' + a.cx + ',' + a.bottom + ' C' + a.cx + ',' + ((a.bottom + b.y) / 2) + ' ' + b.cx + ',' + ((a.bottom + b.y) / 2) + ' ' + b.cx + ',' + (b.y - 4);
+              fSvg.appendChild(svgEl('path', { d: dStr, fill: 'none', stroke: 'var(--kc)', 'stroke-width': '1.8', opacity: '0.8' }));
+              if (ed.label) {
+                var elx = Math.round(sr ? (b.x >= a.x ? (a.right + b.x) / 2 : (a.x + b.right) / 2) : (a.cx + b.cx) / 2);
+                var ely = Math.round(sr ? a.cy - 12 : (a.bottom + b.y) / 2 + 4);
+                var elbl = String(ed.label).slice(0, 10);
+                var pw = Math.max(30, elbl.length * 11 + 12);
+                fSvg.appendChild(svgEl('rect', { class: 'mel-kp-flow-bg', x: elx - pw / 2, y: ely - 11, width: pw, height: 16, rx: 8 }));
+                var ft = svgEl('text', { x: elx, y: ely, 'text-anchor': 'middle', 'font-size': '10.5', fill: 'var(--t2)' });
+                ft.textContent = elbl;
+                fSvg.appendChild(ft);
+              }
+            });
+            fnodes.forEach(function (n) {
+              var p = fPos[n.id];
+              var g = svgEl('g', {});
+              g.appendChild(svgEl('rect', { x: p.x, y: p.y, width: fBoxW, height: fBoxH, rx: 11, fill: 'rgba(255,255,255,.04)', stroke: 'var(--kc)', 'stroke-width': '1.2' }));
+              var tx = svgEl('text', { x: p.cx, y: p.cy + 4, 'text-anchor': 'middle', 'font-size': '12', fill: 'var(--t1)' });
+              tx.textContent = String(n.label || '').slice(0, 10);
+              g.appendChild(tx);
+              fSvg.appendChild(g);
+            });
+            kids.push(fSvg);
+            if (c.caption) kids.push(el('p', { className: 'mel-body', text: c.caption }));
           } else if (t === 'customdiagram' && typeof c.svg === 'string' && /^<svg\b/.test(c.svg.trim()) && !/<!--|<!\[CDATA\[|<\?|<!DOCTYPE|<script|<foreignObject|<style|<iframe|<object|<embed|<image|<use|<animate|<set|<link|<a\b|\son[a-z]+\s*=|\b(?:xlink:)?href\s*=|javascript:|data:|url\(/i.test(c.svg)) {
             var holder = el('div', { className: 'mel-kp-svg' });
             holder.innerHTML = c.svg;
@@ -4252,7 +4310,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
           } else {
             kids.push(el('p', { className: 'mel-body', text: c.text || c.caption || '' }));
           }
-          var spanCls = ['mindmap', 'customdiagram'].indexOf(t) !== -1 ? ' mel-kp-wide' : '';
+          var spanCls = ['mindmap', 'flow', 'customdiagram'].indexOf(t) !== -1 ? ' mel-kp-wide' : '';
           return el('article', { className: 'mel-kp-card' + spanCls, 'data-tone': tone, 'data-kind': t }, kids);
         });
         kpRoot.push(el('div', { className: 'mel-kp-grid', 'data-layout': freeObj.layout || 'editorial', 'data-melete-free-page': 'true' }, cardNodes));
@@ -4330,7 +4388,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
         el('p', { className: 'mel-state-desc', text: activeMeta.empty })
       ]));
     } else {
-      activeCards.forEach(function (card, idx) {
+      var archKey = current.id + ':' + state.activeDomain;
+      var archOpen = Boolean(state.archiveOpen[archKey]);
+      var displayCards = archOpen ? activeCards : activeCards.slice(0, 4);
+      var archRest = Math.max(0, activeCards.length - displayCards.length);
+      displayCards.forEach(function (card, idx) {
         var key = current.id + ':' + state.activeDomain + ':' + idx;
         var hasSource = Boolean(card.source);
         var expanded = hasSource && Boolean(state.expandedCards[key]);
@@ -4393,6 +4455,20 @@ button, input, textarea, select { font: inherit; color: inherit; }
           }
         }, cardKids));
       });
+      if (activeCards.length > 4) {
+        var isZhArch = state.lang === 'zh';
+        panel.appendChild(el('div', { className: 'mel-archive-wrap' }, [
+          el('button', {
+            type: 'button',
+            className: 'mel-archive-toggle',
+            'aria-expanded': archOpen ? 'true' : 'false',
+            onClick: function () { state.archiveOpen[archKey] = !archOpen; render(); },
+            text: archOpen
+              ? (isZhArch ? '收起完整档案 ↑' : 'Collapse full archive ↑')
+              : (isZhArch ? '展开其余 ' + archRest + ' 条观察（完整档案） ↓' : 'Show remaining ' + archRest + ' observations (full archive) ↓')
+          })
+        ]));
+      }
     }
     wrap.appendChild(panel);
 

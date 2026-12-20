@@ -118,7 +118,7 @@ export class AppServerClient {
       this.pending.clear()
     })
     await this.request('initialize', {
-      clientInfo: { name: 'melete-review', title: 'Melete Review', version: '0.3.1' },
+      clientInfo: { name: 'melete-review', title: 'Melete Review', version: '0.3.2' },
       capabilities: { experimentalApi: false },
     })
     this.notify('initialized', {})
@@ -346,10 +346,10 @@ export function buildCodexReviewPrompt({ digest, rangeLabel, lang, intention, en
     '报告结构：',
     '- coverKind：从 book / quote / question / image / entry / time / objects / ellipsis / note / silent 10 种单重心非对仗结构中选 1 种；title 为对应的单重心扉页标题。',
     '- summary：精悍 2–3 句总评（默认折叠展示）。',
-    '- cards：最多 12 张常规观察卡，每张包含 domain（H=你的用法、A=AI 的表现、S=社会互动、I=仅据用户亲写自述的自我观察）、title（名词性类型判断）、eventTitle（独立事件句，不含换行）、body（3–4 句具体分析，不复述原话坐标）、source（日期 · 会话短ID #序号 与简短摘录）。只写有充分证据的域。',
+    '- cards：常规每域精选 4–6 张（材料极丰富时可多至 8 张，不必凑满），每张包含 domain（H=你的用法、A=AI 的表现、S=社会互动、I=仅据用户亲写自述的自我观察）、title（4–16 字起伏节奏，形态自然变化：短钉、反差张力、动作落点或偶用简短角色称呼，不硬套「……者」）、eventTitle（独立事件句，不含换行）、body（3–4 句大白话具体分析，不复述原话坐标；H 域个别代价/盲区卡可偶尔直白点破；A 域像翻旧账般直白交代嘴手不一/压力下偏移/难得清醒与当时结局，少堆术语；S 域克制编辑口吻；I 域像直白可靠的伙伴，只在看得见的消耗/硬扛处略带刺痛但出于关心）、source（日期 · 会话短ID #序号 与简短摘录）。只写有充分证据的域。',
     '- experiment：1 个可验证的下一步小实验。',
     enableFreeReview
-      ? '- freeReview：单一版本 Prisma Pro「直白搭档」互动万花筒（严禁包含 I 域自我观察，仅据 H/A/S 事件与精选短原话）：置顶 tasteProfile（2–3 条审美/偏好/拍板习惯 + evidence），再在 cards 中组合 6–12 张声明式卡片（mindmap/modeMeter/miniMock/flipCard/spectrum/dotMatrix/splitBar/pills/timeline/stamp/note 及最多 2 张纯几何白名单静态 SVG customDiagram；每张标 tone: rose/indigo/amber/jade/plum/sky 与 priority: 1-3）。'
+      ? '- freeReview：单一版本 Prisma Pro「直白搭档」互动万花筒（严禁包含 I 域自我观察，仅据 H/A/S 事件与精选短原话）：置顶 tasteProfile（2–3 条审美/偏好/拍板习惯 + evidence），再在 cards 中精选 4–6 张声明式卡片（宁少勿满，优先用 3–4 种贴合材料的形态；可选 mindmap/flow/modeMeter/miniMock/flipCard/spectrum/dotMatrix/splitBar/pills/timeline/stamp/note 及可选 customDiagram；flow 传 nodes/edges 由前端自动排布；每张标 tone: rose/indigo/amber/jade/plum/sky 与 priority: 1-3）。'
       : '- 本次用户关闭了自由复盘，不要输出 freeReview。',
     '只输出一个合法 JSON 对象，字段：{"title":"","coverKind":"book","summary":"","cards":[{"domain":"H","title":"","eventTitle":"","body":"","source":""}],"experiment":""' + (enableFreeReview ? ',"freeReview":{"title":"","coverKind":"book","voice":"candid-partner","tasteProfile":{"heading":"","items":[{"label":"","text":"","evidence":""}]},"cards":[]}' : '') + '}',
     intention ? `用户补充意图：${intention}` : '',

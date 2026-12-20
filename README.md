@@ -4,7 +4,7 @@
 
 **Melete** helps you look back at how you and AI worked together on a selected piece of conversation—separating what you steered, how the AI behaved, what reached the outside world, and what you noticed about yourself—and pick one concrete small experiment for next time.
 
-> **GitHub · v0.3.1 · Preview**
+> **GitHub · v0.3.2 · Preview**
 
 ## Target Surfaces & Verification Status
 
@@ -24,11 +24,11 @@ Target desktop surfaces: **ChatGPT Desktop (Work)** and **Codex**, packaged as a
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.1
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.2
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.3.1.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.3.2.html`
 
 ## First Use & Material Selection
 

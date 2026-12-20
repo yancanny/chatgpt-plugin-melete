@@ -4,7 +4,7 @@
 
 **Melete** は、現在の会話で明示的に選んだやり取りを振り返り、「人からAIへ」「AIから人へ」「社会との関わり」「自分自身」の4視点から事実と判断を整理し、次回の小さな実験を1つ提案するローカルツールです。
 
-> **GitHub · v0.3.1 · プレビュー版**
+> **GitHub · v0.3.2 · プレビュー版**
 
 ## 対象環境と検証状況
 
@@ -20,11 +20,11 @@
 **Codex CLI** (0.178.0-alpha.5)
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.1
+codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.3.2
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.3.1.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.3.2.html`
 
 ## 初回利用と材料の選択
 

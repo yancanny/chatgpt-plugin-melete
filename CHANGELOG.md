@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.2 — 2026.12.20 · Prisma Pro
+
+### 中文
+- 常规复盘默认最多展示 4 张卡，其余收进底部「展开其余 N 条观察（完整档案）」折叠区。
+- 优化 Codex 本机复盘提示词：标题取消单一「……者」模具，改为 4–16 字起伏节奏与四域差异口气（H 偶发直白点破代价、A 去术语查账、S 克制编辑、I 直白可靠伙伴）；自由复盘改为精选 4–6 张与新增自动居中排布的 `flow` 关系流转图解卡，修复 Bento 宽度溢出行。
+- README 版本号同步更新至 `v0.3.2`。
+
+### English
+- Caps each domain view at 4 observation cards by default with a collapsible full-archive toggle below.
+- Refined Codex review prompts: replaced the rigid noun-label title template with varied 4–16 CJK-char (or equivalent) pacing and four domain voices (H occasional candid cost notes, A plain-language auditing, S restrained editor, I caring-blunt partner); narrowed free reflection to 4–6 cards, added auto-laid-out `flow` diagrams with centered rows and edge-label pills, and fixed Bento row overflow.
+- Updated README references to `v0.3.2`.
+
 ## 0.3.1 — 2026.12.20 · Prisma Pro
 
 ### 中文
