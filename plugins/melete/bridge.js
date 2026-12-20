@@ -112,10 +112,22 @@
      return files
    },
    async clear(ids){if(ids.length)await tool('review_clear',{confirmed:true,ids})},
+   async startIndependent(params){
+     const res=await tool('review_start',params||{})
+     return res?.structuredContent||null
+   },
+   async status(jobId){
+     const res=await tool('review_status',{jobId})
+     return res?.structuredContent||null
+   },
+   async cancel(jobId){
+     const res=await tool('review_cancel',{jobId})
+     return res?.structuredContent||null
+   },
    async start(intent,lang,opts){
     const followUp={
-      zh:'如果范围不清楚，请先问我要片段。只用我选的内容，脱敏后调用一次 save_review，每张卡附出处，最后给一个可检验的小实验。',
-      en:'If unclear, ask me for an excerpt first. Use only my selection. Call save_review once with a redacted report, a source for each card and a testable experiment.',
+      zh:'如果当前宿主官方内置历史检索或记忆工具可用且获准，请一并只读参考；否则只用我选的内容。脱敏后调用一次 save_review，每张卡附出处，最后给一个可检验的小实验。',
+      en:'If official built-in history or memory tools are available in this host, include them read-only; otherwise use only my selection. Call save_review once with a redacted report, a source for each card, and a testable experiment.',
       ja:'範囲が不明なら抜粋を求めてください。選択部分のみを匿名化し、各カードに出典を付け、検証できる実験を一つ添えて save_review を一度実行してください。',
       ko:'범위가 모호하면 먼저 발췌문을 요청하세요. 선택한 내용만 익명화하고 카드별 출처와 검증할 실험 하나를 담아 save_review를 한 번 호출하세요.',
       fr:'En cas de doute, demande un extrait. Anonymise seulement ma sélection et appelle save_review une fois avec une source par carte et une expérience vérifiable.',

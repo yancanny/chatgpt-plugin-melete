@@ -1,21 +1,21 @@
 {
   "name": "melete",
-  "version": "0.3.0",
-  "description": "Review a selected conversation with evidence and one experiment. 复盘选定的协作片段，核对出处，试一个小改变。",
+  "version": "0.3.1",
+  "description": "Review your local Codex history with evidence, candid Prisma Pro kaleidoscope cards, and one experiment. 一键复盘本机 Codex 历史，核对出处，试一个小改变。",
   "repository": "https://github.com/yancanny/chatgpt-plugin-melete",
   "license": "LicenseRef-MITNC-1.0 AND CC-BY-4.0",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Melete",
+    "displayName": "Melete Review",
     "developerName": "Melete contributors",
     "category": "Productivity",
-    "shortDescription": "Reflect on a conversation · 复盘一段协作",
+    "shortDescription": "Melete Review · 本机 Codex 复盘",
     "brandColor": "#BF8358",
     "logo": "./assets/icon-180.png",
     "composerIcon": "./assets/icon-180.png",
     "defaultPrompt": [
-      "Open Melete",
+      "Open Melete Review",
       "打开 Melete 复盘"
     ]
   }

@@ -1243,6 +1243,69 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .mel-free-profile-item { font-size: 14px; line-height: 1.65; color: var(--t1); display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .mel-free-profile-item b { color: var(--ac); font-weight: 600; }
 .mel-free-attr { margin: 4px 0 0; font-size: 12px; color: var(--t3); }
+.mel-prelude-details { margin: 8px 0 2px; }
+.mel-prelude-details > summary { cursor: pointer; font-size: 13px; color: var(--ac); list-style: none; user-select: none; }
+.mel-prelude-details > summary::-webkit-details-marker { display: none; }
+.mel-info-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 99px; border: 1px solid color-mix(in srgb,var(--ac) 48%,var(--border-subtle)); background: color-mix(in srgb,var(--ac) 14%,transparent); color: var(--ac); font-family: Georgia,serif; font-style: italic; font-size: 11px; line-height: 1; cursor: pointer; }
+.mel-info-pop { margin-top: 8px; padding: 11px 13px; border-radius: 11px; border: 1px solid color-mix(in srgb,var(--ac) 34%,var(--border-subtle)); background: color-mix(in srgb,var(--ac) 8%,var(--base)); font-size: 12px; line-height: 1.6; color: var(--t2); }
+.mel-info-pop ul { margin: 4px 0 0; padding-left: 17px; }
+.mel-kp-root { display: flex; flex-direction: column; gap: 12px; }
+.mel-kp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-kp-filters button { border: 1px solid var(--border-subtle); background: color-mix(in srgb,var(--base) 70%,transparent); color: var(--t2); font: inherit; font-size: 11.5px; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+.mel-kp-filters button[aria-pressed="true"] { border-color: var(--ac); background: color-mix(in srgb,var(--ac) 16%,transparent); color: var(--t1); }
+.mel-kp-taste { border-radius: 16px; padding: 16px 18px; border: 1px solid color-mix(in srgb,var(--ac) 42%,var(--border-subtle)); background: linear-gradient(155deg,color-mix(in srgb,var(--ac) 12%,var(--base)),var(--base)); }
+.mel-kp-taste-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 10px; }
+.mel-kp-taste-item { padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border-subtle); background: color-mix(in srgb,var(--page,var(--base)) 65%,transparent); }
+.mel-kp-taste-item b { display: block; font-size: 11px; color: var(--ac); margin-bottom: 3px; }
+.mel-kp-taste-item p { margin: 0; font-size: 13px; font-weight: 560; color: var(--t1); }
+.mel-kp-taste-item span { display: block; margin-top: 4px; font-size: 11px; color: var(--t3); }
+.mel-kp-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 11px; align-items: stretch; }
+.mel-kp-grid > .mel-kp-card { grid-column: span 6; }
+.mel-kp-grid[data-layout="editorial"] > .mel-kp-wide { grid-column: span 12; }
+.mel-kp-grid[data-layout="bento"] > .mel-kp-wide { grid-column: span 7; }
+.mel-kp-grid[data-layout="masonry"] { display: block; columns: 2; column-gap: 11px; }
+.mel-kp-grid[data-layout="masonry"] > .mel-kp-card { break-inside: avoid; margin-bottom: 11px; }
+.mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; border-radius: 16px; padding: 15px 16px; border: 1px solid rgba(var(--kt),.28); background: linear-gradient(155deg,rgba(var(--kt),.12),var(--base) 62%); display: flex; flex-direction: column; gap: 8px; }
+.mel-kp-card[data-tone="rose"] { --kt: 230,169,188; --kc: #e6a9bc; }
+.mel-kp-card[data-tone="indigo"] { --kt: 168,183,242; --kc: #a8b7f2; }
+.mel-kp-card[data-tone="amber"] { --kt: 233,194,139; --kc: #e9c28b; }
+.mel-kp-card[data-tone="jade"] { --kt: 154,212,196; --kc: #9ad4c4; }
+.mel-kp-card[data-tone="plum"] { --kt: 202,174,227; --kc: #caaee3; }
+.mel-kp-card[data-tone="sky"] { --kt: 158,200,232; --kc: #9ec8e8; }
+.mel-kp-card[data-kind="stamp"] { border-style: dashed; border-width: 1.5px; }
+.mel-kp-kicker { align-self: flex-start; font-size: 10.5px; font-weight: 600; letter-spacing: .07em; color: var(--kc); }
+.mel-kp-title { margin: 0; font-size: 15px; font-weight: 650; color: var(--t1); }
+.mel-kp-quote { margin: 2px 0; font-family: var(--font-display); font-size: 18px; line-height: 1.48; color: var(--t1); }
+.mel-kp-detail { margin-top: auto; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(var(--kt),.24); background: color-mix(in srgb,var(--page,var(--base)) 60%,transparent); font-size: 12px; line-height: 1.55; color: var(--t2); }
+.mel-kp-seg { align-self: flex-start; display: inline-flex; padding: 2px; border-radius: 99px; border: 1px solid var(--border-subtle); gap: 2px; }
+.mel-kp-seg button { border: 0; background: transparent; color: var(--t3); font: inherit; font-size: 11px; padding: 3px 9px; border-radius: 99px; cursor: pointer; }
+.mel-kp-seg button.on { background: rgba(var(--kt),.24); color: var(--t1); }
+.mel-kp-meter-t { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--t2); margin-bottom: 3px; }
+.mel-kp-meter-bar { height: 6px; border-radius: 99px; background: color-mix(in srgb,var(--t1) 12%,transparent); overflow: hidden; margin-bottom: 7px; }
+.mel-kp-meter-bar i { display: block; height: 100%; background: var(--kc); }
+.mel-kp-mini { position: relative; height: 100px; border-radius: 10px; border: 1px solid var(--border-subtle); background: color-mix(in srgb,var(--page,var(--base)) 72%,transparent); padding: 12px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.mel-kp-mini-l { height: 5px; border-radius: 3px; background: color-mix(in srgb,var(--t1) 18%,transparent); }
+.mel-kp-mini-qr { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border: 1.5px solid var(--kc); border-radius: 5px; }
+.mel-kp-flip { cursor: pointer; min-height: 128px; padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle); background: color-mix(in srgb,var(--page,var(--base)) 58%,transparent); display: flex; flex-direction: column; justify-content: space-between; }
+.mel-kp-flip.flipped { background: rgba(var(--kt),.16); border-color: rgba(var(--kt),.42); }
+.mel-kp-spec-bar { position: relative; height: 6px; border-radius: 99px; margin: 14px 8px 24px; background: linear-gradient(90deg,#e6a9bc,#9ad4c4); }
+.mel-kp-bead { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 15px; height: 15px; border-radius: 99px; border: 2px solid var(--base); background: var(--t1); cursor: pointer; padding: 0; }
+.mel-kp-bead span { position: absolute; top: 17px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; color: var(--t2); }
+.mel-kp-dm { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 5px; }
+.mel-kp-dm button, .mel-kp-dm i { display: block; aspect-ratio: 1; border-radius: 3px; border: 0; padding: 0; background: color-mix(in srgb,var(--t1) 10%,transparent); }
+.mel-kp-dm button.hot { background: rgba(var(--kt),.6); cursor: pointer; }
+.mel-kp-dm button.hot.on { background: var(--kc); }
+.mel-kp-split { display: flex; height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-subtle); }
+.mel-kp-split button { border: 0; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--t1); cursor: pointer; background: rgba(230,169,188,.32); }
+.mel-kp-split button:last-child { background: rgba(168,183,242,.26); }
+.mel-kp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.mel-kp-chips span { padding: 2px 8px; border-radius: 99px; font-size: 11px; border: 1px solid var(--border-subtle); color: var(--t2); }
+.mel-kp-chips span.on { border-color: var(--ac); background: rgba(var(--kt),.18); color: var(--t1); }
+.mel-kp-pill { display: block; width: 100%; text-align: left; font: inherit; font-size: 12.5px; color: var(--t1); padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border-subtle); background: color-mix(in srgb,var(--page,var(--base)) 55%,transparent); cursor: pointer; margin-bottom: 6px; }
+.mel-kp-pill.done { opacity: .6; text-decoration: line-through; }
+.mel-kp-svg svg { display: block; width: 100%; height: auto; }
+.mel-cov-note { margin-top: 8px; font-size: 12px; color: var(--t3); }
+@media (max-width: 560px) { .mel-kp-taste-grid { grid-template-columns: 1fr; } .mel-kp-grid > .mel-kp-card { grid-column: span 12 !important; } .mel-kp-grid[data-layout="masonry"] { columns: 1; } }
 
 @media (max-width: 420px) {
   .mel-navbar { padding: 12px 12px 0; }
@@ -1975,14 +2038,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '取消',
       clearDone: '已清空本插件记录。',
       settingsChangelog: '更新日志',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026.12.20',
       changelogItems: [
-        "自由复盘升级为 Prisma Pro 互动万花筒（置顶底色主卡、12 种声明式卡片与安全静态 SVG 定制图解），扉页改为 10 种单重心结构。",
-        "新增「自由复盘」页：与四个维度并排在「给自己的信」之后，由你选用的 AI 在同一次复盘中基于本次选定脱敏材料自由书写正文与有依据的固定展示模块；默认开启，可在「更多 → 高级」关闭，关闭或无内容时不留空页。",
-        "更新分享导出顺序与版式：PNG 与离线 HTML 先展示「我和 AI 的……」标题与生成日期，再排自由复盘（长图最多 4 张，不凑页、不截断），后接常规公开卡片，最后仅在末尾放一次 melete-skill 引导页脚（HTML 带 GitHub 链接）；重导旧报告保留原日期与年份。",
-        "默认导出完整的自由复盘。关闭隐私选项后，只导出公开观察和基于公开卡片的自由复盘。HTML 默认还包含自我观察。",
-        "代码许可证从 Apache-2.0 切换为 MITNC-1.0（自定义源码可用许可）；照见图谱与文档保持 CC BY 4.0，此前按 Apache-2.0 发布的旧版与副本原授权不受影响。"
+        "侧边栏显示名更新为 Melete Review（插件清单暂仅支持单一静态名称）。",
+        "接入 Codex 官方 app-server v2 本机历史读取与独立临时只读任务：覆盖当前账号活跃与归档会话，按 60,000 字符智能预算精读并显示实时进度与「取消」，不向当前聊天发送指令消息；无内置 CLI 时优雅降级。",
+        "提示词补齐云端历史/记忆软规则（对齐 melete-skill）：若官方内置能力可用且获准会一并只读参考，否则跳过并如实说明覆盖范围。",
+        "Prisma Pro 界面完全拉齐：互动万花筒支持筛选、置顶底色主卡、盲盒 3 选 1 布局、真实 SVG 思维导图与白名单静态 SVG 图解；扉页总评默认折叠，「启用 AI 自由复盘」迁入设置页并附 i 隐私提醒。"
       ],
       changelogFullLink: '在 GitHub 查看完整更新日志',
       settingsAbout: '关于',
@@ -2099,13 +2161,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancel',
       clearDone: 'Plugin records cleared.',
       settingsChangelog: 'Changelog',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "Added Free reflection as a sibling page after Self-observation, generated in the same single run by the AI you chose from selected redacted material with an optional grounded profile card; on by default and toggleable in More → Advanced, leaving no blank page when off or empty.",
-        "Updated PNG and offline HTML exports: localized \"Me and AI…\" headline with original timezone date (preserved on re-export), Free reflection first (up to 4 PNG pages without padding or mid-word truncation) followed by public cards, and a single localized melete-skill footer at the bottom (linked to GitHub in HTML).",
-        "Exports include the full Free reflection by default. Turn off the privacy option to export public observations and a Free reflection drawn from public cards. HTML also includes Self-observation by default.",
-        "Switched code license from Apache-2.0 to MITNC-1.0 (custom source-available license); Lens and docs remain CC BY 4.0, and prior Apache-2.0 releases keep their original authorization."
+        "Renamed sidebar display label to Melete Review (plugin manifests currently support a single static display name).",
+        "Added direct local Codex history reading and independent ephemeral read-only execution via official codex app-server v2 (active + archived threads for currentAccountOnly, smart 60,000-char digest, live progress, cancel support, honest coverage note, and graceful fallback when the bundled CLI is unavailable).",
+        "Aligned cloud history/memory guidance with melete-skill: no empty toggle in Settings; prompts include official built-in history/memory read-only when available and skip cleanly otherwise.",
+        "Brought the in-app Prisma Pro UI to full parity: interactive kaleidoscope cards (filters, pinned baseline card, 3-way blind-box layout, real SVG mindmap, sanitized static-SVG diagrams), collapsible cover overview, and Enable AI free reflection moved into Settings with an i privacy note."
       ],
       changelogFullLink: 'View full changelog on GitHub',
       settingsAbout: 'About',
@@ -2222,13 +2284,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'キャンセル',
       clearDone: 'プラグイン記録を消去しました。',
       settingsChangelog: '更新履歴',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "「自由振り返り」ページを追加：「自分への手紙」の隣に並び、選んだ AI が同じ1回の生成で本文と根拠ある任意カードを作成します（既定オン、「もっと見る → 詳細設定」でオフ可、空ページを残しません）。",
-        "PNG・オフライン HTML 書き出しを更新：「わたしと AI の……」見出しと初回生成時の日付（再書き出し時も維持）、自由振り返りを先頭に最大4枚、続けて通常の公開カード、末尾に1回だけ melete-skill 案内フッター（HTML は GitHub リンク付き）を配置。",
-        "既定では自由な振り返りの全文が含まれます。オフにすると公開の観察と公開カードに基づく振り返りだけが含まれます。HTML は既定で「自分自身」も含みます。",
-        "コードのライセンスを Apache-2.0 から MITNC-1.0（独自のソース公開ライセンス）へ切り替え。図譜と文書は CC BY 4.0 のまま、旧 Apache-2.0 版の許諾も維持されます。"
+        "サイドバーの表示名を Melete Review に変更（マニフェスト仕様上、単一の固定名のみ対応）。",
+        "公式 codex app-server v2 によるローカル Codex 履歴読み取りと独立した一時読み取り専用タスクを追加（現在アカウントの通常・アーカイブ済みスレッドを対象、60,000文字のスマート要約、進捗表示とキャンセル、カバレッジ明記、CLI 非搭載時はフォールバック）。",
+        "クラウド履歴・メモリの指針を melete-skill と揃え、設定に空トグルは置かず、公式の組み込み機能がある場合のみ読み取り専用で参照します。",
+        "Prisma Pro のインタラクティブ万華鏡 UI（絞り込み、固定のベースラインカード、3種レイアウト、SVG マインドマップ、安全な静的 SVG 図解）と折りたたみ概要に対応し、「AI 自由振り返りを有効にする」を設定画面の i プライバシー案内付きへ移動。"
       ],
       changelogFullLink: 'GitHub で完全な更新履歴を見る',
       settingsAbout: 'このプラグインについて',
@@ -2345,13 +2407,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '취소',
       clearDone: '플러그인 기록을 모두 지웠습니다.',
       settingsChangelog: '변경 기록',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "「자유 회고」 페이지를 추가했습니다: 자기 관찰 탭 뒤에 나란히 배치되며 선택한 AI가 한 번의 실행으로 본문과 근거 있는 선택 카드를 함께 작성합니다(기본 켜짐, 더보기 → 고급에서 끄기 가능, 빈 페이지 없음).",
-        "PNG·오프라인 HTML 내보내기를 개선했습니다: 현지화된 「나와 AI의…」 제목과 최초 생성 날짜(재내보내기 시 유지), 자유 회고 우선 배치(PNG 최대 4장), 공개 카드, 마지막 하단 1회 melete-skill 안내 푸터(HTML 링크 포함).",
-        "기본으로 자유 회고 전문을 내보냅니다. 옵션을 끄면 공개 관찰과 공개 카드에 근거한 자유 회고만 내보냅니다. HTML은 기본적으로 자기 관찰도 포함합니다.",
-        "코드 라이선스를 Apache-2.0에서 MITNC-1.0(커스텀 소스 공개 라이선스)으로 전환했습니다. 렌즈와 문서는 CC BY 4.0을 유지하며 기존 Apache-2.0 배포본의 권리도 그대로 유지됩니다."
+        "사이드바 표시 이름을 Melete Review로 변경했습니다(플러그인 매니페스트는 단일 고정 이름만 지원).",
+        "공식 codex app-server v2 기반 로컬 Codex 기록 조회와 독립된 임시 읽기 전용 실행을 추가했습니다(현재 계정의 활성·보관 스레드 포함, 60,000자 스마트 요약, 실시간 진행·취소, 실제 범위 표시, CLI 미탑재 시 폴백).",
+        "클라우드 기록/메모리 안내를 melete-skill에 맞춰 빈 설정 토글 없이 공식 내장 기능이 있을 때만 읽기 전용으로 참고합니다.",
+        "Prisma Pro 인터랙티브 만화경 UI(필터, 고정 기준 카드, 3종 레이아웃, 실제 SVG 마인드맵, 안전한 정적 SVG 도표)와 접히는 요약을 맞추고, AI 자유 회고 켜기 옵션을 설정 화면의 i 개인정보 안내와 함께 이동했습니다."
       ],
       changelogFullLink: 'GitHub에서 전체 변경 로그 보기',
       settingsAbout: '정보',
@@ -2468,13 +2530,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros del plugin borrados.',
       settingsChangelog: 'Registro de cambios',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "Añadida la página «Reflexión libre» junto a la observación personal, generada en una sola pasada por la IA que elegiste con texto libre y tarjeta opcional con base real (activa por defecto, desactivable en Más → Avanzado, sin páginas vacías).",
-        "Actualizada la exportación PNG y HTML sin conexión: titular «La IA y yo…» con la fecha original en tu zona horaria (conservada al reexportar), Reflexión libre primero (máx. 4 imágenes PNG), luego las tarjetas públicas y un único pie melete-skill al final (con enlace a GitHub en HTML).",
-        "La exportación incluye la reflexión libre completa por defecto. Al desactivar la opción, solo incluye observaciones públicas y una reflexión libre basada en tarjetas públicas. El HTML también incluye Tú mismo por defecto.",
-        "Cambio de licencia del código de Apache-2.0 a MITNC-1.0 (licencia personalizada de código disponible); el marco y los textos siguen bajo CC BY 4.0 y las versiones previas conservan Apache-2.0."
+        "Se cambió el nombre visible en la barra lateral a Melete Review (el manifiesto solo admite un nombre estático).",
+        "Se añadió lectura local del historial de Codex y ejecución independiente de solo lectura mediante codex app-server v2 (hilos activos y archivados de la cuenta actual, resumen inteligente de 60.000 caracteres, progreso en vivo, cancelación, cobertura transparente y reserva si falta el CLI).",
+        "Regla de historial/memoria en la nube alineada con melete-skill: sin interruptor vacío en Ajustes; solo se incluye si el entorno ofrece capacidad oficial integrada.",
+        "Paridad completa con Prisma Pro: caleidoscopio interactivo (filtros, tarjeta base fija, 3 diseños, mapa mental SVG real y diagramas SVG estáticos seguros), resumen plegable y opción de reflexión libre movida a Ajustes con aviso i de privacidad."
       ],
       changelogFullLink: 'Ver historial completo en GitHub',
       settingsAbout: 'Acerca de',
@@ -2591,13 +2653,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Annuler',
       clearDone: 'Données du plugin effacées.',
       settingsChangelog: 'Journal des changements',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "Ajout de la page « Réflexion libre » après l’observation de soi, générée en une seule passe par l’IA choisie avec texte libre et carte facultative fondée (activée par défaut, désactivable dans Plus → Avancé, sans page vide).",
-        "Mise à jour des exports PNG et HTML hors ligne : titre « L’IA et moi… » avec date locale d’origine (préservée lors des réexports), Réflexion libre d’abord (4 images PNG max), puis cartes publiques et pied de page unique melete-skill en fin de série (avec lien GitHub en HTML).",
-        "L’export inclut par défaut la réflexion libre intégrale. Une fois l’option désactivée, seules les observations publiques et une réflexion fondée sur les cartes publiques sont exportées. Le HTML inclut aussi Vous-même par défaut.",
-        "Passage de la licence du code d’Apache-2.0 à MITNC-1.0 (licence personnalisée à code source disponible) ; la grille et la documentation restent sous CC BY 4.0 et les anciennes versions gardent Apache-2.0."
+        "Nom affiché dans la barre latérale mis à jour en Melete Review (le manifeste n’accepte qu’un nom statique unique).",
+        "Lecture locale de l’historique Codex et tâche indépendante en lecture seule via codex app-server v2 (fils actifs et archivés du compte courant, synthèse intelligente de 60 000 caractères, progression en direct, annulation, couverture explicite et repli sans CLI).",
+        "Règle cloud alignée sur melete-skill : pas d’option vide dans Réglages ; l’historique/mémoire officiel intégré est inclus uniquement s’il est disponible.",
+        "Parité complète Prisma Pro : kaléidoscope interactif (filtres, carte de repère épinglée, 3 mises en page, carte mentale SVG réelle, schémas SVG statiques sûrs), aperçu repliable et activation déplacée dans Réglages avec note de confidentialité i."
       ],
       changelogFullLink: 'Voir l’historique complet sur GitHub',
       settingsAbout: 'À propos',
@@ -2714,13 +2776,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Abbrechen',
       clearDone: 'Plugin-Aufzeichnungen gelöscht.',
       settingsChangelog: 'Änderungsprotokoll',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "Seite „Freier Rückblick“ nach der Selbstbeobachtung hinzugefügt: wird im selben Durchlauf von der gewählten KI samt optionaler fundierter Karte erzeugt (standardmäßig aktiv, unter Mehr → Erweitert abschaltbar, ohne Leerseite).",
-        "PNG- und Offline-HTML-Export aktualisiert: „KI und ich…“-Titel mit ursprünglichem lokalem Datum (bleibt beim Re-Export erhalten), Freier Rückblick zuerst (max. 4 PNG-Seiten), danach öffentliche Karten und einmalige melete-skill-Fußzeile am Ende (mit GitHub-Link im HTML).",
-        "Der Export enthält standardmäßig den vollständigen freien Rückblick. Ohne diese Option enthält er nur öffentliche Beobachtungen und einen Rückblick aus öffentlichen Karten. HTML enthält standardmäßig auch „Du selbst“.",
-        "Code-Lizenz von Apache-2.0 auf MITNC-1.0 (benutzerdefinierte Source-Available-Lizenz) umgestellt; Lens und Doku bleiben CC BY 4.0, frühere Apache-2.0-Versionen behalten ihre ursprüngliche Lizenz."
+        "Anzeigename in der Seitenleiste auf Melete Review geändert (das Manifest unterstützt derzeit nur einen statischen Namen).",
+        "Direktes Lesen lokaler Codex-Verläufe und unabhängige schreibgeschützte Ausführung über codex app-server v2 (aktive und archivierte Threads des aktuellen Kontos, intelligentes 60.000-Zeichen-Budget, Fortschritt, Abbruch, transparente Abdeckung und Fallback ohne CLI).",
+        "Cloud-Regel an melete-skill angeglichen: kein leerer Schalter in den Einstellungen; offizielle integrierte Verlaufs-/Speicherfunktionen werden nur genutzt, wenn verfügbar.",
+        "Volle Prisma-Pro-Parität: interaktives Kaleidoskop (Filter, angeheftete Basiskarte, 3 Layouts, echte SVG-Mindmap, geprüfte statische SVG-Diagramme), klappbarer Überblick und Schalter für freien Rückblick in den Einstellungen mit Datenschutz-Hinweis i."
       ],
       changelogFullLink: 'Vollständiges Änderungsprotokoll auf GitHub',
       settingsAbout: 'Über',
@@ -2837,13 +2899,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Отмена',
       clearDone: 'Записи плагина очищены.',
       settingsChangelog: 'История изменений',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "Добавлена страница «Свободный разбор» рядом с самонаблюдением: создаётся выбранным ИИ за один запуск вместе с опциональной карточкой на основе фактов (включена по умолчанию, отключается в Ещё → Дополнительно без пустых страниц).",
-        "Обновлён экспорт PNG и офлайн-HTML: заголовок «Я и ИИ…» с исходной локальной датой (сохраняется при повторном экспорте), сначала Свободный разбор (до 4 PNG-страниц), затем публичные карточки и один нижний блок melete-skill в конце (со ссылкой на GitHub в HTML).",
-        "По умолчанию экспорт включает полный свободный разбор. При отключении остаются публичные наблюдения и разбор на основе публичных карточек. HTML по умолчанию также включает раздел «Вы сами».",
-        "Лицензия кода изменена с Apache-2.0 на MITNC-1.0 (пользовательская лицензия с доступным исходным кодом); матрица и документация остаются под CC BY 4.0, прежние выпуски Apache-2.0 сохраняют исходные права."
+        "Название в боковой панели обновлено на Melete Review (манифест плагина пока поддерживает только одно статическое имя).",
+        "Добавлено прямое чтение локальной истории Codex и независимый временный запуск только для чтения через codex app-server v2 (активные и архивные диалоги текущего аккаунта, умный лимит 60 000 символов, прогресс, отмена, прозрачный охват и откат без встроенного CLI).",
+        "Правило облачной истории и памяти согласовано с melete-skill: без пустого переключателя в настройках; официальные встроенные возможности учитываются только при наличии.",
+        "Полный паритет интерфейса Prisma Pro: интерактивный калейдоскоп (фильтры, закреплённая базовая карточка, 3 макета, настоящая SVG-карта мыслей и безопасные статические SVG-схемы), сворачиваемый обзор и переключатель свободного разбора в настройках с подсказкой i."
       ],
       changelogFullLink: 'Полный журнал изменений на GitHub',
       settingsAbout: 'О плагине',
@@ -2960,13 +3022,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros do plugin limpos.',
       settingsChangelog: 'Registro de alterações',
-      changelogVer: '0.3.0',
+      changelogVer: '0.3.1',
       changelogDate: '2026-12-20',
       changelogItems: [
-        "Adicionada a página «Reflexão livre» após a auto-observação, gerada na mesma execução pela IA escolhida com texto livre e cartão opcional com base real (ativa por padrão, desativável em Mais → Avançado, sem página vazia).",
-        "Atualizada a exportação PNG e HTML offline: título «Eu e a IA…» com a data local original (mantida ao reexportar), Reflexão livre primeiro (até 4 imagens PNG), seguida pelos cartões públicos e um único rodapé melete-skill ao final (com link para o GitHub no HTML).",
-        "A exportação inclui a reflexão livre completa por padrão. Ao desativar a opção, ficam somente observações públicas e uma reflexão livre baseada em cartões públicos. O HTML também inclui Você mesmo por padrão.",
-        "Licença do código alterada de Apache-2.0 para MITNC-1.0 (licença personalizada de código disponível); o guia e a documentação permanecem em CC BY 4.0 e versões anteriores mantêm Apache-2.0."
+        "Nome exibido na barra lateral atualizado para Melete Review (o manifesto aceita apenas um nome estático único).",
+        "Adicionada leitura local do histórico do Codex e execução independente somente leitura via codex app-server v2 (conversas ativas e arquivadas da conta atual, resumo inteligente de 60.000 caracteres, progresso ao vivo, cancelamento, cobertura explícita e fallback sem CLI).",
+        "Regra de nuvem alinhada ao melete-skill: sem interruptor vazio em Configurações; recursos oficiais integrados são usados apenas quando disponíveis.",
+        "Paridade completa Prisma Pro: caleidoscópio interativo (filtros, cartão base fixado, 3 layouts, mapa mental SVG real e diagramas SVG estáticos seguros), resumo recolhível e opção de reflexão livre movida para Configurações com aviso i de privacidade."
       ],
       changelogFullLink: 'Ver registro completo no GitHub',
       settingsAbout: 'Sobre',
@@ -3031,6 +3093,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
     intent: '',
     moreOpen: false,
     advOpen: false,
+    freeInfoOpen: false,
+    kpFilter: 'all',
+    kpState: {},
+    jobId: '',
+    jobStatus: '',
+    jobPhase: '',
+    jobDone: 0,
+    jobTotal: 0,
     activeVoice: null,
 
     starting: false,
@@ -3130,6 +3200,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       year: Number.isInteger(r.year) ? r.year : undefined,
       month: Number.isInteger(r.month) ? r.month : undefined,
       days: Number.isInteger(r.days) ? r.days : undefined,
+      coverage: r.coverage && typeof r.coverage === 'object' ? r.coverage : null,
       range: str(r.range).trim()
     };
   }
@@ -3381,6 +3452,48 @@ button, input, textarea, select { font: inherit; color: inherit; }
     }
   }
 
+  function pollJob(jobId) {
+    var api = getApi('status');
+    setTimeout(async function () {
+      if (state.jobId !== jobId || state.jobStatus !== 'running') return;
+      try {
+        var st = await api.status(jobId);
+        if (!st || state.jobId !== jobId) return;
+        state.jobStatus = st.status || 'running';
+        state.jobPhase = st.phase || '';
+        state.jobDone = st.done || 0;
+        state.jobTotal = st.total || 0;
+        if (st.status === 'running') {
+          render();
+          pollJob(jobId);
+        } else if (st.status === 'done') {
+          state.starting = false;
+          state.startNotice = (st.coverage && st.coverage.note) || '';
+          state.tab = 'reviews';
+          await loadReviews();
+          if (st.reportId) {
+            state.selectedReviewId = st.reportId;
+            var created = state.reviews.find(function (r) { return r.id === st.reportId; });
+            if (created) state.activeDomain = firstNonEmptyDomain(created);
+          }
+          render();
+        } else if (st.status === 'cancelled') {
+          state.starting = false;
+          state.startNotice = state.lang === 'zh' ? '已取消本次复盘。' : 'Review cancelled.';
+          render();
+        } else {
+          state.starting = false;
+          state.startError = (st.error || 'review-failed');
+          render();
+        }
+      } catch (err) {
+        state.starting = false;
+        state.startError = errMessage(err);
+        render();
+      }
+    }, 900);
+  }
+
   async function handleStart() {
     if (state.starting) return;
     state.starting = true;
@@ -3391,11 +3504,39 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
     try {
       var api = getApi('start');
+      if (typeof api.startIndependent === 'function') {
+        var started = await api.startIndependent({
+          days: 30,
+          lang: state.lang,
+          intention: state.intent.trim(),
+          enableFreeReview: state.enableFreeReview
+        });
+        if (started && started.jobId) {
+          state.jobId = started.jobId;
+          state.jobStatus = 'running';
+          state.jobPhase = started.phase || 'scanning';
+          state.jobDone = 0;
+          state.jobTotal = 0;
+          state.startNotice = state.lang === 'zh'
+            ? '正在独立任务中读取本机 Codex 记录；若当前环境提供官方历史或记忆能力会一并参考。'
+            : 'Reading local Codex history in an independent task; official built-in history or memory will be included when available.';
+          render();
+          pollJob(started.jobId);
+          return;
+        }
+      }
       await api.start(state.intent.trim(), state.lang, { enableFreeReview: state.enableFreeReview });
       state.startSent = true;
+      state.starting = false;
+      render();
     } catch (err) {
-      state.startError = errMessage(err);
-    } finally {
+      try {
+        var fb = getApi('start');
+        await fb.start(state.intent.trim(), state.lang, { enableFreeReview: state.enableFreeReview });
+        state.startSent = true;
+      } catch (err2) {
+        state.startError = errMessage(err2 || err);
+      }
       state.starting = false;
       render();
     }
@@ -3660,7 +3801,29 @@ button, input, textarea, select { font: inherit; color: inherit; }
       ])
     ];
 
-    if (state.startSent) {
+    if (state.jobStatus === 'running' && state.jobId) {
+      var phaseMapZh = { scanning: '正在清点本机 Codex 记录…', reading: '正在读取本机记录', digesting: '正在整理摘要…', writing: '独立任务正在撰写复盘…' };
+      var phaseMapEn = { scanning: 'Scanning local Codex threads…', reading: 'Reading local threads', digesting: 'Preparing digest…', writing: 'Independent task is writing…' };
+      var pText = (state.lang === 'zh' ? phaseMapZh : phaseMapEn)[state.jobPhase] || (state.lang === 'zh' ? '正在处理…' : 'Working…');
+      if (state.jobPhase === 'reading' && state.jobTotal > 0) pText += ' · ' + state.jobDone + ' / ' + state.jobTotal;
+      ctaKids.push(el('div', { className: 'mel-banner is-ok', role: 'status' }, [
+        el('div', { className: 'mel-banner-title', text: pText }),
+        state.startNotice ? el('p', { className: 'mel-banner-msg', text: state.startNotice }) : null,
+        el('div', { className: 'mel-banner-actions' }, [
+          el('button', {
+            type: 'button',
+            className: 'mel-btn',
+            onClick: async function () {
+              try { await getApi('cancel').cancel(state.jobId); } catch (_) {}
+              state.jobStatus = 'cancelled';
+              state.starting = false;
+              state.startNotice = state.lang === 'zh' ? '已取消本次复盘。' : 'Review cancelled.';
+              render();
+            }
+          }, [state.lang === 'zh' ? '取消' : 'Cancel'])
+        ])
+      ].filter(Boolean)));
+    } else if (state.startSent) {
       var bannerKids = [
         el('div', { className: 'mel-banner-title', text: t('startSentTitle') }),
         el('p', { className: 'mel-banner-msg', text: t('startSentBody') })
@@ -3732,41 +3895,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
             onClick: function () { toggleChip(c); }
           }, [c]);
         })),
-        ta,
-        (function () {
-          var fl = window.meleteFree ? window.meleteFree.freeReviewLabels(state.lang) : { adv: 'Advanced', toggle: 'Include Free reflection', hint: '' };
-          var subKids = [
-            el('button', {
-              type: 'button',
-              className: 'mel-adv-subhead',
-              'aria-expanded': state.advOpen ? 'true' : 'false',
-              onClick: function () { state.advOpen = !state.advOpen; render(); }
-            }, [
-              el('span', { text: fl.adv }),
-              el('span', { style: { fontSize: '11px', color: 'var(--t3)' }, text: state.advOpen ? t('collapse') : t('expand') })
-            ])
-          ];
-          if (state.advOpen) {
-            var cb = el('input', {
-              type: 'checkbox',
-              'data-melete-free-toggle': 'true',
-              onChange: function (e) {
-                state.enableFreeReview = Boolean(e.target.checked);
-                savePref(STORAGE_FREE_KEY, state.enableFreeReview ? '1' : '0');
-                render();
-              }
-            });
-            cb.checked = state.enableFreeReview;
-            subKids.push(el('label', { className: 'mel-toggle-row' }, [
-              cb,
-              el('span', null, [
-                el('span', { style: { display: 'block', fontWeight: '500' }, text: fl.toggle }),
-                el('span', { className: 'mel-sub', style: { display: 'block', marginTop: '2px' }, text: fl.hint })
-              ])
-            ]));
-          }
-          return el('div', { className: 'mel-adv-sub' }, subKids);
-        })()
+        ta
       ]));
     }
 
@@ -3880,11 +4009,21 @@ button, input, textarea, select { font: inherit; color: inherit; }
     barKids.push(el('button', { type: 'button', className: 'mel-btn', disabled: state.reviewsLoading, onClick: function () { loadReviews(); } }, refKids));
     wrap.appendChild(el('div', { className: 'mel-rev-bar' }, barKids));
 
-    // Cover Card
+    // Cover Card (slimmed with collapsible overview)
     var coverKids = [];
     if (current.date) coverKids.push(el('p', { className: 'mel-cover-date', text: formatDate(current.date) }));
     coverKids.push(el('h2', { className: 'mel-cover-title', text: current.title || t('untitledReview') }));
-    if (current.summary) coverKids = coverKids.concat(renderParagraphs(current.summary, 'mel-body'));
+    if (current.summary) {
+      var flCov = window.meleteFree ? window.meleteFree.freeReviewLabels(state.lang) : {};
+      var sumLabel = flCov.summaryShow || (state.lang === 'zh' ? '查看详细总评 ↓' : 'Read full overview ↓');
+      coverKids.push(el('details', { className: 'mel-prelude-details' }, [
+        el('summary', { text: sumLabel }),
+        el('div', null, renderParagraphs(current.summary, 'mel-body'))
+      ]));
+    }
+    if (current.coverage && current.coverage.note) {
+      coverKids.push(el('p', { className: 'mel-cov-note', text: current.coverage.note }));
+    }
     wrap.appendChild(el('article', { className: 'mel-card' }, coverKids));
 
     // 4/5-Domain Selector (Free reflection F sits right after I when present)
@@ -3943,66 +4082,183 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
     if (state.activeDomain === 'F' && freeObj) {
       if (freeObj.mode === 'kaleidoscope' && Array.isArray(freeObj.cards) && freeObj.cards.length) {
-        var kpKids = [];
+        var isZhUi = state.lang === 'zh';
+        var getKs = function (k, d) { return Object.prototype.hasOwnProperty.call(state.kpState, k) ? state.kpState[k] : d; };
+        var setKs = function (k, v) { state.kpState[k] = v; render(); };
+        var catOf = function (c) {
+          var t = String(c.type || 'note').toLowerCase();
+          if (['mindmap', 'modemeter', 'minimock', 'spectrum', 'dotmatrix', 'splitbar', 'timeline', 'customdiagram'].indexOf(t) !== -1) return 'visual';
+          if (['stamp', 'quote', 'flipcard'].indexOf(t) !== -1) return 'quote';
+          return 'sharp';
+        };
+        var svgEl = function (tag, attrs) {
+          var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+          return node;
+        };
+        var kpRoot = [
+          el('div', { className: 'mel-kp-filters', role: 'tablist' }, [
+            ['all', fl.filterAll || (isZhUi ? '全部' : 'All')],
+            ['visual', fl.filterVisual || (isZhUi ? '图解与互动' : 'Diagrams')],
+            ['quote', fl.filterQuote || (isZhUi ? '原话与反差' : 'Quotes & twists')],
+            ['sharp', fl.filterSharp || (isZhUi ? '直白短评' : 'Notes')]
+          ].map(function (pair) {
+            return el('button', {
+              type: 'button',
+              'aria-pressed': state.kpFilter === pair[0] ? 'true' : 'false',
+              onClick: function () { state.kpFilter = pair[0]; render(); },
+              text: pair[1]
+            });
+          }))
+        ];
         if (freeObj.tasteProfile && Array.isArray(freeObj.tasteProfile.items) && freeObj.tasteProfile.items.length) {
-          var tpGrid = freeObj.tasteProfile.items.map(function (it) {
-            var cell = [];
-            if (it.label) cell.push(el('b', { text: it.label }));
-            cell.push(el('p', { text: it.text || '' }));
-            if (it.evidence) cell.push(el('span', { text: it.evidence }));
-            return el('div', { className: 'mel-free-pair-col' }, cell);
-          });
-          kpKids.push(el('aside', { className: 'mel-card mel-free-profile', 'data-melete-taste': 'true' }, [
-            el('div', { className: 'mel-free-k', text: fl.cardHeading }),
-            el('h4', { className: 'mel-free-profile-h', text: freeObj.tasteProfile.heading || fl.tab }),
-            el('div', { className: 'mel-free-pair' }, tpGrid)
+          kpRoot.push(el('aside', { className: 'mel-kp-taste', 'data-melete-taste': 'true' }, [
+            el('div', { className: 'mel-kp-kicker', text: fl.tasteKicker || (isZhUi ? '这一段里的你 · 先说底色' : fl.cardHeading) }),
+            el('h4', { className: 'mel-kp-title', text: freeObj.tasteProfile.heading || fl.tasteHeading || (isZhUi ? '品味、喜好和怎么拍板' : fl.tab) }),
+            el('div', { className: 'mel-kp-taste-grid' }, freeObj.tasteProfile.items.map(function (it) {
+              var cs = [];
+              if (it.label) cs.push(el('b', { text: it.label }));
+              cs.push(el('p', { text: it.text || '' }));
+              if (it.evidence) cs.push(el('span', { text: it.evidence }));
+              return el('div', { className: 'mel-kp-taste-item' }, cs);
+            }))
           ]));
         }
-        var cardNodes = freeObj.cards.map(function (c) {
-          var ck = [];
-          if (c.kicker) ck.push(el('div', { className: 'mel-free-k', text: c.kicker }));
-          if (c.title && c.type !== 'stamp') ck.push(el('h4', { className: 'mel-free-h', text: c.title }));
+        var visCards = freeObj.cards.filter(function (c) { return state.kpFilter === 'all' || catOf(c) === state.kpFilter; });
+        var cardNodes = visCards.map(function (c, ci) {
           var t = String(c.type || 'note').toLowerCase();
+          var tone = c.tone || ['rose', 'indigo', 'amber', 'jade', 'plum', 'sky'][ci % 6];
+          var sk = current.id + ':' + freeObj.cards.indexOf(c) + ':' + t;
+          var kids = [];
+          if (c.kicker) kids.push(el('div', { className: 'mel-kp-kicker', text: c.kicker }));
+          if (c.title && t !== 'stamp' && t !== 'quote') kids.push(el('h4', { className: 'mel-kp-title', text: c.title }));
           if (t === 'stamp' || t === 'quote') {
-            ck.push(el('blockquote', { className: 'mel-free-quote' }, [el('p', { text: c.text || '' }), c.date ? el('cite', { text: c.date }) : null].filter(Boolean)));
-            if (c.note) ck.push(el('p', { className: 'mel-body', text: c.note }));
-          } else if (t === 'mindmap' && Array.isArray(c.nodes)) {
-            ck.push(el('ul', null, c.nodes.map(function (n) { return el('li', { text: (n.label || '') + (n.detail ? '：' + n.detail : '') }); })));
-          } else if (t === 'modemeter' && Array.isArray(c.states)) {
-            ck.push(el('div', { className: 'mel-free-pair' }, c.states.map(function (st) {
-              return el('div', { className: 'mel-free-pair-col' }, [el('div', { className: 'mel-free-k', text: st.label || '' }), el('p', { text: st.note || (st.meters || []).map(function (m) { return (m.label || '') + ': ' + (m.valueLabel || ''); }).join(' · ') })]);
+            kids.push(el('p', { className: 'mel-kp-quote', text: '“' + (c.text || c.quote || '') + '”' }));
+            if (c.note) kids.push(el('p', { className: 'mel-body', text: c.note }));
+            if (c.date) kids.push(el('span', { className: 'mel-free-tl-when', text: c.date }));
+          } else if (t === 'mindmap' && Array.isArray(c.nodes) && c.nodes.length) {
+            var selIdx = getKs(sk, 0);
+            var leftN = c.nodes.slice(0, Math.ceil(c.nodes.length / 2));
+            var rightN = c.nodes.slice(Math.ceil(c.nodes.length / 2));
+            var svg = svgEl('svg', { viewBox: '0 0 520 180', role: 'img', 'aria-label': c.center || '' });
+            svg.style.display = 'block'; svg.style.width = '100%'; svg.style.height = 'auto';
+            var addBranch = function (list, isLeft) {
+              list.forEach(function (n, li) {
+                var gi = isLeft ? li : leftN.length + li;
+                var y = Math.round(90 + (li - (list.length - 1) / 2) * 52);
+                var sx = isLeft ? 220 : 300;
+                var ex = isLeft ? 124 : 396;
+                var active = gi === selIdx;
+                svg.appendChild(svgEl('path', {
+                  d: isLeft ? ('M' + sx + ',90 C180,90 166,' + y + ' ' + ex + ',' + y) : ('M' + sx + ',90 C340,90 354,' + y + ' ' + ex + ',' + y),
+                  fill: 'none', stroke: active ? 'var(--kc)' : 'rgba(255,255,255,0.2)', 'stroke-width': active ? '2.5' : '1.6'
+                }));
+                var g = svgEl('g', { style: 'cursor:pointer' });
+                g.addEventListener('click', function () { setKs(sk, gi); });
+                g.appendChild(svgEl('rect', { x: isLeft ? 12 : 396, y: y - 16, width: 112, height: 32, rx: 10, fill: '#171620', stroke: active ? 'var(--kc)' : 'rgba(255,255,255,0.22)', 'stroke-width': active ? '1.8' : '1.2' }));
+                var tx = svgEl('text', { x: isLeft ? 68 : 452, y: y + 4, 'text-anchor': 'middle', fill: active ? '#fff' : 'rgba(244,239,233,0.78)', 'font-size': '12' });
+                tx.textContent = String(n.label || '').slice(0, 12);
+                g.appendChild(tx);
+                svg.appendChild(g);
+              });
+            };
+            addBranch(leftN, true);
+            addBranch(rightN, false);
+            svg.appendChild(svgEl('circle', { cx: 260, cy: 90, r: 40, fill: '#171722', stroke: 'var(--kc)', 'stroke-width': '1.6' }));
+            var ct = svgEl('text', { x: 260, y: 95, 'text-anchor': 'middle', fill: '#fff', 'font-size': '13' });
+            ct.textContent = String(c.center || '').slice(0, 8);
+            svg.appendChild(ct);
+            kids.push(svg);
+            var curN = c.nodes[selIdx] || c.nodes[0];
+            if (curN) kids.push(el('div', { className: 'mel-kp-detail', text: (curN.label || '') + '：' + (curN.detail || '') }));
+          } else if (t === 'modemeter' && Array.isArray(c.states) && c.states.length === 2) {
+            var si = getKs(sk, 0);
+            var st = c.states[si] || c.states[0];
+            kids.push(el('div', { className: 'mel-kp-seg' }, c.states.map(function (s, i) {
+              return el('button', { type: 'button', className: i === si ? 'on' : '', onClick: function () { setKs(sk, i); }, text: s.label || '' });
             })));
+            (st.meters || []).forEach(function (m) {
+              kids.push(el('div', { className: 'mel-kp-meter-t' }, [el('span', { text: m.label || '' }), el('b', { text: m.valueLabel || '' })]));
+              kids.push(el('div', { className: 'mel-kp-meter-bar' }, [el('i', { style: { width: (m.percent || 50) + '%' } })]));
+            });
+            if (st.note) kids.push(el('div', { className: 'mel-kp-detail', text: st.note }));
           } else if (t === 'minimock' && c.before && c.after) {
-            ck.push(el('div', { className: 'mel-free-pair' }, [
-              el('div', { className: 'mel-free-pair-col' }, [el('div', { className: 'mel-free-k', text: c.before.label || '' }), el('p', { text: c.before.note || '' })]),
-              el('div', { className: 'mel-free-pair-col' }, [el('div', { className: 'mel-free-k', text: c.after.label || '' }), el('p', { text: c.after.note || '' })])
+            var afterOn = getKs(sk, false);
+            kids.push(el('div', { className: 'mel-kp-seg' }, [
+              el('button', { type: 'button', className: !afterOn ? 'on' : '', onClick: function () { setKs(sk, false); }, text: c.before.label || '' }),
+              el('button', { type: 'button', className: afterOn ? 'on' : '', onClick: function () { setKs(sk, true); }, text: c.after.label || '' })
             ]));
+            var miniKids = [el('span', { className: 'mel-kp-mini-l', style: { width: '48%' } }), el('span', { className: 'mel-kp-mini-l', style: { width: '74%' } }), el('span', { className: 'mel-kp-mini-l', style: { width: '62%' } })];
+            if (!afterOn) miniKids.unshift(el('span', { className: 'mel-kp-mini-qr' }));
+            else if (c.after.note) miniKids.push(el('span', { style: { fontSize: '11px', color: '#9ad4c4', marginTop: 'auto' }, text: '↗ ' + c.after.note }));
+            kids.push(el('div', { className: 'mel-kp-mini' }, miniKids));
+            if (c.note) kids.push(el('p', { className: 'mel-body', text: c.note }));
           } else if (t === 'flipcard' && c.front && c.back) {
-            ck.push(el('div', { className: 'mel-free-pair' }, [
-              el('div', { className: 'mel-free-pair-col' }, [el('div', { className: 'mel-free-k', text: c.front.label || '' }), el('p', { text: c.front.text || '' })]),
-              el('div', { className: 'mel-free-pair-col' }, [el('div', { className: 'mel-free-k', text: c.back.label || '' }), el('p', { text: c.back.text || '' })])
+            var flp = getKs(sk, false);
+            var face = flp ? c.back : c.front;
+            kids.push(el('div', { className: 'mel-kp-flip' + (flp ? ' flipped' : ''), role: 'button', tabIndex: 0, onClick: function () { setKs(sk, !flp); } }, [
+              el('small', { text: face.label || '' }),
+              el('p', { className: 'mel-kp-quote', style: { fontSize: '16px' }, text: face.text || '' }),
+              el('small', { text: (face.meta || '') + (flp ? ' ↺' : ' ↻') })
             ]));
-          } else if (t === 'spectrum' && Array.isArray(c.marks)) {
-            ck.push(el('ul', null, c.marks.map(function (mk) { return el('li', { text: (mk.label || '') + (mk.detail ? '：' + mk.detail : '') }); })));
-          } else if (t === 'dotmatrix' && Array.isArray(c.active)) {
-            ck.push(el('ul', null, c.active.map(function (a) { return el('li', { text: (a.label || '') + (a.detail ? '：' + a.detail : '') }); })));
+          } else if (t === 'spectrum' && Array.isArray(c.marks) && c.marks.length) {
+            var spi = getKs(sk, 0);
+            kids.push(el('div', { className: 'mel-kp-spec-bar' }, c.marks.map(function (mk, i) {
+              return el('button', { type: 'button', className: 'mel-kp-bead', style: { left: (mk.pos || 50) + '%' }, onClick: function () { setKs(sk, i); } }, [el('span', { text: mk.label || '' })]);
+            })));
+            var cm = c.marks[spi] || c.marks[0];
+            if (cm) kids.push(el('div', { className: 'mel-kp-detail', text: (cm.label || '') + '：' + (cm.detail || '') }));
+          } else if (t === 'dotmatrix' && Array.isArray(c.active) && c.active.length) {
+            var dmi = getKs(sk, c.active[0].index);
+            var total = c.total || 40;
+            var am = {}; c.active.forEach(function (a) { am[a.index] = a; });
+            var cells = [];
+            for (var di = 0; di < total; di++) {
+              if (am[di]) {
+                (function (idx) {
+                  cells.push(el('button', { type: 'button', className: 'hot' + (idx === dmi ? ' on' : ''), onClick: function () { setKs(sk, idx); } }));
+                })(di);
+              } else cells.push(el('i'));
+            }
+            kids.push(el('div', { className: 'mel-kp-dm' }, cells));
+            var ad = am[dmi] || c.active[0];
+            if (ad) kids.push(el('div', { className: 'mel-kp-detail', text: (ad.label || '') + '：' + (ad.detail || '') }));
           } else if (t === 'splitbar' && c.left && c.right) {
-            ck.push(el('div', { className: 'mel-free-pair' }, [
-              el('div', { className: 'mel-free-pair-col' }, [el('div', { className: 'mel-free-k', text: c.left.label || '' }), el('p', { text: (c.left.items || []).join(' · ') })]),
-              el('div', { className: 'mel-free-pair-col' }, [el('div', { className: 'mel-free-k', text: c.right.label || '' }), el('p', { text: (c.right.items || []).join(' · ') })])
+            var sd = getKs(sk, 'left');
+            kids.push(el('div', { className: 'mel-kp-split' }, [
+              el('button', { type: 'button', style: { width: (c.left.percent || 50) + '%' }, onClick: function () { setKs(sk, 'left'); }, text: c.left.label || '' }),
+              el('button', { type: 'button', style: { width: (100 - (c.left.percent || 50)) + '%' }, onClick: function () { setKs(sk, 'right'); }, text: c.right.label || '' })
             ]));
+            kids.push(el('div', { className: 'mel-kp-chips' }, (c.left.items || []).map(function (x) { return el('span', { className: sd === 'left' ? 'on' : '', text: x }); }).concat((c.right.items || []).map(function (x) { return el('span', { className: sd === 'right' ? 'on' : '', text: x }); }))));
           } else if (t === 'pills' && Array.isArray(c.items)) {
-            ck.push(el('ul', null, c.items.map(function (x) { return el('li', { text: String(x || '') }); })));
+            var doneMap = getKs(sk, {});
+            kids.push(el('div', null, c.items.map(function (x, i) {
+              var on = Boolean(doneMap[i]);
+              return el('button', { type: 'button', className: 'mel-kp-pill' + (on ? ' done' : ''), onClick: function () { var next = Object.assign({}, doneMap); next[i] = !on; setKs(sk, next); }, text: (on ? '✓ ' : '× ') + String(x || '') });
+            })));
           } else if (t === 'timeline' && Array.isArray(c.items)) {
-            ck.push(el('div', { className: 'mel-free-tl' }, [el('ol', null, c.items.map(function (it) { return el('li', null, [it.when ? el('span', { className: 'mel-free-tl-when', text: it.when }) : null, el('span', { text: (it.label ? it.label + ' ' : '') + (it.text || '') })].filter(Boolean)); }))]));
+            var ti = getKs(sk, 0);
+            kids.push(el('div', { className: 'mel-free-tl' }, [el('ol', null, c.items.map(function (it, i) {
+              return el('li', { style: 'cursor:pointer', onClick: function () { setKs(sk, i); } }, [
+                it.when ? el('span', { className: 'mel-free-tl-when', text: it.when }) : null,
+                el('span', { text: (it.label ? it.label + ' ' : '') + (i === ti ? (it.text || '') : '') })
+              ].filter(Boolean));
+            }))]));
+          } else if (t === 'customdiagram' && typeof c.svg === 'string' && /^<svg\b/.test(c.svg.trim()) && !/<!--|<!\[CDATA\[|<\?|<!DOCTYPE|<script|<foreignObject|<style|<iframe|<object|<embed|<image|<use|<animate|<set|<link|<a\b|\son[a-z]+\s*=|\b(?:xlink:)?href\s*=|javascript:|data:|url\(/i.test(c.svg)) {
+            var holder = el('div', { className: 'mel-kp-svg' });
+            holder.innerHTML = c.svg;
+            kids.push(holder);
+            if (c.caption) kids.push(el('p', { className: 'mel-body', text: c.caption }));
           } else {
-            ck.push(el('p', { className: 'mel-body', text: c.text || c.caption || '' }));
+            kids.push(el('p', { className: 'mel-body', text: c.text || c.caption || '' }));
           }
-          return el('article', { className: 'mel-card mel-free-card', 'data-card-type': t }, ck);
+          var spanCls = ['mindmap', 'customdiagram'].indexOf(t) !== -1 ? ' mel-kp-wide' : '';
+          return el('article', { className: 'mel-kp-card' + spanCls, 'data-tone': tone, 'data-kind': t }, kids);
         });
-        kpKids.push(el('div', { className: 'mel-free-list', 'data-melete-free-page': 'true', 'data-kp-layout': freeObj.layout || 'editorial', style: 'display:grid;gap:12px;' }, cardNodes));
-        kpKids.push(el('p', { className: 'mel-free-attr', text: fl.attr + (fl.exportNote ? ' · ' + fl.exportNote : '') }));
-        kpKids.forEach(function (n) { panel.appendChild(n); });
+        kpRoot.push(el('div', { className: 'mel-kp-grid', 'data-layout': freeObj.layout || 'editorial', 'data-melete-free-page': 'true' }, cardNodes));
+        var kpAttrText = [fl.attr || fl.sub, fl.exportNote].filter(Boolean).join(' · ');
+        if (kpAttrText) kpRoot.push(el('p', { className: 'mel-free-attr', text: kpAttrText }));
+        panel.appendChild(el('div', { className: 'mel-kp-root' }, kpRoot));
       } else {
       var freeKids = [el('div', { className: 'mel-theme', text: fl.tab })];
       if (freeObj.title) freeKids.push(el('h3', { className: 'mel-free-title', text: freeObj.title }));
@@ -4360,7 +4616,58 @@ button, input, textarea, select { font: inherit; color: inherit; }
         el('div', { className: 'mel-hr' }),
 
         el('div', { className: 'mel-set-label', text: t('settingsScope') }),
-        el('div', { className: 'mel-set-ctrl' }, [el('p', { className: 'mel-sub', text: t('settingsScopeDesc') })]),
+        el('div', { className: 'mel-set-ctrl' }, [el('p', { className: 'mel-sub', text: state.lang === 'zh' ? '读取本机 Codex 记录；若当前环境提供官方历史或记忆能力会一并参考。' : 'Reads local Codex history; includes official built-in history or memory when available.' })]),
+
+        el('div', { className: 'mel-hr' }),
+
+        (function () {
+          var fls = window.meleteFree ? window.meleteFree.freeReviewLabels(state.lang) : {};
+          var toggleLbl = fls.toggleSetting || fls.toggle || (state.lang === 'zh' ? '启用 AI 自由复盘' : 'Enable AI free reflection');
+          var toggleSub = fls.settingSub || fls.hint || '';
+          var pTitle = fls.privacyTitle || (state.lang === 'zh' ? '隐私与内容说明' : 'Privacy & content note');
+          var pLines = [fls.privacyLine1, fls.privacyLine2, fls.privacyLine3].filter(Boolean);
+          if (!pLines.length) {
+            pLines = state.lang === 'zh'
+              ? ['仅使用公开三域的脱敏事件与精选短原话，绝不包含「自我观察」。', '为了保留真实的品味与语气，卡片中可能会出现公开对话里的短原话；外发前请留意。', '关闭或生成失败时不留空页，不影响常规报告。']
+              : ['Uses only redacted events and curated short quotes from public domains; never includes Self-Observation.', 'Short public quotes may appear to keep taste and voice concrete; check before sharing.', 'Turning this off or a failure never leaves a blank tab.'];
+          }
+          var cb = el('input', {
+            type: 'checkbox',
+            'data-melete-free-toggle': 'true',
+            onChange: function (e) {
+              state.enableFreeReview = Boolean(e.target.checked);
+              savePref(STORAGE_FREE_KEY, state.enableFreeReview ? '1' : '0');
+              render();
+            }
+          });
+          cb.checked = state.enableFreeReview;
+          var ctrlKids = [
+            el('div', { style: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px' } }, [
+              el('label', { className: 'mel-toggle-row', style: { margin: '0', display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' } }, [
+                cb,
+                el('span', { style: { fontWeight: '500', color: 'var(--t1)' }, text: toggleLbl })
+              ]),
+              el('button', {
+                type: 'button',
+                className: 'mel-info-btn',
+                'aria-expanded': state.freeInfoOpen ? 'true' : 'false',
+                onClick: function () { state.freeInfoOpen = !state.freeInfoOpen; render(); },
+                text: 'i'
+              })
+            ]),
+            toggleSub ? el('p', { className: 'mel-sub', style: { marginTop: '6px' }, text: toggleSub }) : null
+          ].filter(Boolean);
+          if (state.freeInfoOpen) {
+            ctrlKids.push(el('div', { className: 'mel-info-pop', role: 'note' }, [
+              el('strong', { text: pTitle }),
+              el('ul', null, pLines.map(function (ln) { return el('li', { text: ln }); }))
+            ]));
+          }
+          return el('div', { style: { display: 'contents' } }, [
+            el('div', { className: 'mel-set-label', text: fls.tab || (state.lang === 'zh' ? '自由复盘' : 'Free reflection') }),
+            el('div', { className: 'mel-set-ctrl' }, ctrlKids)
+          ]);
+        })(),
 
         el('div', { className: 'mel-hr' }),
 

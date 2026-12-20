@@ -1,4 +1,5 @@
 import {exportReport} from './export.mjs'
+import {runIndependentReview} from './codex-runner.mjs'
 import {buildCoverMeta, formatDateInTimeZone, normalizeFreeReview, yearInTimeZone} from './free-review.mjs'
 import {createInterface} from 'node:readline'
 import {readFileSync, mkdirSync, readdirSync, lstatSync, writeFileSync, renameSync, unlinkSync} from 'node:fs'
@@ -40,6 +41,7 @@ const storedMetaOptional = {
   coverDate:string(80),
   coverKind:string(24),
   freeReviewSource:string(32),
+  coverage:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},
   freeReview:freeReviewSchema
 }
 const card = object({domain:{type:'string',enum:['H','A','S','I']},title:string(180),eventTitle:string(350),body:string(2000),source:string(500)})
@@ -54,9 +56,12 @@ const storedReport = object(
 )
 const annotations = readOnlyHint => ({readOnlyHint,destructiveHint:false,openWorldHint:false})
 const tools = [
- {name:'open_melete',title:'Melete',description:'Open the Melete review page. No access to chat history.',inputSchema:object({}),annotations:annotations(true),_meta:panel},
+ {name:'open_melete',title:'Melete Review',description:'Open the Melete Review page. Local Codex history is read only when you start a review.',inputSchema:object({}),annotations:annotations(true),_meta:panel},
  {name:'save_review',description:'Save one de-identified review locally only on explicit request. Use only user-selected evidence. H = human collaboration, A = AI performance, S = social impact, I = self-observation. Each title is a judgment (or single-focus cover title paired with coverKind). eventTitle describes the event. body explains it. source identifies a turn and a short redacted excerpt. Omit unsupported domains. Include one testable experiment. Unless the user opted out, also include Prisma Pro freeReview (tasteProfile + 6-12 declarative kaleidoscope cards in a candid partner voice using public H/A/S events and curated redacted short quotes, strictly without private I items) in the same single call.',inputSchema:report,annotations:annotations(false)},
- {name:'review_list',description:'Show local reports in the Melete page.',inputSchema:object({}),annotations:annotations(true),_meta:{ui:{visibility:['app']}}},
+ {name:'review_list',description:'Show local reports in the Melete Review page.',inputSchema:object({}),annotations:annotations(true),_meta:{ui:{visibility:['app']}}},
+ {name:'review_start',description:'Start an independent read-only local Codex review without posting to the current chat thread.',inputSchema:object({},{days:{type:'integer',minimum:1,maximum:3660},since:{type:'number'},until:{type:'number'},rangeLabel:string(120),rangeKind:string(24),year:integer(2000,2100),month:integer(1,12),lang:string(2),intention:{type:'string',maxLength:500},enableFreeReview:{type:'boolean'}}),annotations:annotations(false),_meta:{ui:{visibility:['app']}}},
+ {name:'review_status',description:'Poll progress of an active independent Codex review job.',inputSchema:object({jobId:string(64)}),annotations:annotations(true),_meta:{ui:{visibility:['app']}}},
+ {name:'review_cancel',description:'Cancel an active independent Codex review job.',inputSchema:object({jobId:string(64)}),annotations:annotations(false),_meta:{ui:{visibility:['app']}}},
  {name:'review_export',description:'Save observations to local files from the app. HTML defaults to includeSelf=true (includes authorized I observations without raw sources); includeSelf=false writes public HTML. PNG files are rendered in the app without I cards, with Free reflection selected using the app’s privacy option.',inputSchema:object({id:string(36),format:{type:'string',enum:['png','html']},lang:string(2),labels:object({H:string(120),A:string(120),S:string(120)},{I:string(120)}),images:{type:'array',minItems:0,maxItems:32,items:string(5000000)}},{includeSelf:{type:'boolean'}}),annotations:annotations(false),_meta:{ui:{visibility:['app']}}},
  {name:'review_clear',description:'Delete local Melete desktop reports only after confirmation in Settings.',inputSchema:object({confirmed:{type:'boolean',enum:[true]},ids:{type:'array',minItems:1,maxItems:100000,items:string(36)}}),annotations:{...annotations(false),destructiveHint:true},_meta:{ui:{visibility:['app']}}}
 ]
@@ -81,6 +86,7 @@ function validate(schema,x){
    x.forEach(v=>validate(schema.items,v))
  } else if(schema.type==='string' && (typeof x!=='string'||!x.trim()||x.length>schema.maxLength))throw Error()
  else if(schema.type==='integer' && (!Number.isInteger(x)||x<schema.minimum||x>schema.maximum))throw Error()
+ else if(schema.type==='number' && (typeof x!=='number'||!Number.isFinite(x)))throw Error()
  else if(schema.type==='boolean' && typeof x!=='boolean')throw Error()
 }
 function files(){
@@ -169,15 +175,75 @@ function reports(){
  return rows.sort((a,b)=>b.date.localeCompare(a.date))
 }
 const result=(text,extra={})=>({content:[{type:'text',text}],...extra})
+const jobs = new Map()
+function startJob(args={}){
+ const jobId=randomUUID()
+ const controller=new AbortController()
+ const days=Number.isInteger(args.days)?args.days:30
+ const until=Number.isFinite(args.until)?args.until:Date.now()
+ const since=Number.isFinite(args.since)?args.since:(until-days*86400000)
+ const rangeLabel=typeof args.rangeLabel==='string'&&args.rangeLabel.trim()?args.rangeLabel.trim():(args.lang==='zh'?`最近 ${days} 天`:`Last ${days} days`)
+ const job={jobId,status:'running',phase:'scanning',done:0,total:0,error:'',reportId:'',coverage:null,controller}
+ jobs.set(jobId,job)
+ runIndependentReview({
+   rangeLabel,
+   rangeKind:args.rangeKind||'days',
+   year:args.year||null,
+   month:args.month||null,
+   days,
+   since,
+   until,
+   lang:args.lang||'zh',
+   intention:typeof args.intention==='string'?args.intention:'',
+   enableFreeReview:args.enableFreeReview!==false,
+   signal:controller.signal,
+   onProgress:p=>{if(job.status==='running'){job.phase=p.phase||job.phase;job.done=p.done??job.done;job.total=p.total??job.total}},
+ }).then(generated=>{
+   if(controller.signal.aborted){job.status='cancelled';return}
+   const {coverage,...reportPayload}=generated
+   const id=save(reportPayload)
+   // Persist honest coverage metadata alongside the saved report
+   try{
+     const fp=join(folder,'melete-'+id+'.json')
+     const savedObj=JSON.parse(readFileSync(fp,'utf8'))
+     savedObj.coverage=coverage
+     const tmp=fp+'.tmp'
+     writeFileSync(tmp,JSON.stringify(savedObj),{mode:0o600})
+     renameSync(tmp,fp)
+   }catch{/* Non-fatal */}
+   job.status='done'
+   job.phase='done'
+   job.reportId=id
+   job.coverage=coverage
+ }).catch(err=>{
+   if(controller.signal.aborted||err?.name==='AbortError'){job.status='cancelled';return}
+   job.status='error'
+   job.code=err?.code||err?.message||'review-failed'
+   job.error=err?.message||'review-failed'
+   job.coverage=err?.coverage||null
+ })
+ return {jobId,status:job.status,phase:job.phase}
+}
 function call({name,args}){
  try{
   const tool=tools.find(t=>t.name===name)
   if(!tool)throw Error()
   validate(tool.inputSchema,args)
   switch(name){
-   case 'open_melete':return result('Melete',{structuredContent:{version}})
+   case 'open_melete':return result('Melete Review',{structuredContent:{version}})
    case 'save_review':return result('Saved locally.',{structuredContent:{id:save(args)}})
-   case 'review_list':return result('Melete',{_meta:{reports:reports()}})
+   case 'review_list':return result('Melete Review',{_meta:{reports:reports()}})
+   case 'review_start':return result('Started.',{structuredContent:startJob(args)})
+   case 'review_status':{
+     const job=jobs.get(args.jobId)
+     if(!job)return result('Job not found.',{structuredContent:{status:'error',error:'not-found'},isError:true})
+     return result('Status.',{structuredContent:{jobId:job.jobId,status:job.status,phase:job.phase,done:job.done,total:job.total,error:job.error,code:job.code||'',reportId:job.reportId,coverage:job.coverage}})
+   }
+   case 'review_cancel':{
+     const job=jobs.get(args.jobId)
+     if(job&&job.status==='running'){job.controller.abort();job.status='cancelled'}
+     return result('Cancelled.',{structuredContent:{ok:true,status:job?.status||'missing'}})
+   }
    case 'review_export':{
      const r=reports().find(row=>row.id===args.id)
      const includeSelf=args.format==='html'?(args.includeSelf!==false):false

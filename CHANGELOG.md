@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.1 — 2026.12.20 · Prisma Pro
+
+### 中文
+- 侧边栏显示名更新为 **Melete Review**（因插件清单当前仅支持单一静态名称，暂不随界面语言自动切换）。
+- 接入 Codex 官方 `app-server` v2 本机历史读取与独立临时只读任务：点击「开始复盘」后不再向当前聊天线程发送指令消息；自动覆盖当前账号下的活跃与归档会话（`currentAccountOnly: true`），采用与 DSH / AGY 一致的 `60,000` 字符智能预算（全量清点精确统计 + 头尾及关键转折片段精读），显示实时进度与「取消」按钮，并在报告中透明标注实际覆盖数；无内置 Codex CLI 时优雅降级。
+- 提示词补齐云端历史/记忆软规则（对齐 `melete-skill`）：不做空开关，若宿主官方内置历史检索或记忆可用则一并只读参考，否则跳过并按实际来源如实说明。
+- **Prisma Pro 界面完全拉齐**：插件内自由复盘页升级为完整互动万花筒（筛选胶囊、置顶底色主卡、盲盒 3 选 1 布局、真实 SVG 思维导图、状态仪表、审美前后对比缩略画布、翻转反差牌、光谱尺、点阵图、分工条、避雷清单、可展开时间轴、邮票原话、白名单静态 SVG 定制图解），扉页总评默认折叠，「启用 AI 自由复盘」迁入**设置页**并附 `i` 隐私提醒。
+
+### English
+- Renamed sidebar display label to **Melete Review** (plugin manifests currently accept a single static display name).
+- Added direct local Codex history reading and independent ephemeral read-only review execution via official `codex app-server` v2 (`thread/list` with `currentAccountOnly: true` and archived threads, paginated `thread/turns/list`, `thread/start` with `ephemeral: true`). Starting a review no longer injects messages into the current chat thread. Matches DSH/AGY smart `60,000`-char budgeting with exact totals, live progress, cancel support, and transparent coverage notes; falls back gracefully when the bundled CLI is unavailable.
+- Aligned cloud history/memory guidance with `melete-skill`: no empty toggle in Settings; prompts include official built-in history/memory read-only when available and skip cleanly otherwise.
+- Brought the in-app **Prisma Pro** UI to full parity: interactive kaleidoscope cards (filters, pinned baseline card, 3-way blind-box layout, real SVG mindmap, state meters, before/after wireframe mock, flip card, spectrum ruler, dot matrix, split bar, checklist pills, expandable timeline, quote stamp, and sanitized static-SVG diagrams), collapsible cover overview, and **Enable AI free reflection** moved into **Settings** with an `i` privacy note.
+
 ## 0.3.0 — 2026.12.20 · Prisma Pro
 
 ### 中文
