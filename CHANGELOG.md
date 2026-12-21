@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.0 — 2026.12.21 · Prisma Max
+
+### 中文
+
+- 自由复盘在材料充足时通常生成 6–9 张卡。瀑布流按实际卡高排列，展开、筛选或调整窗口时自动重排。
+- 新增独立「自画像」席位（不占普通卡片配额）：每期随机抽取 2 个可选创作方向，支持白名单纯静态小像 SVG、可选手动复制留言与实测模型落款；聊天端 save_review 未经服务端核验的身份来源会自动降级为仅知平台。
+- 新增独立「便笺」席位（可选 0–1 张，不占普通卡片配额）：页面末尾可展开「当时的瞬间」，离线 HTML 与导出长图同步支持；公开导出与「显示已验证来源」开关严格控制模型身份可见性。
+- 修复设置页更新日志版本号显示并同步客户端标识。
+
+### English
+
+- With enough material, Free Review aims for 6–9 cards. Masonry uses measured card heights and reflows when you expand, filter, or resize.
+- Added an independent Self-Portrait seat (separate from the ordinary card quota) with 2 drawn creative directions, sanitized static SVG vignette, manual copy note, and recorded model colophon; untrusted save_review calls are capped to platform-only identity basis.
+- Added an independent Memo seat (optional 0–1 closing slip, separate from the card quota) with an expandable moment quote, synced to offline HTML and PNG export; public export and verified-sources toggles strictly gate model identity visibility.
+- Fixed the stale changelog version label in Settings and synced the client info version.
+
 ## 0.5.2 — 2026.12.21 · Prisma Max
 
 ### 中文

@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 0.6.0 — 2026.12.21 · Prisma Max
+
+- Con suficiente material, la reflexión libre propone 6–9 tarjetas y se reorganiza según la altura real.
+- Se añaden Autorretrato y Nota breve independientes (SVG estático seguro, nota manual y control de visibilidad del modelo). Se corrigió la versión mostrada en Ajustes.
+
 ## 0.5.1 — 2026.12.21 · Prisma Max
 
 - Las cuatro pestañas principales mantienen su posición al cambiar de página, incluso cuando aparece o desaparece la barra de desplazamiento.

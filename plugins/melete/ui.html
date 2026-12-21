@@ -1267,8 +1267,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .mel-archive-wrap { display: flex; justify-content: center; margin: 6px 0 14px; }
 .mel-archive-toggle { font: inherit; font-size: 13px; color: var(--t2); background: var(--surface-card, rgba(255,255,255,.04)); border: 1px dashed var(--border-subtle); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
 .mel-archive-toggle:hover { color: var(--t1); border-color: var(--ac); }
-.mel-kp-grid[data-layout="masonry"] { display: block; columns: 2; column-gap: 11px; }
-.mel-kp-grid[data-layout="masonry"] > .mel-kp-card { break-inside: avoid; margin-bottom: 11px; }
+.mel-kp-masonry { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+.mel-kp-masonry > .mel-kp-card { position: absolute; inset-inline: 0; min-width: 0; }
 .mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 16px; padding: 15px 16px; border: 1px solid rgba(var(--kt),.34); background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 9%, var(--base)), var(--base) 62%); display: flex; flex-direction: column; gap: 8px; }
 .mel-kp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; background: radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--kc) 14%, transparent), transparent 62%); transition: opacity 220ms ease; }
 .mel-kp-card:hover::after { opacity: 1; }
@@ -1313,7 +1313,56 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .mel-kp-pill.done { opacity: .6; text-decoration: line-through; }
 .mel-kp-svg svg { display: block; width: 100%; height: auto; }
 .mel-cov-note { margin-top: 8px; font-size: 12px; color: var(--t3); }
-@media (max-width: 560px) { .mel-kp-taste-grid { grid-template-columns: 1fr; } .mel-kp-grid > .mel-kp-card { grid-column: span 12 !important; } .mel-kp-grid[data-layout="masonry"] { columns: 1; } }
+.mel-kp-root { --sp-paper: #fcf9f2; --sp-ink: #222831; --sp-quiet: #596068; --sp-accent: #a1412a; --sp-line: rgba(34,40,49,.16); --sp-tint: rgba(161,65,42,.05); --memo-paper: #fdf6e7; --memo-ink: #2b261e; --memo-accent: #9c6b27; --memo-line: rgba(156,107,39,.3); --memo-tint: rgba(156,107,39,.07); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mel-kp-root { --sp-paper: #191d24; --sp-ink: #efeae0; --sp-quiet: #b8b1a3; --sp-accent: #ff9d72; --sp-line: rgba(239,234,224,.18); --sp-tint: rgba(255,157,114,.08); --memo-paper: #211f1b; --memo-ink: #efe6d4; --memo-accent: #e0a352; --memo-line: rgba(224,163,82,.32); --memo-tint: rgba(224,163,82,.10); }
+}
+:root[data-theme="dark"] .mel-kp-root { --sp-paper: #191d24; --sp-ink: #efeae0; --sp-quiet: #b8b1a3; --sp-accent: #ff9d72; --sp-line: rgba(239,234,224,.18); --sp-tint: rgba(255,157,114,.08); --memo-paper: #211f1b; --memo-ink: #efe6d4; --memo-accent: #e0a352; --memo-line: rgba(224,163,82,.32); --memo-tint: rgba(224,163,82,.10); }
+.mel-kp-portrait { position: relative; border-radius: 14px; padding: 20px 22px 18px; border: 1px solid var(--sp-line); background: var(--sp-paper); color: var(--sp-ink); box-shadow: 0 10px 26px rgba(0,0,0,.09), 4px 5px 0 -1px var(--sp-tint), 4px 5px 0 var(--sp-line); display: flex; flex-direction: column; gap: 13px; }
+.mel-kp-portrait-top { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
+.mel-kp-portrait-kicker { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: var(--sp-accent); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mel-kp-portrait-tag { padding: 2px 8px; border-radius: 99px; border: 1px solid color-mix(in srgb,var(--sp-accent) 45%,transparent); font-size: 10.5px; font-weight: 600; background: var(--sp-tint); }
+.mel-kp-portrait-inspired { font-size: 11px; color: var(--sp-quiet); }
+.mel-kp-portrait-body { display: flex; flex-direction: column; gap: 14px; }
+.mel-kp-portrait-body.has-svg { display: grid; grid-template-columns: minmax(130px, 180px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.mel-kp-portrait-svg { margin: 0; padding: 10px; border-radius: 10px; border: 1px dashed color-mix(in srgb,var(--sp-accent) 38%,var(--sp-line)); background: var(--sp-tint); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; color: var(--sp-ink); }
+.mel-kp-portrait-svg svg { width: 100%; height: 100%; display: block; color: currentColor; }
+.mel-kp-portrait-prose { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.mel-kp-portrait-h { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: 19px; font-weight: 650; line-height: 1.32; color: var(--sp-ink); }
+.mel-kp-portrait-text { display: flex; flex-direction: column; gap: 8px; font-family: var(--font-display, Georgia, serif); font-size: 14px; line-height: 1.78; color: var(--sp-ink); }
+.mel-kp-portrait-text p { margin: 0; overflow-wrap: anywhere; }
+.mel-kp-portrait-ev { display: flex; flex-wrap: wrap; gap: 6px; }
+.mel-kp-portrait-ev span { padding: 3px 9px; border-radius: 6px; border: 1px solid var(--sp-line); background: var(--sp-tint); font-size: 11.5px; color: var(--sp-quiet); overflow-wrap: anywhere; }
+.mel-kp-portrait-sign { text-align: right; font-size: 12px; font-style: italic; color: var(--sp-quiet); }
+.mel-kp-portrait-msg { padding: 11px 13px; border-radius: 10px; border: 1px dashed color-mix(in srgb,var(--sp-accent) 44%,var(--sp-line)); background: var(--sp-tint); display: flex; flex-direction: column; gap: 7px; }
+.mel-kp-portrait-msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mel-kp-portrait-msg-k { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11.5px; }
+.mel-kp-portrait-msg-k b { color: var(--sp-accent); font-weight: 700; }
+.mel-kp-portrait-msg-k span { color: var(--sp-quiet); font-size: 11px; }
+.mel-kp-portrait-copy { border: 1px solid color-mix(in srgb,var(--sp-accent) 42%,var(--sp-line)); background: transparent; color: var(--sp-accent); font: inherit; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; cursor: pointer; }
+.mel-kp-portrait-msg p { margin: 0; font-size: 13px; line-height: 1.64; color: var(--sp-ink); overflow-wrap: anywhere; }
+.mel-kp-colophon { padding-top: 11px; border-top: 1px dashed var(--sp-line); display: flex; flex-direction: column; gap: 7px; font-size: 11.5px; color: var(--sp-quiet); }
+.mel-kp-colo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mel-kp-colo-head > span { font-weight: 700; color: var(--sp-ink); opacity: .82; }
+.mel-kp-colo-grid { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 4px 14px; }
+.mel-kp-colo-grid > div { display: flex; gap: 6px; min-width: 0; }
+.mel-kp-colo-grid dt { color: var(--sp-quiet); white-space: nowrap; }
+.mel-kp-colo-grid dd { margin: 0; color: var(--sp-ink); overflow-wrap: anywhere; }
+.mel-kp-colo-part { display: flex; flex-direction: column; gap: 5px; }
+.mel-kp-colo-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.mel-kp-colo-tags em { font-style: normal; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--sp-line); font-size: 11px; color: var(--sp-ink); }
+.mel-kp-memo { position: relative; border-radius: 10px; padding: 17px 20px 17px 22px; border: 1px solid var(--memo-line); border-left: 4px solid var(--memo-accent); background: var(--memo-paper); color: var(--memo-ink); box-shadow: 0 8px 20px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 8px; }
+.mel-kp-memo-clip { position: absolute; top: -11px; right: 18px; width: 18px; height: 34px; color: var(--memo-accent); opacity: .84; pointer-events: none; }
+.mel-kp-memo-kicker { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: var(--memo-accent); }
+.mel-kp-memo-h { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: 16.5px; font-weight: 650; color: var(--memo-ink); }
+.mel-kp-memo-text { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-display, Georgia, serif); font-size: 13.8px; line-height: 1.72; color: var(--memo-ink); }
+.mel-kp-memo-text p { margin: 0; overflow-wrap: anywhere; }
+.mel-kp-memo-toggle { align-self: flex-start; border: 1px solid var(--memo-line); background: var(--memo-tint); color: var(--memo-accent); font: inherit; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; cursor: pointer; }
+.mel-kp-memo-moment { padding: 8px 11px; border-radius: 8px; border-left: 2.5px solid var(--memo-accent); background: var(--memo-tint); display: flex; flex-direction: column; gap: 3px; }
+.mel-kp-memo-moment blockquote { margin: 0; font-size: 12.8px; line-height: 1.54; color: var(--memo-ink); overflow-wrap: anywhere; }
+.mel-kp-memo-moment small { font-size: 11px; opacity: .72; }
+.mel-kp-memo-sign { text-align: right; font-size: 12px; font-style: italic; opacity: .82; }
+@media (max-width: 560px) { .mel-kp-taste-grid { grid-template-columns: 1fr; } .mel-kp-grid > .mel-kp-card { grid-column: span 12 !important; } .mel-kp-masonry { grid-template-columns: 1fr; } .mel-kp-portrait-body.has-svg { grid-template-columns: 1fr; } .mel-kp-portrait-svg { max-width: 200px; width: 100%; margin: 0 auto; } .mel-kp-colo-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 420px) {
   .mel-navbar { padding: 12px 12px 0; }
@@ -2046,7 +2095,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '取消',
       clearDone: '已清空本插件记录。',
       settingsChangelog: '更新日志',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026.12.21',
       changelogItems: [
         "切换四个主页面时，导航标签保持原位，包括滚动条出现或消失时。"
@@ -2166,7 +2215,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancel',
       clearDone: 'Plugin records cleared.',
       settingsChangelog: 'Changelog',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "The four main tabs stay in place as you switch pages, including when the scrollbar appears or disappears."
@@ -2286,7 +2335,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'キャンセル',
       clearDone: 'プラグイン記録を消去しました。',
       settingsChangelog: '更新履歴',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "ページを切り替えてスクロールバーの表示が変わっても、四つのメインタブが同じ位置に留まります。"
@@ -2406,7 +2455,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '취소',
       clearDone: '플러그인 기록을 모두 지웠습니다.',
       settingsChangelog: '변경 기록',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "페이지를 전환할 때 스크롤바가 나타나거나 사라져도 네 개의 주요 탭 위치가 유지됩니다."
@@ -2526,7 +2575,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros del plugin borrados.',
       settingsChangelog: 'Registro de cambios',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "Las cuatro pestañas principales mantienen su posición al cambiar de página, incluso cuando aparece o desaparece la barra de desplazamiento."
@@ -2646,7 +2695,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Annuler',
       clearDone: 'Données du plugin effacées.',
       settingsChangelog: 'Journal des changements',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "Les quatre onglets principaux gardent leur position quand vous changez de page, même si la barre de défilement apparaît ou disparaît."
@@ -2766,7 +2815,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Abbrechen',
       clearDone: 'Plugin-Aufzeichnungen gelöscht.',
       settingsChangelog: 'Änderungsprotokoll',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "Beim Seitenwechsel bleiben die vier Hauptregister an ihrer Position, auch wenn die Bildlaufleiste ein- oder ausgeblendet wird."
@@ -2886,7 +2935,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Отмена',
       clearDone: 'Записи плагина очищены.',
       settingsChangelog: 'История изменений',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "Четыре основные вкладки остаются на месте при переключении страниц, даже при появлении или исчезновении полосы прокрутки."
@@ -3006,7 +3055,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros do plugin limpos.',
       settingsChangelog: 'Registro de alterações',
-      changelogVer: '0.5.1',
+      changelogVer: '0.6.0',
       changelogDate: '2026-12-21',
       changelogItems: [
         "As quatro abas principais mantêm a posição ao trocar de página, mesmo quando a barra de rolagem aparece ou desaparece."
@@ -4020,7 +4069,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       I: { title: t('domI'), sub: t('domIsub'), color: 'var(--dI)', empty: t('emptyI') },
       F: { title: fl.tab, sub: fl.attr, color: 'var(--ac2)', empty: '' }
     };
-    var counts = { H: 0, A: 0, S: 0, I: 0, F: freeObj ? freeObj.blocks.length : 0 };
+    var counts = { H: 0, A: 0, S: 0, I: 0, F: freeObj ? ((freeObj.cards ? freeObj.cards.length : 0) + (freeObj.selfPortrait ? 1 : 0) + (freeObj.memo ? 1 : 0) || freeObj.blocks.length) : 0 };
     current.cards.forEach(function (c) { if (counts[c.domain] !== undefined) counts[c.domain]++; });
 
     wrap.appendChild(el('div', {
@@ -4063,7 +4112,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
     var panel = el('div', { className: panelClass, role: 'tabpanel' });
 
     if (state.activeDomain === 'F' && freeObj) {
-      if (freeObj.mode === 'kaleidoscope' && Array.isArray(freeObj.cards) && freeObj.cards.length) {
+      var hasKpCards = Array.isArray(freeObj.cards) && freeObj.cards.length > 0;
+      if (freeObj.mode === 'kaleidoscope' && (hasKpCards || freeObj.selfPortrait || freeObj.memo)) {
         var isZhUi = state.lang === 'zh';
         var getKs = function (k, d) { return Object.prototype.hasOwnProperty.call(state.kpState, k) ? state.kpState[k] : d; };
         var setKs = function (k, v) { state.kpState[k] = v; render(); };
@@ -4078,8 +4128,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
           if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
           return node;
         };
-        var kpRoot = [
-          el('div', { className: 'mel-kp-filters', role: 'tablist' }, [
+        var kpRoot = [];
+        if (hasKpCards) {
+          kpRoot.push(el('div', { className: 'mel-kp-filters', role: 'tablist' }, [
             ['all', fl.filterAll || (isZhUi ? '全部' : 'All')],
             ['visual', fl.filterVisual || (isZhUi ? '图解与互动' : 'Diagrams')],
             ['quote', fl.filterQuote || (isZhUi ? '原话与反差' : 'Quotes & twists')],
@@ -4091,8 +4142,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
               onClick: function () { state.kpFilter = pair[0]; render(); },
               text: pair[1]
             });
-          }))
-        ];
+          })));
+        }
         if (freeObj.tasteProfile && Array.isArray(freeObj.tasteProfile.items) && freeObj.tasteProfile.items.length) {
           kpRoot.push(el('aside', { className: 'mel-kp-taste', 'data-melete-taste': 'true' }, [
             el('div', { className: 'mel-kp-kicker', text: fl.tasteKicker || (isZhUi ? '这一段里的你 · 先说底色' : fl.cardHeading) }),
@@ -4106,7 +4157,98 @@ button, input, textarea, select { font: inherit; color: inherit; }
             }))
           ]));
         }
-        var visCards = freeObj.cards.filter(function (c) { return state.kpFilter === 'all' || catOf(c) === state.kpFilter; });
+        if (freeObj.selfPortrait && freeObj.selfPortrait.body) {
+          var sp = freeObj.selfPortrait;
+          var spBasisLbl = function (b) { return b === 'response' ? fl.spBasisResponse : b === 'host-selected' ? fl.spBasisHost : b === 'platform-only' ? fl.spBasisPlatform : fl.spBasisUnknown; };
+          var spRoleLbl = function (r) { return r === 'collaborator' ? fl.spRoleCollab : r === 'reviewer-only' ? fl.spRoleReviewer : fl.spRoleUnknown; };
+          var spMsgLbl = function (a) { return a === 'user' ? fl.spMsgUser : a === 'next-ai' ? fl.spMsgNextAi : fl.spMsgBoth; };
+          var spFormTag = sp.formLabel || (window.meleteFree && window.meleteFree.selfPortraitFormLabel ? window.meleteFree.selfPortraitFormLabel(sp.form, state.lang) : '');
+          var spTopKids = [el('div', { className: 'mel-kp-portrait-kicker' }, [
+            document.createTextNode(fl.spKicker || (isZhUi ? '自画像 · 当期执笔' : 'Self-portrait')),
+            spFormTag ? el('span', { className: 'mel-kp-portrait-tag', text: spFormTag }) : null
+          ].filter(Boolean))];
+          if (Array.isArray(sp.inspiredBy) && sp.inspiredBy.length) {
+            spTopKids.push(el('span', { className: 'mel-kp-portrait-inspired', text: (fl.spInspiredBy || 'Prompts') + ' · ' + sp.inspiredBy.join(' / ') }));
+          }
+          var spProseKids = [];
+          if (sp.title) spProseKids.push(el('h4', { className: 'mel-kp-portrait-h', text: sp.title }));
+          spProseKids.push(el('div', { className: 'mel-kp-portrait-text' }, String(sp.body).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (p) { return el('p', { text: p }); })));
+          if (Array.isArray(sp.evidence) && sp.evidence.length) {
+            spProseKids.push(el('div', { className: 'mel-kp-portrait-ev' }, sp.evidence.map(function (ev) { return el('span', { text: '“' + String(ev).replace(/^[“”"「『]+|[“”"」』]+$/g, '').trim() + '”' }); })));
+          }
+          var spSignParts = [sp.signoff, sp.nickname].map(function (v) { return String(v || '').trim(); }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+          if (spSignParts.length) {
+            spProseKids.push(el('div', { className: 'mel-kp-portrait-sign', text: '— ' + spSignParts.join(' · ') }));
+          }
+          var spBodyKids = [];
+          var safeSpSvg = sp.svg && window.meleteFree && window.meleteFree.sanitizeCustomSvg ? window.meleteFree.sanitizeCustomSvg(sp.svg) : '';
+          if (safeSpSvg) {
+            var spFig = el('figure', { className: 'mel-kp-portrait-svg' });
+            spFig.innerHTML = safeSpSvg;
+            spBodyKids.push(spFig);
+          }
+          spBodyKids.push(el('div', { className: 'mel-kp-portrait-prose' }, spProseKids));
+          var spCardKids = [
+            el('div', { className: 'mel-kp-portrait-top' }, spTopKids),
+            el('div', { className: 'mel-kp-portrait-body' + (safeSpSvg ? ' has-svg' : '') }, spBodyKids)
+          ];
+          if (sp.messageForNext && sp.messageForNext.text) {
+            var spCopyKey = current.id + ':sp-copied';
+            var spCopied = Boolean(getKs(spCopyKey, false));
+            spCardKids.push(el('div', { className: 'mel-kp-portrait-msg' }, [
+              el('div', { className: 'mel-kp-portrait-msg-head' }, [
+                el('div', { className: 'mel-kp-portrait-msg-k' }, [
+                  el('b', { text: spMsgLbl(sp.messageForNext.audience) || 'Note' }),
+                  el('span', { text: fl.spMsgNote || '' })
+                ]),
+                el('button', {
+                  type: 'button',
+                  className: 'mel-kp-portrait-copy',
+                  text: spCopied ? (fl.spCopied || 'Copied') : (fl.spCopy || 'Copy'),
+                  onClick: function () {
+                    var txt = sp.messageForNext.text;
+                    var done = function () { setKs(spCopyKey, true); setTimeout(function () { if (state.kpState[spCopyKey]) setKs(spCopyKey, false); }, 2000); };
+                    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
+                    else { try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch (_) {} }
+                  }
+                })
+              ]),
+              el('p', { text: sp.messageForNext.text })
+            ]));
+          }
+          if (sp.modelIdentity) {
+            var mid = sp.modelIdentity;
+            var rows = [];
+            if (mid.displayName) rows.push([fl.spModel || 'Model', mid.displayName]);
+            if (mid.modelId && mid.modelId !== mid.displayName) rows.push([fl.spModelId || 'ID', mid.modelId]);
+            if (mid.version) rows.push([fl.spVersion || 'Version', mid.version]);
+            if (mid.provider) rows.push([fl.spProvider || 'Provider', mid.provider]);
+            if (mid.host) rows.push([fl.spHost || 'Host', mid.host]);
+            if (mid.generatedAt) rows.push([fl.spDate || 'Date', mid.generatedAt]);
+            if (mid.writerRole && mid.writerRole !== 'unknown') rows.push([fl.spRole || 'Role', spRoleLbl(mid.writerRole)]);
+            rows.push([fl.spBasis || 'Source', spBasisLbl(mid.basis)]);
+            var coloKids = [el('div', { className: 'mel-kp-colo-head' }, [
+              el('span', { text: fl.spIdentityTitle || 'Colophon' }),
+              mid.basisNote ? el('small', { text: mid.basisNote }) : null
+            ].filter(Boolean))];
+            if (rows.length) {
+              coloKids.push(el('dl', { className: 'mel-kp-colo-grid' }, rows.map(function (kv) {
+                return el('div', {}, [el('dt', { text: kv[0] }), el('dd', { text: kv[1] })]);
+              })));
+            }
+            if (Array.isArray(mid.participants) && mid.participants.length) {
+              coloKids.push(el('div', { className: 'mel-kp-colo-part' }, [
+                el('span', { text: fl.spParticipants || 'Participants' }),
+                el('div', { className: 'mel-kp-colo-tags' }, mid.participants.map(function (pp) {
+                  return el('em', { text: pp.name + (pp.role ? ' · ' + pp.role : '') });
+                }))
+              ]));
+            }
+            spCardKids.push(el('footer', { className: 'mel-kp-colophon' }, coloKids));
+          }
+          kpRoot.push(el('article', { className: 'mel-kp-portrait', 'data-card-type': 'selfPortrait' }, spCardKids));
+        }
+        var visCards = (freeObj.cards || []).filter(function (c) { return state.kpFilter === 'all' || catOf(c) === state.kpFilter; });
         var cardNodes = visCards.map(function (c, ci) {
           var t = String(c.type || 'note').toLowerCase();
           var tone = c.tone || ['rose', 'indigo', 'amber', 'jade', 'plum', 'sky'][ci % 6];
@@ -4288,7 +4430,40 @@ button, input, textarea, select { font: inherit; color: inherit; }
           });
           return artEl;
         });
-        kpRoot.push(el('div', { className: 'mel-kp-grid', 'data-layout': freeObj.layout || 'editorial', 'data-melete-free-page': 'true' }, cardNodes));
+        if (hasKpCards) {
+          kpRoot.push(el('div', { className: freeObj.layout === 'masonry' ? 'mel-kp-masonry' : 'mel-kp-grid', 'data-layout': freeObj.layout || 'editorial', 'data-melete-free-page': 'true' }, cardNodes));
+        }
+        if (freeObj.memo && freeObj.memo.body) {
+          var mm = freeObj.memo;
+          var mmOpenKey = current.id + ':memo-moment';
+          var mmOpen = Boolean(getKs(mmOpenKey, false));
+          var mmHasMoment = Boolean(mm.moment && (mm.moment.quote || mm.moment.when || mm.moment.source));
+          var clipSvg = svgEl('svg', { class: 'mel-kp-memo-clip', viewBox: '0 0 24 44', 'aria-hidden': 'true' });
+          clipSvg.appendChild(svgEl('path', { d: 'M16 10v22a6 6 0 0 1-12 0V8a4 4 0 0 1 8 0v22a2 2 0 0 1-4 0V12', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round' }));
+          var mmKids = [
+            clipSvg,
+            el('div', { className: 'mel-kp-memo-kicker', text: fl.memoKicker || (isZhUi ? '便笺 · 留给你几句话' : 'Memo') })
+          ];
+          if (mm.title) mmKids.push(el('h4', { className: 'mel-kp-memo-h', text: mm.title }));
+          mmKids.push(el('div', { className: 'mel-kp-memo-text' }, String(mm.body).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (p) { return el('p', { text: p }); })));
+          if (mmHasMoment) {
+            mmKids.push(el('button', {
+              type: 'button',
+              className: 'mel-kp-memo-toggle',
+              'aria-expanded': mmOpen ? 'true' : 'false',
+              text: (fl.memoMoment || 'Moment') + (mm.moment.when ? ' · ' + mm.moment.when : '') + (mmOpen ? ' ↑' : ' ↓'),
+              onClick: function () { setKs(mmOpenKey, !mmOpen); }
+            }));
+            if (mmOpen) {
+              var mBoxKids = [];
+              if (mm.moment.quote) mBoxKids.push(el('blockquote', { text: '“' + mm.moment.quote + '”' }));
+              if (mm.moment.source) mBoxKids.push(el('small', { text: mm.moment.source }));
+              mmKids.push(el('div', { className: 'mel-kp-memo-moment' }, mBoxKids));
+            }
+          }
+          if (mm.sign) mmKids.push(el('div', { className: 'mel-kp-memo-sign', text: '— ' + mm.sign }));
+          kpRoot.push(el('aside', { className: 'mel-kp-memo', 'data-card-type': 'memo', 'data-tone': mm.tone || 'amber' }, mmKids));
+        }
         var kpAttrText = [fl.attr || fl.sub, fl.exportNote].filter(Boolean).join(' · ');
         if (kpAttrText) kpRoot.push(el('p', { className: 'mel-free-attr', text: kpAttrText }));
         panel.appendChild(el('div', { className: 'mel-kp-root' }, kpRoot));
@@ -4750,6 +4925,41 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
   var contentShell = null;
 
+    // Keep cards in source order so reflow preserves focus and local interaction state.
+    function observeFreeMasonry(grid) {
+      const cards = Array.from(grid.children)
+      let frame = 0
+      function arrange() {
+        frame = 0
+        if (!grid.clientWidth) return
+        const css = getComputedStyle(grid)
+        const count = css.gridTemplateColumns.split(/\s+/).length
+        const gap = parseFloat(css.rowGap) || 0
+        const bottoms = Array(count).fill(0)
+        const heights = cards.map(card => card.getBoundingClientRect().height)
+        cards.forEach((card, i) => {
+          const col = bottoms.indexOf(Math.min(...bottoms))
+          card.style.gridColumn = (col + 1) + ' / span 1'
+          card.style.top = bottoms[col] + 'px'
+          bottoms[col] += heights[i] + gap
+        })
+        grid.style.height = Math.max(0, Math.max(...bottoms) - gap) + 'px'
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(arrange)
+      }
+      const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null
+      observer?.observe(grid)
+      cards.forEach(card => observer?.observe(card, { box: 'border-box' }))
+      window.addEventListener('resize', schedule)
+      arrange()
+      return () => {
+        observer?.disconnect()
+        window.removeEventListener('resize', schedule)
+        cancelAnimationFrame(frame)
+      }
+    }
+  var stopMasonry;
   function render() {
     var root = document.getElementById('app');
     if (!root) return;
@@ -4769,6 +4979,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
     var selStart = preserveTa ? activeEl.selectionStart : null;
     var selEnd = preserveTa ? activeEl.selectionEnd : null;
 
+    if (stopMasonry) stopMasonry();
     contentShell.textContent = '';
     contentShell.appendChild(renderNavbar());
 
@@ -4778,6 +4989,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
     else if (state.tab === 'world') main.appendChild(renderWorld());
     else main.appendChild(renderSettings());
     contentShell.appendChild(main);
+    var masonry = main.querySelector('.mel-kp-masonry');
+    stopMasonry = masonry && observeFreeMasonry(masonry);
 
     var modal = renderVoiceModal();
     if (modal) contentShell.appendChild(modal);

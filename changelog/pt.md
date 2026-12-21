@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.6.0 — 2026.12.21 · Prisma Max
+
+- Com material suficiente, a reflexão livre costuma ter 6–9 cartões e se ajusta à altura real.
+- Adicionados Autorretrato e Bilhete independentes (SVG estático seguro, recado manual e controle de visibilidade do modelo). Corrigida a versão exibida nas Configurações.
+
 ## 0.5.1 — 2026.12.21 · Prisma Max
 
 - As quatro abas principais mantêm a posição ao trocar de página, mesmo quando a barra de rolagem aparece ou desaparece.

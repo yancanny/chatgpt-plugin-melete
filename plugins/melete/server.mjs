@@ -23,7 +23,7 @@ const object = (properties,optional={}) => ({
   additionalProperties:false
 })
 const freeReviewSchema = {
-  description:'Optional Prisma Pro Free Review (single version) written in a candid partner voice from public H/A/S events and curated redacted short quotes (never include private I items, secrets, or identifiers). Contains optional coverKind, layout (editorial/bento/masonry), voice, tasteProfile ({heading, items:[{label,text,evidence}]}), and cards (6-12 items from mindmap/modeMeter/miniMock/flipCard/spectrum/dotMatrix/splitBar/pills/timeline/stamp/note/customDiagram with priority 1-3 and tone rose/indigo/amber/jade/plum/sky). Legacy blocks format is also accepted. Omit if the user opted out.',
+  description:'Optional Prisma Max Free Review (single version) written in a candid partner voice from public H/A/S events and curated redacted short quotes (never include private I items, secrets, or identifiers). Contains optional coverKind, layout (editorial/bento/masonry), voice, tasteProfile ({heading, items:[{label,text,evidence}]}), independent selfPortrait ({form, formLabel, inspiredBy, nickname, title, body, svg, evidence, messageForNext:{audience,text}, signoff}), cards (usually 6-9 items, fewer with limited evidence, from mindmap/modeMeter/miniMock/flipCard/spectrum/dotMatrix/splitBar/pills/timeline/stamp/note/customDiagram with priority 1-3 and tone rose/indigo/amber/jade/plum/sky), and optional independent memo ({title, body, moment:{when,quote,source}, sign, tone, priority}). Do not fabricate modelIdentity. Legacy blocks format is also accepted. Omit if the user opted out.',
   anyOf:[{type:'object',additionalProperties:true},{type:'null'}]
 }
 const rangeMetaOptional = {
@@ -57,7 +57,7 @@ const storedReport = object(
 const annotations = readOnlyHint => ({readOnlyHint,destructiveHint:false,openWorldHint:false})
 const tools = [
  {name:'open_melete',title:'Melete Review',description:'Open the Melete Review page. Local Codex history is read only when you start a review.',inputSchema:object({}),annotations:annotations(true),_meta:panel},
- {name:'save_review',description:'Save one de-identified review locally only on explicit request. Use only user-selected evidence. H = human collaboration, A = AI performance, S = social impact, I = self-observation. Each title is a judgment (or single-focus cover title paired with coverKind). eventTitle describes the event. body explains it. source identifies a turn and a short redacted excerpt. Omit unsupported domains. Include one testable experiment. Unless the user opted out, also include Prisma Pro freeReview (tasteProfile + 6-12 declarative kaleidoscope cards in a candid partner voice using public H/A/S events and curated redacted short quotes, strictly without private I items) in the same single call.',inputSchema:report,annotations:annotations(false)},
+ {name:'save_review',description:'Save one de-identified review locally only on explicit request. Use only user-selected evidence. H = human collaboration, A = AI performance, S = social impact, I = self-observation. Each title is a judgment (or single-focus cover title paired with coverKind). eventTitle describes the event. body explains it. source identifies a turn and a short redacted excerpt. Omit unsupported domains. Include one testable experiment. Unless the user opted out, also include Prisma Max freeReview (tasteProfile + independent selfPortrait + usually 6-9 evidence-backed kaleidoscope cards + optional independent memo in a candid partner voice using public H/A/S events and curated redacted short quotes, strictly without private I items) in the same single call.',inputSchema:report,annotations:annotations(false)},
  {name:'review_list',description:'Show local reports in the Melete Review page.',inputSchema:object({}),annotations:annotations(true),_meta:{ui:{visibility:['app']}}},
  {name:'review_start',description:'Start an independent read-only local Codex review without posting to the current chat thread.',inputSchema:object({},{days:{type:'integer',minimum:1,maximum:3660},since:{type:'number'},until:{type:'number'},rangeLabel:string(120),rangeKind:string(24),year:integer(2000,2100),month:integer(1,12),lang:string(2),intention:{type:'string',maxLength:500},enableFreeReview:{type:'boolean'}}),annotations:annotations(false),_meta:{ui:{visibility:['app']}}},
  {name:'review_status',description:'Poll progress of an active independent Codex review job.',inputSchema:object({jobId:string(64)}),annotations:annotations(true),_meta:{ui:{visibility:['app']}}},
@@ -94,7 +94,7 @@ function files(){
  if(!lstatSync(folder).isDirectory())throw Error()
  return readdirSync(folder).filter(s=>/^melete-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.json$/.test(s)).map(s=>join(folder,s)).filter(f=>lstatSync(f).isFile())
 }
-function save(data){
+function save(data, {trustedIdentity=false}={}){
  validate(report,data)
  const next={...data,cards:data.cards.map(c=>({...c}))}
  for(const c of next.cards){
@@ -116,6 +116,13 @@ function save(data){
    if(normalized){
      if(normalized.mode==='kaleidoscope' && !normalized.layout){
        normalized.layout='editorial'
+     }
+     if(!trustedIdentity && normalized.selfPortrait?.modelIdentity){
+       const mid=normalized.selfPortrait.modelIdentity
+       if(mid.basis==='response' || mid.basis==='host-selected'){
+         mid.basis='platform-only'
+         if(!mid.host) mid.host='ChatGPT / Codex'
+       }
      }
      next.freeReview=normalized
    }
@@ -200,13 +207,14 @@ function startJob(args={}){
    onProgress:p=>{if(job.status==='running'){job.phase=p.phase||job.phase;job.done=p.done??job.done;job.total=p.total??job.total}},
  }).then(generated=>{
    if(controller.signal.aborted){job.status='cancelled';return}
-   const {coverage,...reportPayload}=generated
-   const id=save(reportPayload)
+   const {coverage,freeReviewSource,...reportPayload}=generated
+   const id=save(reportPayload,{trustedIdentity:true})
    // Persist honest coverage metadata alongside the saved report
    try{
      const fp=join(folder,'melete-'+id+'.json')
      const savedObj=JSON.parse(readFileSync(fp,'utf8'))
      savedObj.coverage=coverage
+     if(freeReviewSource) savedObj.freeReviewSource=freeReviewSource
      const tmp=fp+'.tmp'
      writeFileSync(tmp,JSON.stringify(savedObj),{mode:0o600})
      renameSync(tmp,fp)

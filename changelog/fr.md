@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 0.6.0 — 2026.12.21 · Prisma Max
+
+- Si le contenu suffit, la réflexion libre vise 6 à 9 cartes et s’ajuste selon la hauteur réelle.
+- Ajout d’Autoportrait et Mémo indépendants (SVG statique sécurisé, mot à copier manuellement et contrôle de visibilité du modèle). Correction de la version affichée dans les paramètres.
+
 ## 0.5.1 — 2026.12.21 · Prisma Max
 
 - Les quatre onglets principaux gardent leur position quand vous changez de page, même si la barre de défilement apparaît ou disparaît.

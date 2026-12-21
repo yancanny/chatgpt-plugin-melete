@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026.12.21 · Prisma Max
+
+- With enough material, Free Review aims for 6–9 cards. Masonry uses measured card heights and reflows when you expand, filter, or resize.
+- Added an independent Self-Portrait seat (separate from the ordinary card quota) with 2 drawn creative directions, sanitized static SVG vignette, manual copy note, and recorded model colophon; untrusted save_review calls are capped to platform-only identity basis.
+- Added an independent Memo seat (optional 0–1 closing slip, separate from the card quota) with an expandable moment quote, synced to offline HTML and PNG export; public export and verified-sources toggles strictly gate model identity visibility.
+- Fixed the stale changelog version label in Settings and synced the client info version.
+
 ## 0.5.1 — 2026.12.21 · Prisma Max
 
 - The four main tabs stay in place as you switch pages, including when the scrollbar appears or disappears.

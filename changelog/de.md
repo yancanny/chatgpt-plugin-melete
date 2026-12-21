@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 0.6.0 — 2026.12.21 · Prisma Max
+
+- Bei genügend Material umfasst der freie Rückblick 6–9 Karten und ordnet sich nach realer Höhe neu an.
+- Unabhängiges Selbstporträt und Notiz ergänzt (sicheres statisches SVG, manuell kopierbare Notiz und Sichtbarkeitssteuerung für Modellangaben). Versionsanzeige in den Einstellungen korrigiert.
+
 ## 0.5.1 — 2026.12.21 · Prisma Max
 
 - Beim Seitenwechsel bleiben die vier Hauptregister an ihrer Position, auch wenn die Bildlaufleiste ein- oder ausgeblendet wird.

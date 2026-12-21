@@ -10,7 +10,8 @@ const home=mkdtempSync(join(tmpdir(),'melete-test-'))
 after(()=>rmSync(home,{recursive:true,force:true}))
 const dir=join(home,'.melete','chatgpt','reviews')
 const exportDir=join(home,'.melete','chatgpt','exports')
-const uri='ui://melete/review-0.5.1.html'
+const manifestVersion=JSON.parse(readFileSync('plugins/melete/.codex-plugin/plugin.json','utf8')).version
+const uri=`ui://melete/review-${manifestVersion}.html`
 const card={domain:'A',title:'Premature agreement',eventTitle:'The draft was approved before checking.',body:'The agent did not compare totals.',source:'Turn 2, paraphrase: looks good.'}
 const report={title:'Invoice draft',summary:'One missing check',cards:[card],experiment:'Compare the next total with the source.'}
 const call=(name,args={})=>['tools/call',{name,arguments:args}]
@@ -29,7 +30,7 @@ function fakePngHeader(width,height){
 }
 test('discovery, two entrypoints and executable local page',()=>{
  const [init,{tools},open,res]=rpc(['initialize',{protocolVersion:'2025-11-25'}],['tools/list'],call('open_melete'),['resources/read',{uri}])
- assert.equal(init.serverInfo.version,'0.5.1')
+ assert.equal(init.serverInfo.version,manifestVersion)
  assert.equal(open.structuredContent.version,init.serverInfo.version)
  assert.equal(tools[0].title,'Melete Review')
  assert.deepEqual(tools[0]._meta.ui.entrypoints.map(x=>x.type),['global','thread'])
