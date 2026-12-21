@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.2 — 2026.12.21 · Prisma Max
+
+### 中文
+- 万花筒器物卡片改为完全不透明表面，在文明背景下更加清晰可读，并新增轻微跟随鼠标的悬停光效（尊重系统减少动效偏好）。
+- 修复流程图节点在浅色模式下的背景填充。
+
+### English
+- Made kaleidoscope artifact cards fully opaque over civilization backgrounds with a subtle mouse-following hover sheen (disabled when reduced motion is preferred).
+- Fixed flow diagram node fill to follow the active light/dark theme surface.
+
 ## 0.5.1 — 2026.12.21 · Prisma Max
 
 ### 中文

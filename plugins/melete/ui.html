@@ -1269,7 +1269,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .mel-archive-toggle:hover { color: var(--t1); border-color: var(--ac); }
 .mel-kp-grid[data-layout="masonry"] { display: block; columns: 2; column-gap: 11px; }
 .mel-kp-grid[data-layout="masonry"] > .mel-kp-card { break-inside: avoid; margin-bottom: 11px; }
-.mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; border-radius: 16px; padding: 15px 16px; border: 1px solid rgba(var(--kt),.28); background: linear-gradient(155deg,rgba(var(--kt),.12),var(--base) 62%); display: flex; flex-direction: column; gap: 8px; }
+.mel-kp-card { --kt: 217,149,170; --kc: #e6a9bc; --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: 16px; padding: 15px 16px; border: 1px solid rgba(var(--kt),.34); background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 9%, var(--base)), var(--base) 62%); display: flex; flex-direction: column; gap: 8px; }
+.mel-kp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; background: radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--kc) 14%, transparent), transparent 62%); transition: opacity 220ms ease; }
+.mel-kp-card:hover::after { opacity: 1; }
+.mel-kp-card > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .mel-kp-card::after { display: none; } }
 .mel-kp-card[data-tone="rose"] { --kt: 230,169,188; --kc: #e6a9bc; }
 .mel-kp-card[data-tone="indigo"] { --kt: 168,183,242; --kc: #a8b7f2; }
 .mel-kp-card[data-tone="amber"] { --kt: 233,194,139; --kc: #e9c28b; }
@@ -4259,7 +4263,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
             fnodes.forEach(function (n) {
               var p = fPos[n.id];
               var g = svgEl('g', {});
-              g.appendChild(svgEl('rect', { x: p.x, y: p.y, width: fBoxW, height: fBoxH, rx: 11, fill: 'rgba(255,255,255,.04)', stroke: 'var(--kc)', 'stroke-width': '1.2' }));
+              g.appendChild(svgEl('rect', { x: p.x, y: p.y, width: fBoxW, height: fBoxH, rx: 11, fill: 'var(--base)', stroke: 'var(--kc)', 'stroke-width': '1.2' }));
               var tx = svgEl('text', { x: p.cx, y: p.cy + 4, 'text-anchor': 'middle', 'font-size': '12', fill: 'var(--t1)' });
               tx.textContent = String(n.label || '').slice(0, 10);
               g.appendChild(tx);
@@ -4276,7 +4280,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
             kids.push(el('p', { className: 'mel-body', text: c.text || c.caption || '' }));
           }
           var spanCls = ['mindmap', 'flow', 'customdiagram'].indexOf(t) !== -1 ? ' mel-kp-wide' : '';
-          return el('article', { className: 'mel-kp-card' + spanCls, 'data-tone': tone, 'data-kind': t }, kids);
+          var artEl = el('article', { className: 'mel-kp-card' + spanCls, 'data-tone': tone, 'data-kind': t }, kids);
+          artEl.addEventListener('pointermove', function (ev) {
+            var rr = artEl.getBoundingClientRect();
+            artEl.style.setProperty('--mx', Math.round(ev.clientX - rr.left) + 'px');
+            artEl.style.setProperty('--my', Math.round(ev.clientY - rr.top) + 'px');
+          });
+          return artEl;
         });
         kpRoot.push(el('div', { className: 'mel-kp-grid', 'data-layout': freeObj.layout || 'editorial', 'data-melete-free-page': 'true' }, cardNodes));
         var kpAttrText = [fl.attr || fl.sub, fl.exportNote].filter(Boolean).join(' · ');
