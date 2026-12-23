@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Utilitaires de la Lettre de l’IA synchronisés (reste en `0.6.5`) : contexte rythmé, assainissement SVG des cadeaux sans icônes prédéfinies (monochrome vers `currentColor`) et rendu HTML statique (sans `<iframe>`).
 - Version et édition synchronisées sur `0.6.5 · Mneme Pro` (branche `develop`).
 - Ajout des champs optionnels Espace mémoire (`memory` / `memoryEdits`), Lettre libre de l’IA (`aiLetter`) et cartels d’autoportrait (`portraitTraits`), avec normalisation serveur et export HTML hors ligne ; l’export public exclut strictement les humeurs, notes personnelles et fragments privés, et affiche un rappel médical en cas d’indice de santé.
 - Plafond des pages d’export partagé porté à 9.
