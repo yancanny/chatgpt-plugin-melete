@@ -4,6 +4,8 @@
 
 ### 中文
 
+- 协作复盘双列末尾有空位且材料足够时，自动从已有记录补上一张卡；协作分析先给判断，自画像展签更像签语、下方交代机制与建议，自由复盘每卡一个切口、全页口吻一致。
+- 离线 HTML 中的 AI 来信礼物即使没有指定线条颜色，也能在浅色和深色模式清楚显示。
 - 同步「01 记忆空间」真实事件流直喂与去复述提示词、以及「04 自画像」签语铭牌提示词（维持当前版本号不升版）。
 - 同步「AI 的信」模块更新（维持 `0.6.5 · Mneme Pro` 不升版）：接入节律轮廓喂料、更自然的写信提示词、`sanitizeGiftSvg` 极简线条 SVG 礼物消毒（无预置假图，提前规范化纯黑/纯白为 `currentColor`）、沙箱微游戏校验器及离线 HTML 静态礼物渲染（纯静态零脚本，跳过 `<iframe>` 交互游戏）。
 - 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.6.5` 开发版）**：接入可选「记忆空间」（抽屉年鉴快照与公开导出过滤）、「AI 的信」（自由发言搭档信，默认完整复盘并保留公开层开关）与「自画像展签」（最多 8 枚观展展签，含健康线索时附医生诊断提醒）。
@@ -13,6 +15,8 @@
 
 ### English
 
+- Collaboration fills an odd two-column slot when the existing review has enough material. Collaboration leads with judgments, Self-portrait pairs punchier placards with practical analysis, and Free Review gives each card a distinct angle in one consistent voice.
+- Letter from AI gifts stay visible in light and dark offline HTML, even when the drawing omits a stroke color.
 - Synced real chronological event-stream feeding for Memory Space (no repetitive summary/beats) and punchier fortune-slip placard prompts for Self-portrait (version unchanged).
 - Synced updated Letter from AI helpers (staying on `0.6.5 · Mneme Pro`): human rhythm-aware context, natural letter prompt, strict `sanitizeGiftSvg` minimalist SVG normalization (no preset fallback icons; monochrome black/white normalized to `currentColor` before sanitization), micro-game validator, and static offline HTML gift rendering (zero-script, omits interactive `<iframe>`).
 - Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.6.5` develop)**: added optional Memory Space (almanac snapshot with strict public-export filtering), Letter from AI (unscripted partner note defaulting to full review with a public-only option), and Self-portrait museum placards (up to 8 observer labels with doctor-diagnosis notice when health cues appear).

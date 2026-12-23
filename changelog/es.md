@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- La revisión de colaboración rellena el hueco de la cuadrícula de dos columnas cuando el registro aporta material suficiente. El análisis empieza por el juicio, el autorretrato combina cartelas expresivas con análisis práctico y la revisión libre mantiene una sola voz con un enfoque distinto en cada tarjeta.
+- Los regalos de la carta de la IA se ven en el HTML sin conexión tanto en modo claro como oscuro, incluso si el dibujo no especifica el color del trazo.
 - Sincronizados el flujo cronológico real para Espacio de Memoria y las etiquetas breves para Autorretrato (sin subir versión).
 - Sincronizadas utilidades de Carta de la IA (mantiene `0.6.5`): contexto con ritmo, saneamiento SVG de regalos sin iconos fijos (monocromo a `currentColor`) y renderizado HTML estático (sin `<iframe>`).
 - Versión y etiqueta actualizadas a `0.6.5 · Mneme Pro` (rama `develop`).

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Die Nachlese zur Zusammenarbeit füllt eine freie Stelle im zweispaltigen Raster, wenn der Bericht genug Material bietet. Die Analyse beginnt mit dem Urteil, das Selbstporträt verbindet prägnante Schilder mit einer praktischen Analyse, und die freie Nachlese bietet pro Karte eine eigene Sicht in einheitlichem Ton.
+- Geschenke im KI-Brief bleiben im Offline-HTML in hellen und dunklen Designs sichtbar, auch wenn die Zeichnung keine Linienfarbe angibt.
 - Chronologischer Ereignisstrom für den Erinnerungsraum und prägnantere Schilder-Prompts für das Selbstporträt synchronisiert (Version unverändert).
 - Hilfsfunktionen für den Brief der KI synchronisiert (bleibt bei `0.6.5`): Rhythmus-Kontext, SVG-Bereinigung ohne Vorgabe-Icons (Schwarz/Weiß zu `currentColor`) und statischer HTML-Export (ohne `<iframe>`).
 - Version und Ausgabename auf `0.6.5 · Mneme Pro` synchronisiert (`develop`-Zweig).

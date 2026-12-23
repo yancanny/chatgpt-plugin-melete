@@ -22,6 +22,34 @@ test('ChatGPT codex-runner prompt includes independent selfPortrait and memo ins
   assert.match(prompt, /memo/);
   assert.match(prompt, /随机抽到 2 个可选方向/);
   assert.match(prompt, /请勿填写 modelIdentity/);
+  assert.match(prompt, /02 协作复盘.*核心判断/);
+  assert.match(prompt, /04 自画像.*明确判断、可能机制.*推断边界/);
+  assert.match(prompt, /选材先去重.*松弛、坦诚、利落/);
+});
+
+test('ChatGPT offline HTML gives unstyled Letter from AI gifts a theme-colored outline', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'melete-gift-export-'));
+  try {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M8 24h32"/><path d="M24 8v32"/></svg>';
+    const [file] = exportReport(dir, {
+      cards: [{ domain: 'H', title: 'Check the edges', body: 'A short review.' }],
+      aiLetter: {
+        scope: 'public',
+        blocks: [{ kind: 'p', text: 'A small gift.' }],
+        gifts: [
+          { name: 'Line drawing', why: 'Two strokes', svg },
+          { name: 'Other namespace', why: 'Excluded', svg: svg.replace('http://www.w3.org/2000/svg', 'https://example.invalid/svg') },
+          { name: 'External reference', why: 'Excluded', svg: svg.replace('<path ', '<image href="https://example.invalid/gift.png"/><path ') },
+        ],
+      },
+    }, 'html', 'en', {}, [], { includeSelf: false });
+    const html = readFileSync(join(dir, file), 'utf8');
+    assert.match(html, /\.lt-gifts svg\{[^}]*fill:none;stroke:currentColor;stroke-width:1\.8;stroke-linecap:round;stroke-linejoin:round/);
+    assert.match(html, /class="lt-gifts"[\s\S]*<svg[^>]*>[\s\S]*M8 24h32[\s\S]*Line drawing/);
+    assert.doesNotMatch(html, /Other namespace|External reference|<script\b|<iframe\b/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('ChatGPT server caps untrusted client-supplied modelIdentity.basis to platform-only and export.mjs honors showVerifiedSources', () => {

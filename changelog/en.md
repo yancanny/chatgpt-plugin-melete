@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Collaboration fills an odd two-column slot when the existing review has enough material. Collaboration leads with judgments, Self-portrait pairs punchier placards with practical analysis, and Free Review gives each card a distinct angle in one consistent voice.
+- Letter from AI gifts stay visible in light and dark offline HTML, even when the drawing omits a stroke color.
 - Synced real chronological event-stream feeding for Memory Space (no repetitive summary/beats) and punchier fortune-slip placard prompts for Self-portrait (version unchanged).
 - Synced updated Letter from AI helpers (staying on `0.6.5`): rhythm-aware context, strict SVG gift sanitization (no preset fallback icons; monochrome normalized to `currentColor` before sanitization), micro-game validator, and static HTML gift rendering (omits `<iframe>`).
 - Synced version and release label to `0.6.5 · Mneme Pro` (`develop` branch).

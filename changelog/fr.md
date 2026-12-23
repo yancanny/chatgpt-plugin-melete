@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Le bilan de collaboration complète la grille à deux colonnes si le bilan contient assez de matière. L’analyse commence par le constat, l’autoportrait associe des cartels expressifs à une analyse pratique et le bilan libre garde le même ton sous des angles variés.
+- Dans le HTML hors ligne, les cadeaux de la lettre de l’IA restent lisibles en mode clair et sombre, même si le dessin ne précise pas la couleur du trait.
 - Synchronisation du flux chronologique réel pour Espace Mémoire et des cartels plus vifs pour Autoportrait (version inchangée).
 - Utilitaires de la Lettre de l’IA synchronisés (reste en `0.6.5`) : contexte rythmé, assainissement SVG des cadeaux sans icônes prédéfinies (monochrome vers `currentColor`) et rendu HTML statique (sans `<iframe>`).
 - Version et édition synchronisées sur `0.6.5 · Mneme Pro` (branche `develop`).

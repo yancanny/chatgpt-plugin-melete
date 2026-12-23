@@ -873,6 +873,18 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .mel-panel.is-entering > * { animation: mel-up var(--dur-mid) var(--ease) both; }
 @keyframes mel-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+.mel-collab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mel-collab-grid > .mel-observation { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.mel-slot-card { border-style: dashed; }
+@media (max-width: 560px) {
+  .mel-collab-grid { grid-template-columns: minmax(0, 1fr); }
+  .mel-collab-grid > .mel-slot-card { display: none; }
+}
+
 .mel-observation {
   border-left: 3px solid var(--dc, var(--ac));
   display: flex;
@@ -3187,6 +3199,42 @@ button, input, textarea, select { font: inherit; color: inherit; }
     var dict = COPY[state.lang] || COPY.en;
     return dict[key] !== undefined ? dict[key] : (COPY.en[key] !== undefined ? COPY.en[key] : key);
   }
+  function collabSlot(cards, domain, experiment) {
+    if (cards.length % 2 === 0) return null;
+    var zh = state.lang === 'zh';
+    var sourcesByTitle = new Map();
+    if (domain === 'H') {
+      for (var card of cards) {
+        var title = str(card.title).trim();
+        var source = str(card.source).trim();
+        if (!title || !source) continue;
+        if (sourcesByTitle.has(title) && sourcesByTitle.get(title) !== source) {
+          return { kind: 'rule', title: zh ? '隐形规矩' : 'Unspoken rule', text: title };
+        }
+        sourcesByTitle.set(title, source);
+      }
+      if (str(experiment).trim()) {
+        return { kind: 'replay', title: zh ? '如果重来' : 'If you ran it again', text: experiment };
+      }
+    }
+    if (domain === 'A') {
+      var judgedCard = cards.find(function (card) { return str(card.title).trim() && str(card.source).trim(); });
+      if (judgedCard) {
+        var analysis = bodyParagraphsWithoutEvent(judgedCard.body, judgedCard.eventTitle)[0] || '';
+        var verdict = analysis.match(/^.*?(?:[。！？]|[.!?](?=\s|$)|$)/)?.[0] || judgedCard.title;
+        return { kind: 'contrast', title: zh ? '一句判词' : 'One-line verdict', text: verdict };
+      }
+    }
+    if (domain === 'S') {
+      var pendingCard = cards.find(function (card) {
+        return /待(?:确认|验证|反馈)|尚[未无]|还[没未]|未见(?:下文|回复|反馈)|\b(?:pending|not yet|unverified|awaiting)\b/i.test(card.eventTitle);
+      });
+      if (pendingCard) {
+        return { kind: 'pending', title: zh ? '没拍到的下文' : 'Still open in the log', text: pendingCard.eventTitle };
+      }
+    }
+    return null;
+  }
   function str(v) { return typeof v === 'string' ? v : (v == null ? '' : String(v)); }
   function errMessage(err) {
     if (!err) return t('errUnknown');
@@ -4066,7 +4114,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       H: { title: t('domH'), sub: t('domHsub'), color: 'var(--dH)', empty: t('emptyH') },
       A: { title: t('domA'), sub: t('domAsub'), color: 'var(--dA)', empty: t('emptyA') },
       S: { title: t('domS'), sub: t('domSsub'), color: 'var(--dS)', empty: t('emptyS') },
-      I: { title: t('domI'), sub: t('domIsub'), color: 'var(--dI)', empty: t('emptyI') },
+      I: { title: t('domI'), sub: t('domIsub'), color: 'var(--dI)', empty: COPY[state.lang]?.emptyI || COPY.en.emptyI },
       F: { title: fl.tab, sub: fl.attr, color: 'var(--ac2)', empty: '' }
     };
     var counts = { H: 0, A: 0, S: 0, I: 0, F: freeObj ? ((freeObj.cards ? freeObj.cards.length : 0) + (freeObj.selfPortrait ? 1 : 0) + (freeObj.memo ? 1 : 0) || freeObj.blocks.length) : 0 };
@@ -4542,6 +4590,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
       var archOpen = Boolean(state.archiveOpen[archKey]);
       var displayCards = archOpen ? activeCards : activeCards.slice(0, 4);
       var archRest = Math.max(0, activeCards.length - displayCards.length);
+      var isCollab = ['H', 'A', 'S'].includes(state.activeDomain);
+      var cardList = isCollab ? el('div', { className: 'mel-collab-grid' }) : panel;
+      if (isCollab) panel.appendChild(cardList);
       displayCards.forEach(function (card, idx) {
         var key = current.id + ':' + state.activeDomain + ':' + idx;
         var hasSource = Boolean(card.source);
@@ -4588,7 +4639,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
           ]));
         }
 
-        panel.appendChild(el('article', {
+        cardList.appendChild(el('article', {
           className: 'mel-card mel-observation' + (hasSource && !expanded ? ' is-clickable' : ''),
           'data-expanded': expanded ? 'true' : undefined,
           tabindex: hasSource ? '0' : undefined,
@@ -4605,6 +4656,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
           }
         }, cardKids));
       });
+      var filler = isCollab && collabSlot(displayCards, state.activeDomain, current.experiment);
+      if (filler) {
+        cardList.appendChild(el('aside', {
+          className: 'mel-card mel-observation mel-slot-card',
+          'data-slot-kind': filler.kind,
+          style: { '--dc': activeMeta.color }
+        }, [
+          el('h3', { className: 'mel-obs-judgment', text: filler.title }),
+          el('p', { className: 'mel-body', text: filler.text })
+        ]));
+      }
       if (activeCards.length > 4) {
         var isZhArch = state.lang === 'zh';
         panel.appendChild(el('div', { className: 'mel-archive-wrap' }, [
