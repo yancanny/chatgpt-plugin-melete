@@ -4,7 +4,7 @@
 
 **Melete** vous aide à faire le point sur un extrait de conversation explicitement choisi selon quatre domaines (**Vous → IA**, **IA → Vous**, **Avec le monde**, **Vous-même**), puis à retenir une petite expérience vérifiable.
 
-> **GitHub · v0.4.0 · Aperçu**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · Aperçu de développement**
 
 ## Cibles et état des vérifications
 
@@ -17,18 +17,18 @@ Cible **ChatGPT Desktop (Work)** et **Codex** via `.agents/plugins/marketplace.j
 
 - **Node.js** (v22+ recommandé ; vérifié sur Node.js 24). Zéro dépendance d’exécution.
 
-**Codex CLI** (0.178.0-alpha.5)
+**Codex CLI · aperçu depuis la branche `develop`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.4.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.4.0.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
 
 ## Utilisation, stockage local et désinstallation
 
-1. Ouvrez **Melete** et désignez explicitement le matériau dans la conversation courante. Aucune lecture d’historique sur disque ni sélection automatique de modèle : le modèle actif de l’hôte est utilisé.
+1. Lancez un bilan depuis le panneau pour relire les conversations Codex disponibles localement sur les 30 derniers jours dans une tâche distincte en lecture seule. Melete masque les données sensibles avant de transmettre un résumé au modèle. Pour un bilan dans le chat, choisissez le contenu dans la conversation en cours. Ce mode utilise le modèle actif de l’hôte et peut consulter son historique ou sa mémoire intégrés si l’accès est autorisé.
 2. Les bilans sont stockés dans `~/.melete/chatgpt/reviews/` et les exports PNG/HTML dans `~/.melete/chatgpt/exports/` (`0600`). L’export inclut par défaut la réflexion libre intégrale. Une fois l’option désactivée, seules les observations publiques et une réflexion fondée sur les cartes publiques sont exportées. Le HTML inclut aussi Vous-même par défaut. L’export omet les sources originales, le bilan, la prochaine expérience et les échanges bruts. Relisez le fichier avant de le partager.
 3. Utilisez **Paramètres → Effacer les données du plugin** (avec confirmation) pour nettoyer les bilans, supprimez `~/.melete/chatgpt/` si besoin, et retirez **Melete** des paramètres bureau.
 

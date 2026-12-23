@@ -212,7 +212,7 @@ test('freeReview persistence, unknown layout fallback, card-only resilience, cov
  }
 })
 
-test('export.js canvas pagination: Free Review starts at page 1 (<=4 pages), standard cards follow, single footer on last page',()=>{
+test('export.js canvas pagination: Free Review starts at page 1 (<=9 pages), standard cards follow, single footer on last page',()=>{
  const code=readFileSync('plugins/melete/export.js','utf8')
  const drawnPages=[]
  const ctxStub={
@@ -263,8 +263,8 @@ test('export.js canvas pagination: Free Review starts at page 1 (<=4 pages), sta
   blocks:longBlocks,
   profileCard:{heading:'印象',items:[{label:'习惯',text:'先看真实产物再结论。'}]}
  })
- const freePages=sandbox.window.meleteFree.paginateFreeReview(freeObj,{maxPages:4,pageBudget:740})
- assert.ok(freePages.length>=1&&freePages.length<=4,'free pages must respect 4-page cap')
+ const freePages=sandbox.window.meleteFree.paginateFreeReview(freeObj,{maxPages:9,pageBudget:740})
+ assert.ok(freePages.length>=1&&freePages.length<=9,'free pages must respect 9-page cap')
 
  const cards=[{domain:'H',label:'你用 AI',title:'H_PUBLIC_CARD',eventTitle:'H_EVENT',body:'H_EVENT\n\nH_PUBLIC_BODY'}]
  const out=sandbox.window.pages(cards,'zh',{
@@ -352,4 +352,59 @@ test('audit regression: ChatGPT HTML defaults to includeSelf=true (authorized I,
  const plainHtml=readFileSync(join(exportDir,pubWithoutFree.structuredContent.files[0]),'utf8')
  assert.ok(plainHtml.includes('H_PUBLIC_JUDGMENT'))
  assert.ok(!plainHtml.includes('id="domain-F"'),'an omitted Free reflection stays omitted in public mode')
+})
+
+test('mneme pro: optional memory, aiLetter, and portraitTraits obey includeSelf privacy gating and health cue notice',()=>{
+ const labels={H:'You -> AI',A:'AI -> You',S:'You & world',I:'Self'}
+ const mneme={
+  title:'MNEME_REPORT',
+  summary:'MNEME_SUMMARY',
+  experiment:'MNEME_EXP',
+  cards:[
+   {domain:'H',title:'H_KEEP',eventTitle:'H_EVENT',body:'H_BODY',source:'H_SRC'},
+   {domain:'I',title:'I_SECRET',eventTitle:'I_EVENT',body:'I_BODY',source:'I_SRC'},
+  ],
+  memory:{
+   headline:'MEM_HEADLINE',
+   threads:[{id:'t1',title:'MEM_THREAD_PUBLIC',span:'Jan–Dec',summary:'MEM_THREAD_SUM'}],
+   scraps:[
+    {id:'s-mood',kind:'mood',title:'MOOD_PRIVATE_SCRAP',note:'Felt tired late at night.'},
+    {id:'local-sc-1',kind:'spark',title:'SELF_PRIVATE_SCRAP',note:'Only for self-view.'},
+   ],
+  },
+  memoryEdits:{
+   notes:{t1:'PERSONAL_NOTE_PRIVATE'},
+  },
+  aiLetter:{
+   title:'LETTER_TITLE',
+   salutation:'Partner,',
+   scope:'full',
+   blocks:[{kind:'p',text:'LETTER_FULL_PRIVATE_BODY'}],
+   signoff:'AI',
+  },
+  portraitTraits:[
+   {slot:'aura',badge:'Signal',title:'PLACARD_TITLE',blurb:'Mentions recurring insomnia late at night.',evidence:[{quote:'insomnia quote'}]},
+  ],
+ }
+ const [saved]=rpc(call('save_review',mneme))
+ const id=saved.structuredContent.id
+ const [fullRes]=rpc(call('review_export',{id,format:'html',lang:'en',labels,images:[]}))
+ const fullHtml=readFileSync(join(exportDir,fullRes.structuredContent.files[0]),'utf8')
+ assert.ok(fullHtml.includes('id="domain-M"'))
+ assert.ok(fullHtml.includes('MEM_THREAD_PUBLIC'))
+ assert.ok(fullHtml.includes('MOOD_PRIVATE_SCRAP'))
+ assert.ok(fullHtml.includes('SELF_PRIVATE_SCRAP'))
+ assert.ok(fullHtml.includes('PERSONAL_NOTE_PRIVATE'))
+ assert.ok(fullHtml.includes('id="domain-L"'))
+ assert.ok(fullHtml.includes('LETTER_FULL_PRIVATE_BODY'))
+ assert.ok(fullHtml.includes('id="domain-I-placards"'))
+ assert.ok(fullHtml.includes('PLACARD_TITLE'))
+ assert.ok(fullHtml.includes('not a medical diagnosis'))
+
+ const [pubRes]=rpc(call('review_export',{id,format:'html',lang:'en',labels,images:[],includeSelf:false}))
+ const pubHtml=readFileSync(join(exportDir,pubRes.structuredContent.files[0]),'utf8')
+ assert.ok(pubHtml.includes('MEM_HEADLINE'))
+ for(const leak of ['MOOD_PRIVATE_SCRAP','SELF_PRIVATE_SCRAP','PERSONAL_NOTE_PRIVATE','LETTER_FULL_PRIVATE_BODY','PLACARD_TITLE','I_SECRET']){
+  assert.ok(!pubHtml.includes(leak),'public HTML must exclude '+leak)
+ }
 })

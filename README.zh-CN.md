@@ -4,7 +4,7 @@
 
 **Melete** 帮你复盘一段你明确选定的 AI 协作记录——从「人用 AI」「AI 对你」「与社会」「自己」四个方向照见具体事实与判断，并留下一个可检验的小实验。
 
-> **GitHub · v0.4.0 · 预览版**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · 开发预览**
 
 ## 目标平台与验证状态
 
@@ -12,7 +12,7 @@
 
 | 项目 | 状态 | 说明 |
 | --- | --- | --- |
-| 本机 MCP stdio 服务（`plugins/melete/server.mjs`） | **已实测** | 已用 Node.js、MCP SDK 客户端与 `node --test test/*.mjs` 验证，运行零第三方依赖。 |
+| 本机 MCP stdio 服务（`plugins/melete/server.mjs`） | **已实测** | 已用 Node.js、MCP SDK 客户端与 `node --test test/*.test.mjs` 验证，运行零第三方依赖。 |
 | MCP App 界面（九语、八文明、浅深色、320–1280px） | **已实测** | 已在本机 Chrome iframe + 真实 stdio MCP 进程下用虚构数据验证与人工看图核对。 |
 | 长图 (PNG) 与离线 HTML 导出 | **已在 Chrome 实测** | 用合成报告验证公开 PNG、HTML 自我观察开关、安全转义和多页导出。 |
 | 真实 ChatGPT Work / Codex 桌面端安装与入口 | **待验证** | 真实桌面 Work 与 Codex 内的插件加载、全局/会话双入口表现及真实模型联调待宿主实机验证。 |
@@ -21,28 +21,26 @@
 
 - **Node.js**（建议 v22 及以上；已在 Node.js 24 实测）。
 
-**Codex CLI** (0.178.0-alpha.5)
+**Codex CLI · 从 `develop` 分支试用**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.4.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.4.0.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
 
 ## 首次使用与材料选择
 
-1. 在桌面插件入口打开 **Melete**（或在对话中调用 `melete` 技能 / `open_melete` 工具）。
-2. **在当前对话中明确选定或贴出要复盘的材料**。全局面板可能处于独立空会话中；若未指明材料，Melete 会先向你确认片段。
-3. 可按需展开「更多」填写复盘意图，点击「开始复盘」。
-4. 复盘直接使用**宿主当前选中的模型**；不读取本机磁盘聊天记录，不访问其他对话或工作区文件，也不自动切换模型。
-5. 宿主完成保存后，点击「刷新记录」即可按四域阅读、原地展开原文出处，并查看下次实验。
+1. 从桌面插件入口打开 **Melete**。可在「更多」中填写意图，再点击「开始复盘」，会在独立只读任务中回看本机可用的最近 30 天 Codex 对话。Melete 先在本机脱敏，再把摘要交给模型。
+2. 在聊天中复盘时，请选定当前对话里的材料。该入口使用宿主当前模型，也可参考宿主提供且已获授权的内置历史或记忆。
+3. 保存后可在「记录」按四域阅读和展开出处。用「刷新记录」加载新复盘。
 
 ## 本机保存与导出范围
 
 - **复盘记录：** 保存在 `~/.melete/chatgpt/reviews/melete-<uuid>.json`（权限 `0600`）。
 - **导出文件（PNG / 离线 HTML）：** 保存在 `~/.melete/chatgpt/exports/Melete-<uuid>.*`。默认导出完整的自由复盘。关闭隐私选项后，只导出公开观察和基于公开卡片的自由复盘。HTML 默认还包含自我观察。 导出不含原文出处、总评、下次实验和原始对话。公开分享前请核对内容。
-- 全程无外部联网请求、无遥测上报、无云端同步。
+- 插件在本机保存复盘和导出文件。模型请求遵循 Codex 或 ChatGPT 的宿主设置。
 
 ## 清理与卸载
 

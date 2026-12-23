@@ -1,7 +1,7 @@
 {
   "name": "melete",
-  "version": "0.6.0",
-  "description": "Review your local Codex history with evidence, candid Prisma Max kaleidoscope cards, and one experiment. 一键复盘本机 Codex 历史，核对出处，试一个小改变。",
+  "version": "0.6.5",
+  "description": "Review your local Codex history with evidence, Memory Space, candid AI Letter, two-layer Self-portrait, and Mneme Pro kaleidoscope cards. 一键复盘本机 Codex 历史，含记忆空间、AI 的信、双层自画像与万花筒。",
   "repository": "https://github.com/yancanny/chatgpt-plugin-melete",
   "license": "LicenseRef-MITNC-1.0 AND CC-BY-4.0",
   "skills": "./skills/",

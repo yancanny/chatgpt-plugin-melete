@@ -4,7 +4,7 @@
 
 O **Melete** ajuda você a revisar um trecho de conversa selecionado explicitamente sob quatro domínios (**Você → IA**, **IA → Você**, **Com o mundo**, **Você mesmo**) e escolher um pequeno experimento testável para a próxima vez.
 
-> **GitHub · v0.4.0 · Prévia**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · Prévia de desenvolvimento**
 
 ## Superfícies-alvo e status de verificação
 
@@ -17,18 +17,18 @@ Voltado para **ChatGPT Desktop (Work)** e **Codex** via `.agents/plugins/marketp
 
 - **Node.js** (v22+ recomendado; testado no Node.js 24), sem dependências externas.
 
-**Codex CLI** (0.178.0-alpha.5)
+**Codex CLI · prévia da branch `develop`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.4.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.4.0.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
 
 ## Primeiro uso, armazenamento local e desinstalação
 
-1. Abra o **Melete** e indique explicitamente o material nesta conversa. Não lê chats do disco local nem troca de modelo automaticamente; usa o modelo atual do host.
+1. Inicie uma revisão pelo painel para analisar as conversas do Codex dos últimos 30 dias disponíveis no dispositivo, em uma tarefa separada e somente leitura. O Melete oculta os dados sensíveis antes de entregar um resumo ao modelo. Para revisar pelo chat, selecione o material na conversa atual. Esse modo usa o modelo ativo do ambiente e pode consultar o histórico ou a memória integrados quando houver autorização.
 2. Os registros ficam em `~/.melete/chatgpt/reviews/` e os arquivos PNG/HTML exportados em `~/.melete/chatgpt/exports/` (permissão `0600`). A exportação inclui a reflexão livre completa por padrão. Ao desativar a opção, ficam somente observações públicas e uma reflexão livre baseada em cartões públicos. O HTML também inclui Você mesmo por padrão. A exportação omite fontes originais, resumo, experimento seguinte e conversas originais. Revise o arquivo antes de compartilhá-lo.
 3. Use **Configurações → Limpar registros do plugin** (com confirmação) para limpar os registros. Para remover tudo, apague `~/.melete/chatgpt/` e remova o **Melete** nas configurações de plugins.
 

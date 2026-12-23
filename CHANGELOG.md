@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### 中文
+
+- 离线 HTML 可显示记忆空间、AI 的信和自画像展签。来自真实事件流的记忆空间聚焦关键转折，来信中的线稿礼物会随浅深主题显示。公开导出按分享选项过滤个人记录，分享长图每组最多九页。
+- 协作复盘先给核心判断，双列有空位且材料足够时，从已有记录补上一张卡；自画像展签更像短签语，下方分析交代判断、机制、建议和边界。
+- 自由复盘每张卡讲一个新切口，整页采用统一的搭档口吻和主题配色。底色、AI 小传、便笺和落款随「全部」筛选显示。
+- 九语 README 更新了开发预览安装入口，并分别说明面板的本机 Codex 复盘和聊天中的选材方式。设置页同步本期九语更新摘要。
+
+### English
+
+- Offline HTML can show Memory Space, a Letter from AI, and Self-portrait placards. Memory Space draws key turns from a chronological event stream, and outline gifts in the letter follow the light or dark theme. Public exports honor privacy options, and each share-image set has up to nine pages.
+- Collaboration leads with judgments and fills a two-column gap from existing review material when there is enough evidence. Self-portrait pairs short, fortune-slip-style placards with analysis that explains the judgment, mechanism, suggestion, and limits.
+- Free Review gives each card a distinct angle in a consistent partner voice and theme palette. Taste Profile, AI Sketch, Memo, and the AI colophon appear in the All filter.
+- The nine READMEs update preview installation and describe the local Codex panel review and the in-chat material selection separately. Settings shows a localized summary for this edition.
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 ### 中文

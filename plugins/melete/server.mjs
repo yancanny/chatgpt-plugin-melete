@@ -1,6 +1,9 @@
 import {exportReport} from './export.mjs'
 import {runIndependentReview} from './codex-runner.mjs'
 import {buildCoverMeta, formatDateInTimeZone, normalizeFreeReview, yearInTimeZone} from './free-review.mjs'
+import {normalizeAiLetter} from './ai-letter.js'
+import {normalizeMemorySpace, sanitizeMemoryEdits} from './memory-space.js'
+import {normalizePortraitTraits} from './portrait-traits.js'
 import {createInterface} from 'node:readline'
 import {readFileSync, mkdirSync, readdirSync, lstatSync, writeFileSync, renameSync, unlinkSync} from 'node:fs'
 import {join,basename} from 'node:path'
@@ -23,7 +26,7 @@ const object = (properties,optional={}) => ({
   additionalProperties:false
 })
 const freeReviewSchema = {
-  description:'Optional Prisma Max Free Review (single version) written in a candid partner voice from public H/A/S events and curated redacted short quotes (never include private I items, secrets, or identifiers). Contains optional coverKind, layout (editorial/bento/masonry), voice, tasteProfile ({heading, items:[{label,text,evidence}]}), independent selfPortrait ({form, formLabel, inspiredBy, nickname, title, body, svg, evidence, messageForNext:{audience,text}, signoff}), cards (usually 6-9 items, fewer with limited evidence, from mindmap/modeMeter/miniMock/flipCard/spectrum/dotMatrix/splitBar/pills/timeline/stamp/note/customDiagram with priority 1-3 and tone rose/indigo/amber/jade/plum/sky), and optional independent memo ({title, body, moment:{when,quote,source}, sign, tone, priority}). Do not fabricate modelIdentity. Legacy blocks format is also accepted. Omit if the user opted out.',
+  description:'Optional Mneme Pro Free Review (single version) written in a candid partner voice from public H/A/S events and curated redacted short quotes (never include private I items, secrets, or identifiers). Contains optional coverKind, layout (editorial/bento/masonry), voice, tasteProfile ({heading, items:[{label,text,evidence}]}), independent selfPortrait ({form, formLabel, inspiredBy, nickname, title, body, svg, evidence, messageForNext:{audience,text}, signoff}), cards (usually 6-9 items, fewer with limited evidence, from mindmap/modeMeter/miniMock/flipCard/spectrum/dotMatrix/splitBar/pills/timeline/stamp/note/customDiagram with priority 1-3 and tone rose/indigo/amber/jade/plum/sky), and optional independent memo ({title, body, moment:{when,quote,source}, sign, tone, priority}). Do not fabricate modelIdentity. Legacy blocks format is also accepted. Omit if the user opted out.',
   anyOf:[{type:'object',additionalProperties:true},{type:'null'}]
 }
 const rangeMetaOptional = {
@@ -42,13 +45,17 @@ const storedMetaOptional = {
   coverKind:string(24),
   freeReviewSource:string(32),
   coverage:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},
-  freeReview:freeReviewSchema
+  freeReview:freeReviewSchema,
+  memory:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},
+  memoryEdits:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},
+  aiLetter:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},
+  portraitTraits:{anyOf:[{type:'array',items:{type:'object',additionalProperties:true}},{type:'null'}]}
 }
 const card = object({domain:{type:'string',enum:['H','A','S','I']},title:string(180),eventTitle:string(350),body:string(2000),source:string(500)})
 const storedCard = object({domain:{type:'string',enum:['H','A','S','I']},title:string(180),eventTitle:string(350),body:string(2352),source:string(500)})
 const report = object(
   {title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:card},experiment:string(600)},
-  {...rangeMetaOptional,coverKind:string(24),freeReview:freeReviewSchema}
+  {...rangeMetaOptional,coverKind:string(24),freeReview:freeReviewSchema,memory:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},memoryEdits:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},aiLetter:{anyOf:[{type:'object',additionalProperties:true},{type:'null'}]},portraitTraits:{anyOf:[{type:'array',items:{type:'object',additionalProperties:true}},{type:'null'}]}}
 )
 const storedReport = object(
   {title:string(180),summary:string(1200),cards:{type:'array',minItems:1,maxItems:16,items:storedCard},experiment:string(600)},
@@ -127,6 +134,30 @@ function save(data, {trustedIdentity=false}={}){
      next.freeReview=normalized
    }
    else delete next.freeReview
+ }
+ if(Object.hasOwn(next,'memory')){
+   try{
+     const rawSize=JSON.stringify(next.memory??null).length
+     const norm=rawSize<=40000?normalizeMemorySpace(next.memory,{plain:s=>String(s??'').trim()}):null
+     if(norm) next.memory=norm; else delete next.memory
+   }catch{ delete next.memory }
+ }
+ if(Object.hasOwn(next,'memoryEdits')){
+   try{ next.memoryEdits=sanitizeMemoryEdits(next.memoryEdits) }catch{ delete next.memoryEdits }
+ }
+ if(Object.hasOwn(next,'aiLetter')){
+   try{
+     const rawSize=JSON.stringify(next.aiLetter??null).length
+     const norm=rawSize<=40000?normalizeAiLetter(next.aiLetter,{plain:s=>String(s??'').trim(),scope:next.aiLetter?.scope==='public'?'public':'full'}):null
+     if(norm) next.aiLetter=norm; else delete next.aiLetter
+   }catch{ delete next.aiLetter }
+ }
+ if(Object.hasOwn(next,'portraitTraits')){
+   try{
+     const rawSize=JSON.stringify(next.portraitTraits??null).length
+     const norm=rawSize<=24000?normalizePortraitTraits(next.portraitTraits,ev=>(Array.isArray(ev)?ev:[]),s=>String(s??'').trim()):[]
+     if(norm.length) next.portraitTraits=norm; else delete next.portraitTraits
+   }catch{ delete next.portraitTraits }
  }
  files()
  const id=randomUUID()

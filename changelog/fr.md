@@ -1,5 +1,17 @@
 # Journal des changements
 
+## [Unreleased]
+
+- Les neuf README expliquent l’installation de l’aperçu, le bilan local de Codex et le choix des éléments dans le chat.
+- Le bilan de collaboration complète la grille à deux colonnes si le bilan contient assez de matière. L’analyse commence par le constat, l’autoportrait associe des cartels expressifs à une analyse pratique et le bilan libre garde le même ton sous des angles variés.
+- Dans le HTML hors ligne, les cadeaux de la lettre de l’IA restent lisibles en mode clair et sombre, même si le dessin ne précise pas la couleur du trait.
+- Synchronisation du flux chronologique réel pour Espace Mémoire et des cartels plus vifs pour Autoportrait (version inchangée).
+- Utilitaires de la Lettre de l’IA synchronisés (reste en `0.6.5`) : contexte rythmé, assainissement SVG des cadeaux sans icônes prédéfinies (monochrome vers `currentColor`) et rendu HTML statique (sans `<iframe>`).
+- Version et édition synchronisées sur `0.6.5 · Mneme Pro` (branche `develop`).
+- Ajout des champs optionnels Espace mémoire (`memory` / `memoryEdits`), Lettre libre de l’IA (`aiLetter`) et cartels d’autoportrait (`portraitTraits`), avec normalisation serveur et export HTML hors ligne ; l’export public exclut strictement les humeurs, notes personnelles et fragments privés, et affiche un rappel médical en cas d’indice de santé.
+- Plafond des pages d’export partagé porté à 9.
+- Palette de la réflexion libre harmonisée ; le profil de goût, le portrait de l’IA, le mémo et le colophon s’affichent uniquement sous le filtre « Tout ».
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 - Si le contenu suffit, la réflexion libre vise 6 à 9 cartes et s’ajuste selon la hauteur réelle.

@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+- The nine READMEs now explain preview installation, local Codex reviews, and material selection in chat.
+- Collaboration fills an odd two-column slot when the existing review has enough material. Collaboration leads with judgments, Self-portrait pairs punchier placards with practical analysis, and Free Review gives each card a distinct angle in one consistent voice.
+- Letter from AI gifts stay visible in light and dark offline HTML, even when the drawing omits a stroke color.
+- Synced real chronological event-stream feeding for Memory Space (no repetitive summary/beats) and punchier fortune-slip placard prompts for Self-portrait (version unchanged).
+- Synced updated Letter from AI helpers (staying on `0.6.5`): rhythm-aware context, strict SVG gift sanitization (no preset fallback icons; monochrome normalized to `currentColor` before sanitization), micro-game validator, and static HTML gift rendering (omits `<iframe>`).
+- Synced version and release label to `0.6.5 · Mneme Pro` (`develop` branch).
+- Added optional Memory Space (`memory` / `memoryEdits`), free-form AI Letter (`aiLetter`), and self-portrait placards (`portraitTraits`) schemas, server-side normalization, and offline HTML export rendering; public exports strictly strip mood entries, personal notes, and self-only scraps, and show a medical disclaimer when a health cue is present.
+- Updated the share deck pagination cap to 9 pages.
+- Harmonized Free Review card tones with the active theme palette and scoped Taste Profile, AI Sketch, Memo, and AI Colophon to appear only under the "All" filter tab.
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 - With enough material, Free Review aims for 6–9 cards. Masonry uses measured card heights and reflows when you expand, filter, or resize.

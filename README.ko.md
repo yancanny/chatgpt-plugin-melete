@@ -4,7 +4,7 @@
 
 **Melete**는 현재 대화에서 직접 선택한 협업 구간을 「나 → AI」「AI → 나」「사회와 함께」「자기 자신」 네 영역으로 돌아보고, 다음에 시도할 작은 실험 한 가지를 정리해 주는 로컬 도구입니다.
 
-> **GitHub · v0.4.0 · 미리 보기**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · 개발 미리 보기**
 
 ## 대상 환경 및 검증 상태
 
@@ -17,21 +17,20 @@
 
 - **Node.js** (v22 이상 권장, Node.js 24 검증). 외부 런타임 패키지 불필요.
 
-**Codex CLI** (0.178.0-alpha.5)
+**Codex CLI · `develop` 브랜치 미리 보기**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.4.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.4.0.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
 
 ## 처음 사용하기와 자료 선택
 
-1. 플러그인 패널 또는 대화에서 **Melete**(`open_melete`)를 엽니다.
-2. 현재 대화에서 복기할 자료를 명시적으로 선택하거나 붙여 넣으세요. 디스크 채팅 기록이나 다른 파일은 읽지 않습니다.
-3. 필요하면 「더 보기」에 복기 의도를 적고 「복기 시작」을 누릅니다. 현재 호스트 모델이 그대로 사용됩니다.
-4. 저장이 끝나면 「기록 새로고침」을 눌러 4개 영역 카드, 원문 출처 펼치기, 다음 실험을 확인하세요.
+1. 플러그인 패널에서 **Melete**를 엽니다. 「더 보기」에서 의도를 적을 수 있으며, 복기를 시작하면 이 기기에서 볼 수 있는 최근 30일의 Codex 대화를 별도의 읽기 전용 작업에서 검토합니다. Melete는 민감한 정보를 기기에서 가린 뒤 요약을 모델에 전달합니다.
+2. 채팅에서 복기하려면 현재 대화에서 자료를 선택하세요. 이 경로는 호스트의 현재 모델을 사용하며, 호스트가 제공하고 접근을 허용한 내장 기록이나 메모리도 참고할 수 있습니다.
+3. 저장한 뒤 기록에서 4개 영역과 출처를 확인할 수 있습니다. 새 보고서는 「기록 새로고침」으로 불러오세요.
 
 ## 로컬 저장, 내보내기, 삭제 및 제거
 

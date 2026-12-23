@@ -1,5 +1,17 @@
 # Registro de alterações
 
+## [Unreleased]
+
+- Os nove README explicam a instalação da prévia, a revisão local do Codex e a seleção de material no chat.
+- A revisão da colaboração preenche o espaço livre na grade de duas colunas quando há material suficiente no relatório. A análise começa pelo julgamento, o autorretrato combina legendas expressivas com análise prática, e a revisão livre mantém um tom uniforme com uma perspectiva própria em cada cartão.
+- Os presentes da carta da IA ficam visíveis no HTML offline nos modos claro e escuro, mesmo quando o desenho não define a cor do traço.
+- Sincronizados o fluxo cronológico real para Memória e as etiquetas mais diretas para Autorretrato (versão mantida).
+- Auxiliares da Carta da IA sincronizados (mantém `0.6.5`): contexto com ritmo, higienização SVG de presentes sem ícones prontos (preto/branco para `currentColor`) e HTML estático (sem `<iframe>`).
+- Versão e edição sincronizadas para `0.6.5 · Mneme Pro` (branch `develop`).
+- Adicionados esquemas opcionais para Espaço de Memória (`memory` / `memoryEdits`), Carta livre da IA (`aiLetter`) e etiquetas de autorretrato (`portraitTraits`), com normalização no servidor e exportação HTML offline; exportações públicas removem estritamente humor, notas pessoais e trechos próprios, exibindo aviso médico quando houver indício de saúde.
+- Limite de páginas para imagens compartilháveis ajustado para 9.
+- Paleta da reflexão livre harmonizada; perfil de gosto, retrato da IA, bilhete e créditos aparecem apenas no filtro «Todos».
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 - Com material suficiente, a reflexão livre costuma ter 6–9 cartões e se ajusta à altura real.
