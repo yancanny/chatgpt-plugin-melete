@@ -17,10 +17,10 @@
 
 - **Node.js** (v22 이상 권장, Node.js 24 검증). 외부 런타임 패키지 불필요.
 
-**Codex CLI · `develop` 브랜치 미리 보기**
+**Codex CLI · `v0.6.5` 태그 미리 보기**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
 codex plugin add melete@melete-desktop
 ```
 

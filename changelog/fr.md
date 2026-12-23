@@ -1,6 +1,6 @@
 # Journal des changements
 
-## [Unreleased]
+## 0.6.5 — 2026.12.23 · Mneme Pro
 
 - Les neuf README expliquent l’installation de l’aperçu, le bilan local de Codex et le choix des éléments dans le chat.
 - Le bilan de collaboration complète la grille à deux colonnes si le bilan contient assez de matière. L’analyse commence par le constat, l’autoportrait associe des cartels expressifs à une analyse pratique et le bilan libre garde le même ton sous des angles variés.

@@ -17,10 +17,10 @@ Voltado para **ChatGPT Desktop (Work)** e **Codex** via `.agents/plugins/marketp
 
 - **Node.js** (v22+ recomendado; testado no Node.js 24), sem dependências externas.
 
-**Codex CLI · prévia da branch `develop`**
+**Codex CLI · prévia da tag `v0.6.5`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
 codex plugin add melete@melete-desktop
 ```
 

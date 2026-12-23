@@ -17,10 +17,10 @@ Cible **ChatGPT Desktop (Work)** et **Codex** via `.agents/plugins/marketplace.j
 
 - **Node.js** (v22+ recommandé ; vérifié sur Node.js 24). Zéro dépendance d’exécution.
 
-**Codex CLI · aperçu depuis la branche `develop`**
+**Codex CLI · aperçu depuis le tag `v0.6.5`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
 codex plugin add melete@melete-desktop
 ```
 

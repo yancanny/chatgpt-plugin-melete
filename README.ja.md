@@ -17,10 +17,10 @@
 
 - **Node.js**（v22 以上推奨、Node.js 24 で検証済み）。ランタイム依存パッケージ不要。
 
-**Codex CLI · `develop` ブランチのプレビュー**
+**Codex CLI · `v0.6.5` タグのプレビュー**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
 codex plugin add melete@melete-desktop
 ```
 

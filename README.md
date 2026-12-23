@@ -21,10 +21,10 @@ Target desktop surfaces: **ChatGPT Desktop (Work)** and **Codex**, packaged as a
 
 - **Node.js** (v22 or later recommended; verified on Node.js 24).
 
-**Codex CLI · preview from the `develop` branch**
+**Codex CLI · preview from the `v0.6.5` tag**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
 codex plugin add melete@melete-desktop
 ```
 

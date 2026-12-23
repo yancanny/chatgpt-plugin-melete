@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.6.5 — 2026.12.23 · Mneme Pro
 
 - The nine READMEs now explain preview installation, local Codex reviews, and material selection in chat.
 - Collaboration fills an odd two-column slot when the existing review has enough material. Collaboration leads with judgments, Self-portrait pairs punchier placards with practical analysis, and Free Review gives each card a distinct angle in one consistent voice.

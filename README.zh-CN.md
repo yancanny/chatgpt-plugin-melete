@@ -21,10 +21,10 @@
 
 - **Node.js**（建议 v22 及以上；已在 Node.js 24 实测）。
 
-**Codex CLI · 从 `develop` 分支试用**
+**Codex CLI · 从 `v0.6.5` 标签试用**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
 codex plugin add melete@melete-desktop
 ```
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.6.5 — 2026.12.23 · Mneme Pro
 
 ### 中文
 

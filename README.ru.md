@@ -17,10 +17,10 @@
 
 - **Node.js** (рекомендуется v22+; проверено на Node.js 24). Нулевые runtime-зависимости.
 
-**Codex CLI · предварительная версия из ветки `develop`**
+**Codex CLI · предварительная версия по тегу `v0.6.5`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
 codex plugin add melete@melete-desktop
 ```
 

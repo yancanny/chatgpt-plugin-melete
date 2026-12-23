@@ -1,6 +1,6 @@
 # Registro de alterações
 
-## [Unreleased]
+## 0.6.5 — 2026.12.23 · Mneme Pro
 
 - Os nove README explicam a instalação da prévia, a revisão local do Codex e a seleção de material no chat.
 - A revisão da colaboração preenche o espaço livre na grade de duas colunas quando há material suficiente no relatório. A análise começa pelo julgamento, o autorretrato combina legendas expressivas com análise prática, e a revisão livre mantém um tom uniforme com uma perspectiva própria em cada cartão.
