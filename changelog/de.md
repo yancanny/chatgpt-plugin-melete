@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Chronologischer Ereignisstrom für den Erinnerungsraum und prägnantere Schilder-Prompts für das Selbstporträt synchronisiert (Version unverändert).
 - Hilfsfunktionen für den Brief der KI synchronisiert (bleibt bei `0.6.5`): Rhythmus-Kontext, SVG-Bereinigung ohne Vorgabe-Icons (Schwarz/Weiß zu `currentColor`) und statischer HTML-Export (ohne `<iframe>`).
 - Version und Ausgabename auf `0.6.5 · Mneme Pro` synchronisiert (`develop`-Zweig).
 - Optionale Datenfelder für Erinnerungsraum (`memory` / `memoryEdits`), freien KI-Brief (`aiLetter`) und Selbstporträt-Schilder (`portraitTraits`) samt Server-Normalisierung und Offline-HTML-Export ergänzt; öffentliche Exporte filtern Stimmung, persönliche Notizen und eigene Fragmente strikt heraus und blenden bei Gesundheitshinweisen einen Arztvermerk ein.

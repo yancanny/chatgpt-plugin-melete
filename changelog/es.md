@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Sincronizados el flujo cronológico real para Espacio de Memoria y las etiquetas breves para Autorretrato (sin subir versión).
 - Sincronizadas utilidades de Carta de la IA (mantiene `0.6.5`): contexto con ritmo, saneamiento SVG de regalos sin iconos fijos (monocromo a `currentColor`) y renderizado HTML estático (sin `<iframe>`).
 - Versión y etiqueta actualizadas a `0.6.5 · Mneme Pro` (rama `develop`).
 - Se añadieron los esquemas opcionales de Espacio de Memoria (`memory` / `memoryEdits`), Carta de la IA (`aiLetter`) y cartelas de autorretrato (`portraitTraits`), con normalización en el servidor y exportación HTML sin conexión; la exportación pública excluye notas personales, estados de ánimo y fragmentos propios, y muestra aviso médico ante indicios de salud.
