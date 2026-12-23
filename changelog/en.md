@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The nine READMEs now explain preview installation, local Codex reviews, and material selection in chat.
 - Collaboration fills an odd two-column slot when the existing review has enough material. Collaboration leads with judgments, Self-portrait pairs punchier placards with practical analysis, and Free Review gives each card a distinct angle in one consistent voice.
 - Letter from AI gifts stay visible in light and dark offline HTML, even when the drawing omits a stroke color.
 - Synced real chronological event-stream feeding for Memory Space (no repetitive summary/beats) and punchier fortune-slip placard prompts for Self-portrait (version unchanged).

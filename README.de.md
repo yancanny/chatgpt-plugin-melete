@@ -4,7 +4,7 @@
 
 **Melete** hilft dir, einen ausdrücklich gewählten Gesprächsausschnitt in vier Bereichen (**Mensch → KI**, **KI → Mensch**, **Mit der Welt**, **Du selbst**) auszuwerten und ein kleines, prüfbares Experiment für das nächste Mal festzuhalten.
 
-> **GitHub · v0.4.0 · Vorschau**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · Entwicklungsvorschau**
 
 ## Zielplattformen & Prüfstatus
 
@@ -17,18 +17,18 @@ Gedacht für **ChatGPT Desktop (Work)** und **Codex** über `.agents/plugins/mar
 
 - **Node.js** (v22+ empfohlen; getestet mit Node.js 24), keine externen Laufzeitpakete.
 
-**Codex CLI** (0.178.0-alpha.5)
+**Codex CLI · Vorschau vom Branch `develop`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.4.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.4.0.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
 
 ## Nutzung, lokaler Speicher & Deinstallation
 
-1. **Melete** öffnen und im aktuellen Chat das zu prüfende Material ausdrücklich auswählen. Es werden keine lokalen Chat-Logs gelesen und kein Modell automatisch gewechselt; es läuft stets das aktuelle Host-Modell.
+1. Starte im Panel die Nachlese, um die lokal verfügbaren Codex-Gespräche der letzten 30 Tage in einem separaten schreibgeschützten Vorgang auszuwerten. Melete bereinigt das Material lokal, bevor das Modell eine Zusammenfassung erhält. Wähle für eine Nachlese im Chat das Material im aktuellen Gespräch. Dabei wird das aktive Modell des Hosts verwendet. Mit Freigabe kann auch dessen integrierter Verlauf oder Speicher einfließen.
 2. Berichte liegen in `~/.melete/chatgpt/reviews/`, exportierte PNG/HTML-Dateien in `~/.melete/chatgpt/exports/` (Rechte `0600`). Der Export enthält standardmäßig den vollständigen freien Rückblick. Ohne diese Option enthält er nur öffentliche Beobachtungen und einen Rückblick aus öffentlichen Karten. HTML enthält standardmäßig auch „Du selbst“. Der Export lässt Originalquellen, Zusammenfassung, nächstes Experiment und ursprüngliche Gespräche aus. Prüfe die Datei vor dem Teilen.
 3. Zum Löschen **Einstellungen → Plugin-Aufzeichnungen löschen** bestätigen; für vollständige Entfernung zusätzlich `~/.melete/chatgpt/` löschen und **Melete** in den Plugin-Einstellungen entfernen.
 

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Os nove README explicam a instalação da prévia, a revisão local do Codex e a seleção de material no chat.
 - A revisão da colaboração preenche o espaço livre na grade de duas colunas quando há material suficiente no relatório. A análise começa pelo julgamento, o autorretrato combina legendas expressivas com análise prática, e a revisão livre mantém um tom uniforme com uma perspectiva própria em cada cartão.
 - Os presentes da carta da IA ficam visíveis no HTML offline nos modos claro e escuro, mesmo quando o desenho não define a cor do traço.
 - Sincronizados o fluxo cronológico real para Memória e as etiquetas mais diretas para Autorretrato (versão mantida).

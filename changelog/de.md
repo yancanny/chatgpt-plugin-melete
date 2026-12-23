@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Die neun READMEs erklären die Installation der Vorschau, den lokalen Codex-Rückblick und die Materialauswahl im Chat.
 - Die Nachlese zur Zusammenarbeit füllt eine freie Stelle im zweispaltigen Raster, wenn der Bericht genug Material bietet. Die Analyse beginnt mit dem Urteil, das Selbstporträt verbindet prägnante Schilder mit einer praktischen Analyse, und die freie Nachlese bietet pro Karte eine eigene Sicht in einheitlichem Ton.
 - Geschenke im KI-Brief bleiben im Offline-HTML in hellen und dunklen Designs sichtbar, auch wenn die Zeichnung keine Linienfarbe angibt.
 - Chronologischer Ereignisstrom für den Erinnerungsraum und prägnantere Schilder-Prompts für das Selbstporträt synchronisiert (Version unverändert).

@@ -4,7 +4,7 @@
 
 **Melete** helps you look back at how you and AI worked together on a selected piece of conversation—separating what you steered, how the AI behaved, what reached the outside world, and what you noticed about yourself—and pick one concrete small experiment for next time.
 
-> **GitHub · v0.4.0 · Preview**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · Development preview**
 
 ## Target Surfaces & Verification Status
 
@@ -12,7 +12,7 @@ Target desktop surfaces: **ChatGPT Desktop (Work)** and **Codex**, packaged as a
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Local MCP stdio server (`plugins/melete/server.mjs`) | **Verified** | Tested with Node.js, MCP SDK client, and `node --test test/*.mjs` (zero runtime dependencies). |
+| Local MCP stdio server (`plugins/melete/server.mjs`) | **Verified** | Tested with Node.js, MCP SDK client, and `node --test test/*.test.mjs` (zero runtime dependencies). |
 | MCP App UI (9 languages, 8 civilizations, light/dark, 320–1280px) | **Verified** | Tested in local Chrome iframe over real stdio MCP transport with synthetic data. |
 | Local PNG & offline HTML export | **Verified in Chrome** | Tested public PNG, HTML with Self-observation on and off, escaping, and multi-page export with synthetic reports. |
 | Live install & panel entrypoints in ChatGPT Work / Codex desktop apps | **Pending** | Real desktop Work & Codex host rendering, global/thread entrypoint behavior, and live model invocation remain to be verified on target apps. |
@@ -21,28 +21,26 @@ Target desktop surfaces: **ChatGPT Desktop (Work)** and **Codex**, packaged as a
 
 - **Node.js** (v22 or later recommended; verified on Node.js 24).
 
-**Codex CLI** (0.178.0-alpha.5)
+**Codex CLI · preview from the `develop` branch**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.4.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.4.0.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
 
 ## First Use & Material Selection
 
-1. Open **Melete** from the desktop plugin panel (or invoke the `melete` skill / `open_melete` tool in chat).
-2. **Select your material explicitly in the current conversation** (paste or point to the specific excerpt you want to review). A global panel may run in its own empty thread—if no material is specified, Melete asks for an excerpt first.
-3. Optionally expand **More** to write a debrief intention, then click **Start debrief**.
-4. Melete uses **your current host model**. It never reads other chats, disk history, or workspace files, and does not switch models automatically.
-5. Once the host finishes saving the debrief, click **Refresh records** to read the four domains (**You → AI**, **AI → You**, **You & the world**, **Yourself**), expand original sources in place, and view your next experiment.
+1. Open **Melete** from the desktop plugin panel. Use **More** to add an intention if you like, then choose **Start debrief** to review the last 30 days of locally available Codex conversations in a separate read-only task. Melete redacts the material before handing a summary to the model.
+2. For a review in chat, select the material in the current conversation. This route uses the active host model and can also use authorized built-in history or memory when the host provides it.
+3. After the report is saved, open **Records** to read the four domains and their evidence. Use **Refresh records** to fetch newly saved reports.
 
 ## Local Storage & Export Scope
 
 - **Saved reports:** `~/.melete/chatgpt/reviews/melete-<uuid>.json` (file mode `0600`).
 - **Exported files:** `~/.melete/chatgpt/exports/Melete-<uuid>.*`. Exports include the full Free reflection by default. Turn off the privacy option to export public observations and a Free reflection drawn from public cards. HTML also includes Self-observation by default. Exports omit original sources, the summary, the next experiment, and raw conversations. Review the file before sharing.
-- No external network requests, telemetry, or cloud sync.
+- The plugin stores reports and exports locally. Model requests follow the Codex or ChatGPT host settings.
 
 ## Clearing Data & Uninstalling
 

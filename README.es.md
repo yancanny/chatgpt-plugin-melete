@@ -4,7 +4,7 @@
 
 **Melete** te ayuda a revisar un fragmento de conversación elegido explícitamente por ti en cuatro ámbitos (**Tú → IA**, **IA → Tú**, **Con el mundo**, **Tú mismo**) y proponer un pequeño experimento verificable para la próxima vez.
 
-> **GitHub · v0.4.0 · Vista previa**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · Vista previa de desarrollo**
 
 ## Plataformas objetivo y estado de verificación
 
@@ -17,18 +17,18 @@ Dirigido a **ChatGPT Desktop (Work)** y **Codex** mediante `.agents/plugins/mark
 
 - **Node.js** (v22+; probado en Node.js 24). Sin dependencias de ejecución.
 
-**Codex CLI** (0.178.0-alpha.5)
+**Codex CLI · vista previa desde la rama `develop`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete@v0.4.0
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref develop
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.4.0.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
 
 ## Primer uso, guardado local y desinstalación
 
-1. Abre **Melete** y elige explícitamente el material en la conversación actual. No lee historiales del disco ni cambia de modelo automáticamente; usa el modelo actual del host.
+1. Inicia una revisión en el panel para analizar las conversaciones de Codex disponibles en el equipo durante los últimos 30 días mediante una tarea independiente de solo lectura. Melete oculta los datos sensibles antes de enviar un resumen al modelo. Para revisar desde el chat, selecciona el material en la conversación actual. Esta vía utiliza el modelo activo del entorno y puede consultar el historial o la memoria integrados cuando estén disponibles y autorizados.
 2. Los análisis se guardan en `~/.melete/chatgpt/reviews/` y las exportaciones PNG/HTML en `~/.melete/chatgpt/exports/` (modo `0600`). La exportación incluye la reflexión libre completa por defecto. Al desactivar la opción, solo incluye observaciones públicas y una reflexión libre basada en tarjetas públicas. El HTML también incluye Tú mismo por defecto. La exportación omite las fuentes originales, el resumen, el próximo experimento y las conversaciones originales. Revisa el archivo antes de compartirlo.
 3. Para borrar registros usa **Ajustes → Borrar registros del plugin** (con confirmación). Para eliminar todo y desinstalar, borra `~/.melete/chatgpt/` y retira **Melete** en los ajustes del escritorio.
 
