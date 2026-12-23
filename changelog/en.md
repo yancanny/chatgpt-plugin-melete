@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+- Synced version and release label to `0.6.5 · Mneme Pro` (`develop` branch).
+- Added optional Memory Space (`memory` / `memoryEdits`), free-form AI Letter (`aiLetter`), and self-portrait placards (`portraitTraits`) schemas, server-side normalization, and offline HTML export rendering; public exports strictly strip mood entries, personal notes, and self-only scraps, and show a medical disclaimer when a health cue is present.
+- Updated the share deck pagination cap to 9 pages.
+- Harmonized Free Review card tones with the active theme palette and scoped Taste Profile, AI Sketch, Memo, and AI Colophon to appear only under the "All" filter tab.
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 - With enough material, Free Review aims for 6–9 cards. Masonry uses measured card heights and reflows when you expand, filter, or resize.

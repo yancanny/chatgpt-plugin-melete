@@ -1,5 +1,12 @@
 # Journal des changements
 
+## [Unreleased]
+
+- Version et édition synchronisées sur `0.6.5 · Mneme Pro` (branche `develop`).
+- Ajout des champs optionnels Espace mémoire (`memory` / `memoryEdits`), Lettre libre de l’IA (`aiLetter`) et cartels d’autoportrait (`portraitTraits`), avec normalisation serveur et export HTML hors ligne ; l’export public exclut strictement les humeurs, notes personnelles et fragments privés, et affiche un rappel médical en cas d’indice de santé.
+- Plafond des pages d’export partagé porté à 9.
+- Palette de la réflexion libre harmonisée ; le profil de goût, le portrait de l’IA, le mémo et le colophon s’affichent uniquement sous le filtre « Tout ».
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 - Si le contenu suffit, la réflexion libre vise 6 à 9 cartes et s’ajuste selon la hauteur réelle.

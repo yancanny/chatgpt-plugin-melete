@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## [Unreleased]
+
+- Version und Ausgabename auf `0.6.5 · Mneme Pro` synchronisiert (`develop`-Zweig).
+- Optionale Datenfelder für Erinnerungsraum (`memory` / `memoryEdits`), freien KI-Brief (`aiLetter`) und Selbstporträt-Schilder (`portraitTraits`) samt Server-Normalisierung und Offline-HTML-Export ergänzt; öffentliche Exporte filtern Stimmung, persönliche Notizen und eigene Fragmente strikt heraus und blenden bei Gesundheitshinweisen einen Arztvermerk ein.
+- Seitenlimit für geteilte Bildexporte auf 9 angepasst.
+- Farbpalette des freien Rückblicks harmonisiert; Geschmacksprofil, KI-Skizze, Notiz und KI-Angaben erscheinen nur im Filter „Alle“.
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 - Bei genügend Material umfasst der freie Rückblick 6–9 Karten und ordnet sich nach realer Höhe neu an.

@@ -1,5 +1,12 @@
 # Registro de alterações
 
+## [Unreleased]
+
+- Versão e edição sincronizadas para `0.6.5 · Mneme Pro` (branch `develop`).
+- Adicionados esquemas opcionais para Espaço de Memória (`memory` / `memoryEdits`), Carta livre da IA (`aiLetter`) e etiquetas de autorretrato (`portraitTraits`), com normalização no servidor e exportação HTML offline; exportações públicas removem estritamente humor, notas pessoais e trechos próprios, exibindo aviso médico quando houver indício de saúde.
+- Limite de páginas para imagens compartilháveis ajustado para 9.
+- Paleta da reflexão livre harmonizada; perfil de gosto, retrato da IA, bilhete e créditos aparecem apenas no filtro «Todos».
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 - Com material suficiente, a reflexão livre costuma ter 6–9 cartões e se ajusta à altura real.

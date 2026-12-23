@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### 中文
+
+- 版本基线推进至 **Melete 2026.12.23 · Mneme Pro（`0.6.5` 开发版）**：接入可选「记忆空间」（抽屉年鉴快照与公开导出过滤）、「AI 的信」（自由发言搭档信，默认完整复盘并保留公开层开关）与「自画像展签」（最多 8 枚观展展签，含健康线索时附医生诊断提醒）。
+- 分享长图分页预算扩展至最多 **9 页**（适配朋友圈九宫格）；离线 HTML 同步支持记忆空间、AI 的信与自画像展签，并严格遵守 `includeSelf` 隐私边界。
+- 自由复盘配色统一收拢到当期主题 `--ac / --ac2`；「底色 / AI 小传 / 便笺」仅在「全部」筛选下展示，切换其他分类标签时只呈现对应卡片。
+- 同步更新九语更新日志版本号（`0.6.5`）与插件清单描述。
+
+### English
+
+- Baseline advanced to **Melete 2026.12.23 · Mneme Pro (`0.6.5` develop)**: added optional Memory Space (almanac snapshot with strict public-export filtering), Letter from AI (unscripted partner note defaulting to full review with a public-only option), and Self-portrait museum placards (up to 8 observer labels with doctor-diagnosis notice when health cues appear).
+- Share deck pagination budget expanded to up to **9 pages** for 3×3 social grids; offline HTML export now includes Memory Space, Letter from AI, and Self-portrait placards while strictly enforcing `includeSelf` privacy boundaries.
+- Harmonized Free Review card tones to the active theme palette (`--ac / --ac2`) and scoped taste profile, AI sketch, and memo blocks strictly to the “All” filter tab.
+- Updated 9-language changelog version labels (`0.6.5`) and plugin manifest metadata.
+
 ## 0.6.0 — 2026.12.21 · Prisma Max
 
 ### 中文

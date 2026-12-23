@@ -408,7 +408,7 @@
   while(out.length&&out.at(-1).type==='divider')out.pop()
   return out
  }
- function paginateFreeReview(raw,{maxPages=4,pageBudget=760}={}){
+ function paginateFreeReview(raw,{maxPages=9,pageBudget=760}={}){
   const fr=normalizeFreeReview(raw)
   if(!fr)return []
   const firstBudget=Math.max(380,pageBudget-(fr.title?120:0)-(fr.subtitle?60:0))
@@ -549,7 +549,7 @@
 
   // 1. Free Review pages FIRST (Page 1..max 4)
   if(free){
-   const freePages=paginateFreeReview(free,{maxPages:4,pageBudget:740})
+   const freePages=paginateFreeReview(free,{maxPages:9,pageBudget:740})
    for(let pi=0;pi<freePages.length;pi++){
     const fp=freePages[pi]
     const leaf=[]
