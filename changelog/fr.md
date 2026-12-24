@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 0.6.7 — 2026.12.24 · Mneme Pro
+
+- L’emblème Melete a été affiné avec un master vectoriel propre (double anneau strictement concentrique, courbes de Bézier fluides et `currentColor` transparent adapté aux thèmes clair/sombre), mettant à jour `icon-180.png` et l’export HTML hors ligne, tout en éliminant les crénelages et en allégeant les SVG intégrés d’environ 20 Ko.
+
 ## 0.6.6 — 2026.12.24 · Mneme Pro
 
 - Ajout du nouvel emblème Melete dans le HTML hors ligne (clair/sombre).

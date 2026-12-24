@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.6.7 — 2026.12.24 · Mneme Pro
+
+- Das Melete-Emblem wurde durch eine präzise Vektor-Masterdatei ersetzt (exakt konzentrische Doppelringe, weiche Bézier-Kurven, transparentes `currentColor` für Hell/Dunkel-Anpassung). `icon-180.png` und Offline-HTML-Export wurden aktualisiert, Treppeneffekte entfernt und eingebettete SVGs um rund 20 KB verschlankt.
+
 ## 0.6.6 — 2026.12.24 · Mneme Pro
 
 - Neues Melete-Emblem im Offline-HTML ergänzt (hell/dunkel).

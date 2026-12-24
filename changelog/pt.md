@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.6.7 — 2026.12.24 · Mneme Pro
+
+- O emblema da Melete foi refinado com um master vetorial limpo (anéis duplos estritamente concêntricos, curvas Bézier suaves e `currentColor` transparente com adaptação claro/escuro), atualizando `icon-180.png` e a exportação HTML offline, removendo serrilhados e reduzindo ~20 KB no SVG incorporado.
+
 ## 0.6.6 — 2026.12.24 · Mneme Pro
 
 - Novo emblema Melete adicionado ao HTML offline (claro/escuro).
