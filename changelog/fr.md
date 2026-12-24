@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 0.6.9 — 2026.12.25
+
+- Ajout du schéma JSON ouvert `extraStats` avec badges `Local` / `AI Estimate`, infobulles de méthode au survol dans le plugin et rendu épuré dans les images partagées.
+
 ## 0.6.8 — 2026.12.24 · Mneme Pro
 
 - L’emblème Melete sur la couverture de l’export HTML hors ligne passe de `28px` à `34px` pour mieux s’équilibrer avec le libellé `Melete`.

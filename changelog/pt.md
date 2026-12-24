@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.6.9 — 2026.12.25
+
+- Adicionado o esquema JSON aberto `extraStats` com selos `Local` / `AI Estimate`, dica de método ao passar o mouse no plugin e visualização limpa nas imagens compartilhadas.
+
 ## 0.6.8 — 2026.12.24 · Mneme Pro
 
 - O emblema Melete na capa da exportação HTML offline passou de `28px` para `34px` para melhor equilíbrio visual com o rótulo `Melete`.

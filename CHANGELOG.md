@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.9 — 2026.12.25
+
+### 中文
+
+- `free-review.mjs` 新增开放 JSON `extraStats`（「延伸统计」）规范化支持，兼容旧复盘数据。
+
+### English
+
+- Added open JSON `extraStats` normalization support in `free-review.mjs` with full backward compatibility for legacy reviews.
+
 ## 0.6.8 — 2026.12.24 · Mneme Pro
 
 ### 中文

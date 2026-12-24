@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.6.9 — 2026.12.25
+
+- Offenes JSON-Schema `extraStats` mit `Local` / `AI Estimate`-Badges, Hover-Erläuterung im Plugin und kompakter Darstellung in Teilen-Bildern ergänzt.
+
 ## 0.6.8 — 2026.12.24 · Mneme Pro
 
 - Das Melete-Emblem auf dem Cover des Offline-HTML-Exports wurde von `28px` auf `34px` vergrößert, um besser zum `Melete`-Label zu passen.

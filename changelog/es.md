@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.6.9 — 2026.12.25
+
+- Se añadió el esquema JSON abierto `extraStats` con etiquetas `Local` / `AI Estimate`, explicación al pasar el cursor en el plugin y vista limpia en las imágenes compartidas.
+
 ## 0.6.8 — 2026.12.24 · Mneme Pro
 
 - Se ajustó el emblema Melete en la portada del HTML sin conexión de `28px` a `34px` para equilibrarlo con la etiqueta `Melete`.

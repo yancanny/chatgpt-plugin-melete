@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.9 — 2026.12.25
+
+- Added the open `extraStats` JSON schema and card rendering: the plugin displays `Local` / `AI Estimate` badges with hover `?` methodology tooltips, while share images omit definition notes; legacy reviews remain fully compatible.
+
 ## 0.6.8 — 2026.12.24 · Mneme Pro
 
 - Adjusted the Melete emblem on the offline HTML export cover from `28px` to `34px` for better optical balance with the `Melete` label.
