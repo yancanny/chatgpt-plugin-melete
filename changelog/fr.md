@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 0.6.8 — 2026.12.24 · Mneme Pro
+
+- L’emblème Melete sur la couverture de l’export HTML hors ligne passe de `28px` à `34px` pour mieux s’équilibrer avec le libellé `Melete`.
+
 ## 0.6.7 — 2026.12.24 · Mneme Pro
 
 - L’emblème Melete a été affiné avec un master vectoriel propre (double anneau strictement concentrique, courbes de Bézier fluides et `currentColor` transparent adapté aux thèmes clair/sombre), mettant à jour `icon-180.png` et l’export HTML hors ligne, tout en éliminant les crénelages et en allégeant les SVG intégrés d’environ 20 Ko.

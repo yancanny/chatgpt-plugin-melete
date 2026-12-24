@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.8 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 协调离线 HTML 导出封面的 Melete 徽章尺寸（由 `28px` 调整为 `34px`），与旁侧 `Melete` 字标比例更和谐。
+
+### English
+
+- Adjusted the Melete emblem on the offline HTML export cover from `28px` to `34px` for better optical balance with the `Melete` label.
+
 ## 0.6.7 — 2026.12.24 · Mneme Pro
 
 ### 中文

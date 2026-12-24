@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.6.8 — 2026.12.24 · Mneme Pro
+
+- Se ajustó el emblema Melete en la portada del HTML sin conexión de `28px` a `34px` para equilibrarlo con la etiqueta `Melete`.
+
 ## 0.6.7 — 2026.12.24 · Mneme Pro
 
 - Se refinó el emblema de Melete con un maestro vectorial limpio (anillos dobles estrictamente concéntricos, curvas Bézier suaves y `currentColor` transparente adaptable a modo claro/oscuro), actualizando `icon-180.png` y la exportación HTML sin conexión, eliminando bordes dentados y reduciendo ~20 KB en SVG incrustado.
