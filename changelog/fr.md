@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 0.6.6 — 2026.12.24 · Mneme Pro
+
+- Ajout du nouvel emblème Melete dans le HTML hors ligne (clair/sombre).
+- Limites de l’Espace mémoire portées à 4 fils (8 étapes), 8 tiroirs, 10 fragments et 6 fils ouverts.
+- Bordures uniformes de 1px sur les mémos et indication de style naturel pour la revue libre.
+
 ## 0.6.5 — 2026.12.23 · Mneme Pro
 
 - Les neuf README expliquent l’installation de l’aperçu, le bilan local de Codex et le choix des éléments dans le chat.

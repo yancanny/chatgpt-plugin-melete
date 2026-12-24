@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.6 — 2026.12.24 · Mneme Pro
+
+- Added the new Melete emblem (inspired by *Female Figure with Crane and Squirrel*, CC0 1.0) to offline HTML export with automatic light/dark adaptation.
+- Raised Memory Space caps to 4 main threads (8 beats), 8 side drawers, 10 scraps, and 6 open ends.
+- Removed thick single-side border on memo cards in offline HTML for uniform 1px borders, and added a "write like a real person" cue for Free Review.
+
 ## 0.6.5 — 2026.12.23 · Mneme Pro
 
 - The nine READMEs now explain preview installation, local Codex reviews, and material selection in chat.

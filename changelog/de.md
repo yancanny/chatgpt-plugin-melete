@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 0.6.6 — 2026.12.24 · Mneme Pro
+
+- Neues Melete-Emblem im Offline-HTML ergänzt (hell/dunkel).
+- Obergrenzen im Erinnerungsraum auf 4 Hauptlinien (8 Stationen), 8 Nebenfächer, 10 Notizen und 6 offene Enden erhöht.
+- Einheitliche 1px-Rahmen bei Notizkarten und kurzer Hinweis für natürlichen Ton in der freien Nachlese.
+
 ## 0.6.5 — 2026.12.23 · Mneme Pro
 
 - Die neun READMEs erklären die Installation der Vorschau, den lokalen Codex-Rückblick und die Materialauswahl im Chat.

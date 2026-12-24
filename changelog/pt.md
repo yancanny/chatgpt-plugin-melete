@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.6.6 — 2026.12.24 · Mneme Pro
+
+- Novo emblema Melete adicionado ao HTML offline (claro/escuro).
+- Limites do Espaço de memória ampliados para 4 linhas (8 etapas), 8 gavetas, 10 fragmentos e 6 pendências.
+- Bordas uniformes de 1px nos cartões de nota e orientação breve de tom natural na revisão livre.
+
 ## 0.6.5 — 2026.12.23 · Mneme Pro
 
 - Os nove README explicam a instalação da prévia, a revisão local do Codex e a seleção de material no chat.
