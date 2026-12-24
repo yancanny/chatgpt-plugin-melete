@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.6 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 同步 Melete 新徽章（参照 CC0 雕塑《仕女与鹤、松鼠》头部沉思侧影）到离线 HTML 导出，深浅色自适应。
+- 记忆空间上限放宽为主线 4 条（节点 8 个）、支线 8 条、碎片 10 条、未完线头 6 条。
+- 离线 HTML 移除便笺卡片单边粗「月牙边」，统一等宽细描边；自由复盘提示词补充「语言像真人写的。」
+
+### English
+
+- Added the new Melete emblem (inspired by *Female Figure with Crane and Squirrel*, CC0 1.0) to offline HTML export with automatic light/dark adaptation.
+- Raised Memory Space caps to 4 main threads (8 beats), 8 side drawers, 10 scraps, and 6 open ends.
+- Removed thick single-side border on memo cards in offline HTML for uniform 1px borders, and added a "write like a real person" cue for Free Review.
+
 ## 0.6.5 — 2026.12.23 · Mneme Pro
 
 ### 中文
