@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.6.10 — 2026.12.25
+
+- Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.
+
 ## 0.6.9 — 2026.12.25
 
 - Adicionado o esquema JSON aberto `extraStats` com selos `Local` / `AI Estimate`, dica de método ao passar o mouse no plugin e visualização limpa nas imagens compartilhadas.

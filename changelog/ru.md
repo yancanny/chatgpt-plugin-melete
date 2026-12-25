@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.6.10 — 2026.12.25
+
+- Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.
+
 ## 0.6.9 — 2026.12.25
 
 - Добавлена открытая JSON-схема `extraStats` с метками источника, подсказками методики при наведении в плагине и чистым видом на карточках для публикации.

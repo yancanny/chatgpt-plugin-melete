@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.10 — 2026.12.25
+
+- Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.
+
 ## 0.6.9 — 2026.12.25
 
 - Added the open `extraStats` JSON schema and card rendering: the plugin displays `Local` / `AI Estimate` badges with hover `?` methodology tooltips, while share images omit definition notes; legacy reviews remain fully compatible.

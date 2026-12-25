@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.10 — 2026.12.25
+
+### 中文
+
+- 修复 `ui.html` 中 `.mel-kp-memo` 与 `.mel-kp-memo-moment` 两处圆角单侧粗边的月牙瑕疵，并同步本机 Codex 缓存。
+
+### English
+
+- Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.
+
 ## 0.6.9 — 2026.12.25
 
 ### 中文

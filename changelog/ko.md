@@ -1,5 +1,9 @@
 # 변경 기록
 
+## 0.6.10 — 2026.12.25
+
+- Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.
+
 ## 0.6.9 — 2026.12.25
 
 - 확장 통계(`extraStats`) JSON 스키마와 카드를 추가해 플러그인에서는 마우스오버로 산출 기준을 확인하고, 공유 이미지에서는 간결하게 표시합니다.
