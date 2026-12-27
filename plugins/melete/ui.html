@@ -4934,8 +4934,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
           var pLines = [fls.privacyLine1, fls.privacyLine2, fls.privacyLine3].filter(Boolean);
           if (!pLines.length) {
             pLines = state.lang === 'zh'
-              ? ['仅使用公开三域的脱敏事件与精选短原话，绝不包含「自我观察」。', '为了保留真实的品味与语气，卡片中可能会出现公开对话里的短原话；外发前请留意。', '关闭或生成失败时不留空页，不影响常规报告。']
-              : ['Uses only redacted events and curated short quotes from public domains; never includes Self-Observation.', 'Short public quotes may appear to keep taste and voice concrete; check before sharing.', 'Turning this off or a failure never leaves a blank tab.'];
+              ? ['基于本期脱敏记录生成；可能包含短原话及对状态、情绪或健康的猜测（均标明为猜测；健康内容标注「非医疗诊断」，请以医生诊断为准）。', '为了保留真实的品味与语气，卡片中可能会出现对话里的短原话；外发前请留意。', '关闭或生成失败时不留空页，不影响常规报告。']
+              : ['Generated from redacted records; may include short quotes and mood/health guesses (marked as guesses with a non-medical-advice badge).', 'Short quotes may appear to keep taste and voice concrete; check before sharing.', 'Turning this off or a failure never leaves a blank tab.'];
           }
           var cb = el('input', {
             type: 'checkbox',

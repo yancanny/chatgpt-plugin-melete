@@ -1,6 +1,18 @@
 # Changelog
 
 
+## 0.6.12 — 2026.12.28
+
+### 中文
+
+- 同步最新 `plugins/melete/free-review.mjs`：允许带原话依据的状态/情绪/健康猜测并自动标注淡色「非医疗诊断」角标及免责声明。
+- 更新 `plugins/melete/ui.html` 的自由复盘隐私提示与分享文案以保持三端口径一致。
+
+### English
+
+- Synced updated `plugins/melete/free-review.mjs`: allows evidence-backed mood/state/health guesses with automatic subtle "Not medical advice" badges and medical disclaimer.
+- Updated Free Review privacy copy and share hints in `plugins/melete/ui.html` for parity across hosts.
+
 ## 0.6.11 — 2026.12.27
 
 ### 中文
