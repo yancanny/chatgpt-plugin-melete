@@ -1,5 +1,11 @@
 # Changelog
 
+
+## 0.6.11 — 2026.12.27
+
+- Removed the outer double rings from the portrait emblem, re-framed to `viewBox="104 158 1000 1000"`, balanced sizes across hero, cover, share footer, and offline HTML headers, and regenerated `icon-180.png`.
+- Upgraded author-owned code license from MITNC-1.0 to MITNC-1.1 (`LicenseRef-MITNC-1.1`). Lens and written specs remain CC BY 4.0.
+
 ## 0.6.10 — 2026.12.25
 
 - Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.

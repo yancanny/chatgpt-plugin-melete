@@ -1,5 +1,11 @@
 # История изменений
 
+
+## 0.6.11 — 2026.12.27
+
+- Убраны внешние двойные кольца эмблемы, выполнен рефрейминг в `viewBox="104 158 1000 1000"`, выровнены размеры в интерфейсе и оффлайн-HTML, пересобран `icon-180.png`.
+- Лицензия авторского кода обновлена с MITNC-1.0 на MITNC-1.1 (`LicenseRef-MITNC-1.1`). Вклад по Apache-2.0 и Lens CC BY 4.0 сохранены без изменений.
+
 ## 0.6.10 — 2026.12.25
 
 - Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.

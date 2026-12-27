@@ -1,5 +1,11 @@
 # 更新履歴
 
+
+## 0.6.11 — 2026.12.27
+
+- エンブレムの人物外周の二重リングを削除し、`viewBox="104 158 1000 1000"` に再調整して各所のサイズバランスを整えました。`icon-180.png` も更新しました。
+- 作者開発コードのライセンスを MITNC-1.0 から MITNC-1.1（`LicenseRef-MITNC-1.1`）に更新しました。既存の Apache-2.0 貢献と CC BY 4.0 の Lens は変更ありません。
+
 ## 0.6.10 — 2026.12.25
 
 - Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.

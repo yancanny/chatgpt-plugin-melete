@@ -1,5 +1,11 @@
 # Registro de cambios
 
+
+## 0.6.11 — 2026.12.27
+
+- Se eliminaron los anillos exteriores del emblema, se reencuadró a `viewBox="104 158 1000 1000"`, se equilibraron los tamaños en encabezado, portada, pie de exportación y HTML sin conexión, y se regeneró `icon-180.png`.
+- Se actualizó la licencia del código propio de MITNC-1.0 a MITNC-1.1 (`LicenseRef-MITNC-1.1`). Las contribuciones Apache-2.0 y Lens CC BY 4.0 se mantienen sin cambios.
+
 ## 0.6.10 — 2026.12.25
 
 - Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.

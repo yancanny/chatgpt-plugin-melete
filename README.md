@@ -50,7 +50,7 @@ codex plugin add melete@melete-desktop
 
 ## License
 
-- Code: starting from v0.2.0, license switched from Apache-2.0 to **MITNC-1.0** (custom source-available license, `LicenseRef-MITNC-1.0`; see `LICENSE`, `NOTICE`). Prior Apache-2.0 releases and copies retain their original Apache-2.0 authorization.
+- Code: starting from v0.2.0, license switched from Apache-2.0 to **MITNC-1.1** (custom source-available license, `LicenseRef-MITNC-1.1`; see `LICENSE`, `NOTICE`). Prior Apache-2.0 releases and copies retain their original Apache-2.0 authorization.
 - Melete Lens & documentation: CC-BY-4.0
 
 ## Choose your Melete

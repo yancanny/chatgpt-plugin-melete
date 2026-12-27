@@ -40,7 +40,7 @@ codex plugin add melete@melete-desktop
 
 ## 라이선스
 
-코드: v0.2.0부터 Apache-2.0에서 MITNC-1.0(커스텀 소스 공개 라이선스, `LicenseRef-MITNC-1.0`)으로 전환 · 도표/문서: CC-BY-4.0(기존 Apache-2.0 배포본 권한 유지)
+코드: v0.2.0부터 Apache-2.0에서 MITNC-1.1(커스텀 소스 공개 라이선스, `LicenseRef-MITNC-1.1`)으로 전환 · 도표/문서: CC-BY-4.0(기존 Apache-2.0 배포본 권한 유지)
 
 ## 나에게 맞는 Melete 선택하기
 

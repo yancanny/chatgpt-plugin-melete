@@ -34,7 +34,7 @@ codex plugin add melete@melete-desktop
 
 ## Licence
 
-Code : dès v0.2.0 passage d’Apache-2.0 à MITNC-1.0 (licence personnalisée à code source disponible, `LicenseRef-MITNC-1.0` ; les versions antérieures gardent Apache-2.0) · Documentation et grille : CC-BY-4.0
+Code : dès v0.2.0 passage d’Apache-2.0 à MITNC-1.1 (licence personnalisée à code source disponible, `LicenseRef-MITNC-1.1` ; les versions antérieures gardent Apache-2.0) · Documentation et grille : CC-BY-4.0
 
 ## Choisissez votre Melete
 

@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+
+## 0.6.11 — 2026.12.27
+
+- Die äußeren Doppelringe des Emblems wurden entfernt, der Ausschnitt auf `viewBox="104 158 1000 1000"` neu ausgerichtet, Größen im UI und HTML-Export harmonisiert und `icon-180.png` neu erzeugt.
+- Die Lizenz für eigenen Code wurde von MITNC-1.0 auf MITNC-1.1 (`LicenseRef-MITNC-1.1`) aktualisiert. Bestehende Apache-2.0-Beiträge und CC BY 4.0 Lens bleiben unverändert.
+
 ## 0.6.10 — 2026.12.25
 
 - Fixed two rounded-corner left-border crescent artifacts (`.mel-kp-memo` and `.mel-kp-memo-moment`) in `ui.html`.

@@ -50,7 +50,7 @@ codex plugin add melete@melete-desktop
 
 ## 许可
 
-- 代码：自 v0.2.0 起许可证从 Apache-2.0 切换为 **MITNC-1.0**（自定义源码可用许可，`LicenseRef-MITNC-1.0`，见 `LICENSE`、`NOTICE`）；此前按 Apache-2.0 发布的旧版与副本仍保留原授权。
+- 代码：自 v0.2.0 起许可证从 Apache-2.0 切换为 **MITNC-1.1**（自定义源码可用许可，`LicenseRef-MITNC-1.1`，见 `LICENSE`、`NOTICE`）；此前按 Apache-2.0 发布的旧版与副本仍保留原授权。
 - 照见图谱与文档：CC-BY-4.0
 
 ## 选择适合你的 Melete

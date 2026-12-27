@@ -41,7 +41,7 @@ codex plugin add melete@melete-desktop
 
 ## ライセンス
 
-コード: v0.2.0 より Apache-2.0 から MITNC-1.0（独自のソース公開ライセンス、`LicenseRef-MITNC-1.0`）へ切替 ／ 図譜・ドキュメント: CC-BY-4.0（旧 Apache-2.0 版の許諾は維持）
+コード: v0.2.0 より Apache-2.0 から MITNC-1.1（独自のソース公開ライセンス、`LicenseRef-MITNC-1.1`）へ切替 ／ 図譜・ドキュメント: CC-BY-4.0（旧 Apache-2.0 版の許諾は維持）
 
 ## 自分に合う Melete を選ぶ
 
