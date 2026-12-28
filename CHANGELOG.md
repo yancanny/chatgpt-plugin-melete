@@ -1,6 +1,20 @@
 # Changelog
 
 
+## 0.6.13 — 2026.12.29
+
+### 中文
+
+- 同步 `plugins/melete/memory-space.js`：支持按活跃时段分桶加权采样、一次性测试回执降权与 `headline` 主脉络提示，适配 `works` 与 `stages` 结构。
+- 更新 `plugins/melete/export.mjs`：自画像展签改为等尺寸无边框双色分层（浅 `#f6f0e3` / 深 `#252a33`），移除 `slot · badge` 叠词。
+- 清理 9 语 README 与 `plugins/melete/ui.html` 内残留的 `0.6.5` 旧版本引用，统一同步为 `0.6.13` 预发布版本。
+
+### English
+
+- Synced `plugins/melete/memory-space.js` with proportional time-bucket sampling, probe-noise downweighting, single-arc `headline` guidance, and `works`/`stages` support.
+- Updated `plugins/melete/export.mjs` so Self Portrait plaques render as equal-size borderless dual-mode tiles (`#f6f0e3` / `#252a33`) without stacked `slot · badge` labels.
+- Cleaned stale `0.6.5` references across all 9 READMEs and `plugins/melete/ui.html`, aligning everything to pre-release `0.6.13`.
+
 ## 0.6.12 — 2026.12.28
 
 ### 中文

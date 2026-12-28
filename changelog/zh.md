@@ -1,6 +1,12 @@
 # 更新日志
 
 
+## 0.6.13 — 2026.12.29
+
+- 同步 `plugins/melete/memory-space.js`：支持按活跃时段分桶加权采样、一次性测试回执降权与 `headline` 主脉络提示，适配 `works` 与 `stages` 结构。
+- 更新 `plugins/melete/export.mjs`：自画像展签改为等尺寸无边框双色分层（浅 `#f6f0e3` / 深 `#252a33`），移除 `slot · badge` 叠词。
+- 清理 9 语 README 与 `plugins/melete/ui.html` 内残留的 `0.6.5` 旧版本引用，统一同步为 `0.6.13` 预发布版本。
+
 ## 0.6.11 — 2026.12.27
 
 - 移除徽标人像外圈双圆环，重设 `viewBox="104 158 1000 1000"` 并协调题头、封面、分享长图页脚与离线 HTML 各处尺寸；同步更新 `icon-180.png`。

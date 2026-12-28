@@ -4,7 +4,7 @@
 
 **Melete**는 현재 대화에서 직접 선택한 협업 구간을 「나 → AI」「AI → 나」「사회와 함께」「자기 자신」 네 영역으로 돌아보고, 다음에 시도할 작은 실험 한 가지를 정리해 주는 로컬 도구입니다.
 
-> **Melete 2026.12.23 · Mneme Pro · 0.6.5 · 개발 미리 보기**
+> **Melete 2026.12.23 · Mneme Pro · 0.6.13 · 개발 미리 보기**
 
 ## 대상 환경 및 검증 상태
 
@@ -17,14 +17,14 @@
 
 - **Node.js** (v22 이상 권장, Node.js 24 검증). 외부 런타임 패키지 불필요.
 
-**Codex CLI · `v0.6.5` 태그 미리 보기**
+**Codex CLI · `v0.6.13` 태그 미리 보기**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.5
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.13
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.5.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.13.html`
 
 ## 처음 사용하기와 자료 선택
 

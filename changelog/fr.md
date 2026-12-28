@@ -1,6 +1,12 @@
 # Journal des changements
 
 
+## 0.6.13 — 2026.12.29
+
+- Synchronisation de `memory-space.js` avec échantillonnage par tranches temporelles, atténuation du bruit de tests et support `works`/`stages`.
+- Dans `export.mjs`, les cartels d’autoportrait deviennent sans bordure à taille égale (`#f6f0e3` / `#252a33`).
+- Mise à jour des anciennes références `0.6.5` vers `0.6.13` dans les 9 README et `ui.html`.
+
 ## 0.6.11 — 2026.12.27
 
 - Suppression des doubles anneaux extérieurs de l’emblème, recadrage en `viewBox="104 158 1000 1000"`, rééquilibrage des tailles dans l’interface et les exports HTML hors ligne, et régénération de `icon-180.png`.

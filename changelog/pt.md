@@ -1,6 +1,12 @@
 # Registro de alterações
 
 
+## 0.6.13 — 2026.12.29
+
+- `memory-space.js` sincronizado com amostragem por janelas temporais, redução de ruído de testes e suporte a `works`/`stages`.
+- Em `export.mjs`, as placas de autorretrato passam a cartões sem borda de mesmo tamanho (`#f6f0e3` / `#252a33`).
+- Referências antigas `0.6.5` atualizadas para `0.6.13` nos 9 READMEs e em `ui.html`.
+
 ## 0.6.11 — 2026.12.27
 
 - Removidos os anéis duplos externos do emblema, reajustado para `viewBox="104 158 1000 1000"`, tamanhos equilibrados na interface e HTML offline, e `icon-180.png` regenerado.

@@ -1,6 +1,12 @@
 # Änderungsprotokoll
 
 
+## 0.6.13 — 2026.12.29
+
+- `memory-space.js` auf zeitliche Bucket-Stichproben, geringere Test-Rauschgewichtung und `works`/`stages` aktualisiert.
+- Selbstporträt-Etiketten in `export.mjs` auf rahmenlose gleich große Karten (`#f6f0e3` / `#252a33`) umgestellt.
+- Veraltete `0.6.5`-Angaben in allen 9 READMEs und `ui.html` auf `0.6.13` aktualisiert.
+
 ## 0.6.11 — 2026.12.27
 
 - Die äußeren Doppelringe des Emblems wurden entfernt, der Ausschnitt auf `viewBox="104 158 1000 1000"` neu ausgerichtet, Größen im UI und HTML-Export harmonisiert und `icon-180.png` neu erzeugt.

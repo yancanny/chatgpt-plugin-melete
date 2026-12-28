@@ -1,6 +1,12 @@
 # Changelog
 
 
+## 0.6.13 — 2026.12.29
+
+- Synced `plugins/melete/memory-space.js` with proportional time-bucket sampling, probe-noise downweighting, single-arc `headline` guidance, and `works`/`stages` support.
+- Updated `plugins/melete/export.mjs` so Self Portrait plaques render as equal-size borderless dual-mode tiles (`#f6f0e3` / `#252a33`) without stacked `slot · badge` labels.
+- Cleaned stale `0.6.5` references across all 9 READMEs and `plugins/melete/ui.html`, aligning everything to pre-release `0.6.13`.
+
 ## 0.6.11 — 2026.12.27
 
 - Removed the outer double rings from the portrait emblem, re-framed to `viewBox="104 158 1000 1000"`, balanced sizes across hero, cover, share footer, and offline HTML headers, and regenerated `icon-180.png`.
