@@ -2107,7 +2107,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '取消',
       clearDone: '已清空本插件记录。',
       settingsChangelog: '更新日志',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "离线 HTML 可显示记忆空间、AI 的信和自画像展签。来信中的线稿礼物随浅深主题清晰显示，分享长图每组最多九页。",
@@ -2229,7 +2229,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancel',
       clearDone: 'Plugin records cleared.',
       settingsChangelog: 'Changelog',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "Offline HTML can show Memory Space, a Letter from AI, and Self-portrait placards. Outline gifts follow the light or dark theme, and share-image sets run to nine pages.",
@@ -2351,7 +2351,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'キャンセル',
       clearDone: 'プラグイン記録を消去しました。',
       settingsChangelog: '更新履歴',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "オフライン HTML で記憶の空間、AI からの手紙、自画像の展示ラベルを表示できます。贈り物の線画は明暗両モードに対応し、共有画像は最大9ページです。",
@@ -2473,7 +2473,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '취소',
       clearDone: '플러그인 기록을 모두 지웠습니다.',
       settingsChangelog: '변경 기록',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "오프라인 HTML에서 기억 공간, AI의 편지, 자화상 전시 문구를 볼 수 있습니다. 선물 그림은 밝고 어두운 모드에서 모두 보이며 공유 이미지는 최대 9페이지입니다.",
@@ -2595,7 +2595,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros del plugin borrados.',
       settingsChangelog: 'Registro de cambios',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "El HTML sin conexión puede incluir el Espacio de memoria, la carta de la IA y las cartelas del autorretrato. Los regalos se ven con ambos temas y cada serie de imágenes tiene hasta nueve páginas.",
@@ -2717,7 +2717,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Annuler',
       clearDone: 'Données du plugin effacées.',
       settingsChangelog: 'Journal des changements',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "Le HTML hors ligne peut réunir l’Espace mémoire, la lettre de l’IA et les cartels de l’autoportrait. Les cadeaux restent lisibles dans les deux thèmes et les séries d’images comptent jusqu’à neuf pages.",
@@ -2839,7 +2839,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Abbrechen',
       clearDone: 'Plugin-Aufzeichnungen gelöscht.',
       settingsChangelog: 'Änderungsprotokoll',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "Offline-HTML kann den Erinnerungsraum, den KI-Brief und Schilder zum Selbstporträt zeigen. Gezeichnete Geschenke bleiben in hellen und dunklen Designs sichtbar. Bildserien umfassen bis zu neun Seiten.",
@@ -2961,7 +2961,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Отмена',
       clearDone: 'Записи плагина очищены.',
       settingsChangelog: 'История изменений',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "В офлайн-HTML можно включить пространство памяти, письмо ИИ и подписи к автопортрету. Подарки видны в обеих темах, а в наборе изображений — до девяти страниц.",
@@ -3083,7 +3083,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros do plugin limpos.',
       settingsChangelog: 'Registro de alterações',
-      changelogVer: '0.6.13',
+      changelogVer: '0.6.14',
       changelogDate: '2026-12-29',
       changelogItems: [
         "O HTML offline pode mostrar Espaço de memória, carta da IA e legendas do autorretrato. Os presentes ficam visíveis nos dois temas e cada série de imagens tem até nove páginas.",
@@ -4420,12 +4420,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
               el('button', { type: 'button', style: { width: (100 - (c.left.percent || 50)) + '%' }, onClick: function () { setKs(sk, 'right'); }, text: c.right.label || '' })
             ]));
             kids.push(el('div', { className: 'mel-kp-chips' }, (c.left.items || []).map(function (x) { return el('span', { className: sd === 'left' ? 'on' : '', text: x }); }).concat((c.right.items || []).map(function (x) { return el('span', { className: sd === 'right' ? 'on' : '', text: x }); }))));
-          } else if (t === 'pills' && Array.isArray(c.items)) {
-            var doneMap = getKs(sk, {});
-            kids.push(el('div', null, c.items.map(function (x, i) {
-              var on = Boolean(doneMap[i]);
-              return el('button', { type: 'button', className: 'mel-kp-pill' + (on ? ' done' : ''), onClick: function () { var next = Object.assign({}, doneMap); next[i] = !on; setKs(sk, next); }, text: (on ? '✓ ' : '× ') + String(x || '') });
-            })));
           } else if (t === 'timeline' && Array.isArray(c.items)) {
             var ti = getKs(sk, 0);
             kids.push(el('div', { className: 'mel-free-tl' }, [el('ol', null, c.items.map(function (it, i) {
@@ -4586,16 +4580,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
           freeKids.push(el('div', { className: 'mel-free-tl' }, tKids));
         }
       });
-      if (freeObj.profileCard && freeObj.profileCard.items && freeObj.profileCard.items.length) {
-        var pcKids = [el('h4', { className: 'mel-free-profile-h', text: freeObj.profileCard.heading || fl.cardHeading })];
-        freeObj.profileCard.items.forEach(function (it) {
-          var row = [];
-          if (it.label) row.push(el('b', { text: it.label }));
-          row.push(el('span', { text: it.text }));
-          pcKids.push(el('div', { className: 'mel-free-profile-item' }, row));
-        });
-        freeKids.push(el('aside', { className: 'mel-free-profile' }, pcKids));
-      }
       freeKids.push(el('p', { className: 'mel-free-attr', text: fl.attr }));
       panel.appendChild(el('article', { className: 'mel-card mel-free-card', 'data-melete-free-page': 'true' }, freeKids));
       }

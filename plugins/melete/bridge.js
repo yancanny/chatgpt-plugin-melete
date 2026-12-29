@@ -12,15 +12,15 @@
  ru:'Разбери на русском языке выбранные мной материалы этой беседы и сохрани отчёт на устройстве.'
  }
  const freeOn={
-  zh:'同时在同一轮 save_review 中附上自由复盘（freeReview：基于本次选定脱敏材料的自由正文 blocks 及有依据的固定展示模块 profileCard；无依据则省略该卡，不把私密自我观察或敏感信息写入），不要额外追问风格。',
-  en:'In the same save_review call, also include freeReview (free-form prose blocks from the selected redacted material plus an optional grounded profileCard; omit profileCard if unsupported, keep private self-observations out, and do not ask follow-up style questions).',
-  ja:'同じ save_review 呼び出しに freeReview（選んだ匿名化資料に基づく自由記述 blocks と根拠のある任意 profileCard。私的な自己観察は入れず、スタイル確認の追加質問はしない）も含めてください。',
-  ko:'같은 save_review 호출에 freeReview(선택한 익명화 자료 기반의 자유 본문 blocks와 근거 있는 선택적 profileCard; 사적 자기 관찰 제외, 스타일 추가 질문 금지)도 함께 담아 주세요.',
-  fr:'Dans le même appel save_review, ajoute aussi freeReview (texte libre en blocks à partir de ma sélection anonymisée et profileCard facultative si fondée, sans observations privées I et sans question supplémentaire de style).',
-  de:'Füge im selben save_review-Aufruf auch freeReview hinzu (freie Prosa-Blocks aus meiner anonymisierten Auswahl plus optionale fundierte profileCard, ohne private I-Beobachtungen und ohne Stil-Rückfragen).',
-  es:'En la misma llamada a save_review incluye también freeReview (texto libre en blocks a partir de mi selección anonimizada y profileCard opcional si tiene base, sin observaciones privadas I ni preguntas extra de estilo).',
-  pt:'Na mesma chamada de save_review inclua também freeReview (prosa livre em blocks com base na minha seleção anonimizada e profileCard opcional se houver base, sem observações privadas I nem perguntas extras de estilo).',
-  ru:'В том же вызове save_review добавь freeReview (свободный текст в blocks на основе выбранного обезличенного материала и необязательную profileCard при наличии оснований, без личных наблюдений I и дополнительных вопросов о стиле).'
+  zh:'同时在同一轮 save_review 中附上万花筒自由复盘（freeReview：基于本次选定脱敏材料的 tasteProfile、cards 与可选 selfPortrait / memo，不把私密自我观察或敏感信息写入），不要额外追问风格。',
+  en:'In the same save_review call, also include kaleidoscope freeReview (tasteProfile, cards, and optional selfPortrait / memo from the selected redacted material; keep private self-observations out, and do not ask follow-up style questions).',
+  ja:'同じ save_review 呼び出しに万華鏡 freeReview（選んだ匿名化資料に基づく tasteProfile、cards、任意の selfPortrait / memo。私的な自己観察は入れず、スタイル確認の追加質問はしない）も含めてください。',
+  ko:'같은 save_review 호출에 만화경 freeReview(선택한 익명화 자료 기반의 tasteProfile, cards 및 선택적 selfPortrait / memo; 사적 자기 관찰 제외, 스타일 추가 질문 금지)도 함께 담아 주세요.',
+  fr:'Dans le même appel save_review, ajoute aussi un freeReview kaléidoscope (tasteProfile, cards et selfPortrait / memo facultatifs à partir de ma sélection anonymisée, sans observations privées I et sans question supplémentaire de style).',
+  de:'Füge im selben save_review-Aufruf auch ein Kaleidoskop-freeReview hinzu (tasteProfile, cards sowie optionale selfPortrait / memo aus meiner anonymisierten Auswahl, ohne private I-Beobachtungen und ohne Stil-Rückfragen).',
+  es:'En la misma llamada a save_review incluye también freeReview caleidoscopio (tasteProfile, cards y selfPortrait / memo opcionales a partir de mi selección anonimizada, sin observaciones privadas I ni preguntas extra de estilo).',
+  pt:'Na mesma chamada de save_review inclua também freeReview caleidoscópio (tasteProfile, cards e selfPortrait / memo opcionais com base na minha seleção anonimizada, sem observações privadas I nem perguntas extras de estilo).',
+  ru:'В том же вызове save_review добавь freeReview-калейдоскоп (tasteProfile, cards и необязательные selfPortrait / memo на основе выбранного обезличенного материала, без личных наблюдений I и дополнительных вопросов о стиле).'
  }
  const freeOff={
   zh:'本次已关闭自由复盘，请省略 freeReview。',

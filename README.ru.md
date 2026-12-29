@@ -4,7 +4,7 @@
 
 **Melete** помогает разобрать явно выбранный вами фрагмент диалога по четырём направлениям (**Вы → ИИ**, **ИИ → Вы**, **С миром**, **Вы сами**) и выбрать один небольшой проверяемый эксперимент на следующий раз.
 
-> **Melete 2026.12.23 · Mneme Pro · 0.6.13 · Версия для предварительного просмотра**
+> **Melete 2026.12.30 · Mneme Pro · 0.6.14 · Версия для предварительного просмотра**
 
 ## Целевые клиенты и статус проверки
 
@@ -17,14 +17,14 @@
 
 - **Node.js** (рекомендуется v22+; проверено на Node.js 24). Нулевые runtime-зависимости.
 
-**Codex CLI · предварительная версия по тегу `v0.6.13`**
+**Codex CLI · предварительная версия по тегу `v0.6.14`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.13
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.14
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.13.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.14.html`
 
 ## Первое использование, хранение и удаление
 

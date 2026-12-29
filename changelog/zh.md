@@ -1,5 +1,9 @@
 # 更新日志
 
+## 0.6.14 — 2026.12.30
+
+- 同步三端减负与隐私修复：移除 `memoryEdits`、停用卡片（`modeMeter / dotMatrix / pills`）与旧 `blocks / profileCard / shareBlocks` 兼容逻辑，更新 `bridge.js` 九语提示与 `SKILL.md`、`export.mjs` 公开推导为万花筒 `cards`，并恢复 `local-sc-` 私有碎片公开导出过滤。
+- 同步更新 9 语 README、`ui.html` 版本引用与插件清单至 `0.6.14` 预发布版本。
 
 ## 0.6.13 — 2026.12.29
 

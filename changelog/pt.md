@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.6.14 — 2026.12.30
+
+- Removidos `memoryEdits`, tipos descontinuados (`modeMeter / dotMatrix / pills`) e a antiga compatibilidade `blocks / profileCard / shareBlocks`, unificando em cartões caleidoscópio `cards` e restaurando o filtro `local-sc-` na exportação pública.
+- Todos os 9 READMEs, `ui.html` e o manifesto do plugin foram atualizados para a prévia `0.6.14`.
 
 ## 0.6.13 — 2026.12.29
 

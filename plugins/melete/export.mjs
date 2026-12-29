@@ -29,14 +29,14 @@ function splitCardBody(c){
 function buildPublicFreeReviewFromCards(publicCards,lang){
  if(!Array.isArray(publicCards)||!publicCards.length)return null
  const fl=freeReviewLabels(lang)
- const blocks=publicCards.slice(0,8).map((c,i)=>{
+ const cards=publicCards.slice(0,8).map((c,i)=>{
   const {ev,rest}=splitCardBody(c)
   const summary=rest[0]||ev||''
-  const text=[c.title,summary].filter(Boolean).join('：')
-  return text?{type:'prose',priority:i<3?1:2,text}:null
+  if(!summary&&!c.title)return null
+  return {type:'note',priority:i<3?1:2,title:c.title||fl.tab,text:summary||c.title}
  }).filter(Boolean)
- if(!blocks.length)return null
- return normalizeFreeReview({title:fl.tab,blocks})
+ if(!cards.length)return null
+ return normalizeFreeReview({title:fl.tab,cards})
 }
 
 export function exportReport(dir,r,format,lang,labels,images,opts={}){

@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 0.6.14 — 2026.12.30
+
+- `memoryEdits`, entfernte Kartentypen (`modeMeter / dotMatrix / pills`) und alte `blocks / profileCard / shareBlocks`-Kompatibilität entfernt, auf Kaleidoskop-`cards` vereinheitlicht und den `local-sc-`-Filter beim öffentlichen Export wiederhergestellt.
+- Alle 9 READMEs, `ui.html` und das Plugin-Manifest auf Vorabversion `0.6.14` aktualisiert.
 
 ## 0.6.13 — 2026.12.29
 

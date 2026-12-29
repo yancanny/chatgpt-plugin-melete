@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.14 — 2026.12.30
+
+### 中文
+
+- 同步三端减负与隐私修复：移除 `memoryEdits`、停用卡片（`modeMeter / dotMatrix / pills`）与旧 `blocks / profileCard / shareBlocks` 兼容逻辑，更新 `bridge.js` 九语提示与 `SKILL.md`、`export.mjs` 公开推导为万花筒 `cards`，并恢复 `local-sc-` 私有碎片公开导出过滤。
+- 同步更新 9 语 README、`ui.html` 版本引用与插件清单至 `0.6.14` 预发布版本。
+
+### English
+
+- Synced cross-repo slimming and privacy fix: removed `memoryEdits`, retired card types (`modeMeter / dotMatrix / pills`), and old `blocks / profileCard / shareBlocks` compatibility logic; updated 9-language prompts in `bridge.js`, `SKILL.md`, and public derivation in `export.mjs` to kaleidoscope `cards`, and restored `local-sc-` private scrap filtering on public exports.
+- Updated all 9 READMEs, `ui.html` changelog markers, and plugin metadata to pre-release `0.6.14`.
 
 ## 0.6.13 — 2026.12.29
 

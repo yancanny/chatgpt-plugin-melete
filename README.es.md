@@ -4,7 +4,7 @@
 
 **Melete** te ayuda a revisar un fragmento de conversación elegido explícitamente por ti en cuatro ámbitos (**Tú → IA**, **IA → Tú**, **Con el mundo**, **Tú mismo**) y proponer un pequeño experimento verificable para la próxima vez.
 
-> **Melete 2026.12.23 · Mneme Pro · 0.6.13 · Vista previa de desarrollo**
+> **Melete 2026.12.30 · Mneme Pro · 0.6.14 · Vista previa de desarrollo**
 
 ## Plataformas objetivo y estado de verificación
 
@@ -17,14 +17,14 @@ Dirigido a **ChatGPT Desktop (Work)** y **Codex** mediante `.agents/plugins/mark
 
 - **Node.js** (v22+; probado en Node.js 24). Sin dependencias de ejecución.
 
-**Codex CLI · vista previa desde la etiqueta `v0.6.13`**
+**Codex CLI · vista previa desde la etiqueta `v0.6.14`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.13
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.14
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.13.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.14.html`
 
 ## Primer uso, guardado local y desinstalación
 

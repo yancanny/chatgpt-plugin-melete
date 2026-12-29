@@ -151,12 +151,12 @@ test('freeReview persistence, unknown layout fallback, card-only resilience, cov
   freeReview:{
    title:'这一段的纹理',
    subtitle:'基于本次选定对话的自由复盘',
-   blocks:[
-    {type:'prose',text:'你在这段对话里先摆出事实，再决定要不要改动。'},
-    {type:'future-experimental-layout',caption:'未知版式里的正文也会安全回退，不会丢失。'},
-    {type:'callout',label:'留意到的瞬间',text:'核对完数字之前没有急着同意。'}
+   cards:[
+    {type:'note',title:'先摆事实',text:'你在这段对话里先摆出事实，再决定要不要改动。'},
+    {type:'future-experimental-layout',title:'未知卡片',caption:'未知版式里的正文也会安全回退，不会丢失。'},
+    {type:'note',title:'留意到的瞬间',text:'核对完数字之前没有急着同意。'}
    ],
-   profileCard:{heading:'几点印象',items:[{label:'习惯',text:'先核对再拍板。'}]}
+   tasteProfile:{heading:'几点印象',items:[{label:'习惯',text:'先核对再拍板。'}]}
   }
  }
  const cardOnly={
@@ -170,8 +170,8 @@ test('freeReview persistence, unknown layout fallback, card-only resilience, cov
  const recRich=list._meta.reports.find(r=>r.id===savedRich.structuredContent.id)
  const recCardOnly=list._meta.reports.find(r=>r.id===savedCardOnly.structuredContent.id)
  assert.ok(recRich.freeReview)
- assert.equal(recRich.freeReview.blocks[1].type,'prose')
- assert.match(recRich.freeReview.blocks[1].text,/未知版式里的正文也会安全回退/)
+ assert.equal(recRich.freeReview.cards[1].type,'note')
+ assert.match(recRich.freeReview.cards[1].text,/未知版式里的正文也会安全回退/)
  assert.equal(recCardOnly.freeReview,undefined,'card-only freeReview must be dropped without blocking standard report')
 
  // Simulate an old stored report with fixed coverDate & createdYearLocal -> re-export preserves original date & year
@@ -318,7 +318,7 @@ test('audit regression: ChatGPT HTML defaults to includeSelf=true (authorized I,
   ],
   freeReview:{
    title:'共享上下文自由复盘',
-   blocks:[{type:'prose',text:'SHARED_CONTEXT_PRIVATE_FREE_SENTINEL 含私密信息，不可进入公开模式。'}],
+   cards:[{type:'note',title:'共享观察',text:'SHARED_CONTEXT_PRIVATE_FREE_SENTINEL 含私密信息，不可进入公开模式。'}],
   },
  }
  const [saved]=rpc(call('save_review',mixed))
@@ -372,9 +372,6 @@ test('mneme pro: optional memory, aiLetter, and portraitTraits obey includeSelf 
     {id:'local-sc-1',kind:'spark',title:'SELF_PRIVATE_SCRAP',note:'Only for self-view.'},
    ],
   },
-  memoryEdits:{
-   notes:{t1:'PERSONAL_NOTE_PRIVATE'},
-  },
   aiLetter:{
    title:'LETTER_TITLE',
    salutation:'Partner,',
@@ -394,7 +391,6 @@ test('mneme pro: optional memory, aiLetter, and portraitTraits obey includeSelf 
  assert.ok(fullHtml.includes('MEM_THREAD_PUBLIC'))
  assert.ok(fullHtml.includes('MOOD_PRIVATE_SCRAP'))
  assert.ok(fullHtml.includes('SELF_PRIVATE_SCRAP'))
- assert.ok(fullHtml.includes('PERSONAL_NOTE_PRIVATE'))
  assert.ok(fullHtml.includes('id="domain-L"'))
  assert.ok(fullHtml.includes('LETTER_FULL_PRIVATE_BODY'))
  assert.ok(fullHtml.includes('id="domain-I-placards"'))
@@ -404,7 +400,7 @@ test('mneme pro: optional memory, aiLetter, and portraitTraits obey includeSelf 
  const [pubRes]=rpc(call('review_export',{id,format:'html',lang:'en',labels,images:[],includeSelf:false}))
  const pubHtml=readFileSync(join(exportDir,pubRes.structuredContent.files[0]),'utf8')
  assert.ok(pubHtml.includes('MEM_HEADLINE'))
- for(const leak of ['MOOD_PRIVATE_SCRAP','SELF_PRIVATE_SCRAP','PERSONAL_NOTE_PRIVATE','LETTER_FULL_PRIVATE_BODY','PLACARD_TITLE','I_SECRET']){
+ for(const leak of ['MOOD_PRIVATE_SCRAP','SELF_PRIVATE_SCRAP','LETTER_FULL_PRIVATE_BODY','PLACARD_TITLE','I_SECRET']){
   assert.ok(!pubHtml.includes(leak),'public HTML must exclude '+leak)
  }
 })

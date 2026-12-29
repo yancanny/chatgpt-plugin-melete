@@ -1,5 +1,9 @@
 # 更新履歴
 
+## 0.6.14 — 2026.12.30
+
+- `memoryEdits`・廃止カード（`modeMeter / dotMatrix / pills`）・旧 `blocks / profileCard / shareBlocks` 互換層を削除し、万華鏡 `cards` へ統一、`local-sc-` 非公開メモの除外を復元しました。
+- 9 言語 README・`ui.html`・プラグインマニフェストをプレリリース `0.6.14` へ更新しました。
 
 ## 0.6.13 — 2026.12.29
 

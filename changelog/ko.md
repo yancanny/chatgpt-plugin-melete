@@ -1,5 +1,9 @@
 # 변경 기록
 
+## 0.6.14 — 2026.12.30
+
+- `memoryEdits`, 구형 카드(`modeMeter / dotMatrix / pills`), 구 `blocks / profileCard / shareBlocks` 호환을 제거하고 만화경 `cards`로 통일했으며 `local-sc-` 비공개 조각 필터를 복원했습니다.
+- 9개 언어 README, `ui.html`, 플러그인 매니페스트를 프리릴리스 `0.6.14`로 갱신했습니다.
 
 ## 0.6.13 — 2026.12.29
 

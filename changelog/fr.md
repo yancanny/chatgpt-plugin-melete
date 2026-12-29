@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 0.6.14 — 2026.12.30
+
+- Suppression de `memoryEdits`, des types retirés (`modeMeter / dotMatrix / pills`) et de l’ancienne compatibilité `blocks / profileCard / shareBlocks`, unification sur les cartes kaléidoscope `cards` et restauration du filtre `local-sc-` à l’export public.
+- Mise à jour des 9 README, de `ui.html` et du manifeste vers la préversion `0.6.14`.
 
 ## 0.6.13 — 2026.12.29
 

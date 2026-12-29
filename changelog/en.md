@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.14 — 2026.12.30
+
+- Synced cross-repo slimming and privacy fix: removed `memoryEdits`, retired card types (`modeMeter / dotMatrix / pills`), and old `blocks / profileCard / shareBlocks` compatibility logic; updated 9-language prompts in `bridge.js`, `SKILL.md`, and public derivation in `export.mjs` to kaleidoscope `cards`, and restored `local-sc-` private scrap filtering on public exports.
+- Updated all 9 READMEs, `ui.html` changelog markers, and plugin metadata to pre-release `0.6.14`.
 
 ## 0.6.13 — 2026.12.29
 

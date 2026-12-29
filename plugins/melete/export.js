@@ -299,13 +299,10 @@
     const t=String(c.type||c.kind||'note').toLowerCase()
     if(t==='stamp'||t==='quote'){const q=cleanStr(c.text||c.quote,220);if(q)blocks.push({type:'quote',text:q,cite:cleanStr(c.date||c.cite,36),priority:pr})}
     else if(t==='mindmap'&&Array.isArray(c.nodes)&&c.nodes.length){blocks.push({type:'list',title:cleanStr(c.title||c.center,80),items:c.nodes.slice(0,6).map(n=>[cleanStr(n?.label,24),cleanStr(n?.detail,140)].filter(Boolean).join('：')).filter(Boolean),priority:pr})}
-    else if(t==='modemeter'&&Array.isArray(c.states)&&c.states.length===2){blocks.push({type:'pair',leftLabel:cleanStr(c.states[0].label,28),left:cleanStr(c.states[0].note||'',180)||(c.states[0].meters||[]).map(m=>cleanStr(m.label,24)+':'+cleanStr(m.valueLabel,16)).join(' · '),rightLabel:cleanStr(c.states[1].label,28),right:cleanStr(c.states[1].note||'',180)||(c.states[1].meters||[]).map(m=>cleanStr(m.label,24)+':'+cleanStr(m.valueLabel,16)).join(' · '),priority:pr})}
     else if(t==='minimock'&&c.before&&c.after){blocks.push({type:'pair',leftLabel:cleanStr(c.before.label,32),left:cleanStr(c.before.note||c.note||'',140),rightLabel:cleanStr(c.after.label,32),right:cleanStr(c.after.note||c.note||'',140),priority:pr})}
     else if(t==='flipcard'&&c.front&&c.back){blocks.push({type:'pair',leftLabel:cleanStr(c.front.label,28),left:cleanStr(c.front.text,180),rightLabel:cleanStr(c.back.label,28),right:cleanStr(c.back.text,180),priority:pr})}
     else if(t==='spectrum'&&Array.isArray(c.marks)&&c.marks.length){blocks.push({type:'list',title:cleanStr(c.title,80),items:c.marks.slice(0,5).map(m=>[cleanStr(m?.label,24),cleanStr(m?.detail,140)].filter(Boolean).join('：')).filter(Boolean),priority:pr})}
-    else if(t==='dotmatrix'&&Array.isArray(c.active)&&c.active.length){blocks.push({type:'list',title:cleanStr(c.title,80),items:c.active.slice(0,6).map(a=>[cleanStr(a?.label,28),cleanStr(a?.detail,140)].filter(Boolean).join('：')).filter(Boolean),priority:pr})}
     else if(t==='splitbar'&&c.left&&c.right){blocks.push({type:'pair',leftLabel:cleanStr(c.left.label,28),left:(c.left.items||[]).map(x=>cleanStr(x,28)).filter(Boolean).join(' · '),rightLabel:cleanStr(c.right.label,28),right:(c.right.items||[]).map(x=>cleanStr(x,28)).filter(Boolean).join(' · '),priority:pr})}
-    else if(t==='pills'&&Array.isArray(c.items)&&c.items.length){blocks.push({type:'list',title:cleanStr(c.title,80),items:c.items.slice(0,5).map(x=>cleanStr(typeof x==='string'?x:x?.text,140)).filter(Boolean),priority:pr})}
     else if(t==='timeline'&&Array.isArray(c.items)&&c.items.length){blocks.push({type:'timeline',title:cleanStr(c.title,80),items:c.items.slice(0,5).map(it=>({when:cleanStr(it?.when,28),text:[cleanStr(it?.label,40),cleanStr(it?.text,160)].filter(Boolean).join(' ')})).filter(it=>it.text),priority:pr})}
     else{const txt=cleanStr(c.text||c.caption||c.body,320);if(txt)blocks.push({type:'callout',label:cleanStr(c.title||c.kicker,60),text:txt,priority:pr})}
    }
@@ -320,21 +317,8 @@
   const chars=substantive.reduce((n,b)=>n+blockPlainText(b).length,0)
   const extraChars=(selfPortrait?.body?.length||0)+(memo?.body?.length||0)
   if((!substantive.length||chars<12)&&extraChars<12)return null
-  let shareBlocks=null
-  if(Array.isArray(raw.shareBlocks)&&raw.shareBlocks.length){
-   const sb=raw.shareBlocks.map(normBlock).filter(Boolean).slice(0,40)
-   const ss=sb.filter(b=>b.type!=='divider'&&b.type!=='heading')
-   if(ss.length&&ss.reduce((n,b)=>n+blockPlainText(b).length,0)>=12)shareBlocks=sb
-  }
-  let profileCard=null
-  const rc=raw.profileCard||raw.card
-  if(rc&&typeof rc==='object'&&!Array.isArray(rc)){
-   const heading=cleanStr(rc.heading||rc.title,100)
-   const items=(Array.isArray(rc.items)?rc.items:[]).map(it=>typeof it==='string'?{label:'',text:cleanStr(it,260)}:{label:cleanStr(it?.label||it?.key||'',48),text:cleanStr(it?.text||it?.value||'',260)}).filter(it=>it.text).slice(0,6)
-   if(items.length)profileCard={...(heading?{heading}:{}),items}
-  }
   const isKp=cards.length>0||Boolean(selfPortrait)||Boolean(memo)
-  return {...(title?{title}:{}),...(subtitle?{subtitle}:{}),...(isKp?{mode:'kaleidoscope',layout:['editorial','bento','masonry'].includes(raw.layout)?raw.layout:'editorial',cards}:{}),...(seed?{seed}:{}),...(directionPrompts.length?{directionPrompts}:{}),...(tasteRaw?{tasteProfile:tasteRaw}:{}),...(selfPortrait?{selfPortrait}:{}),...(memo?{memo}:{}),blocks,...(shareBlocks?{shareBlocks}:{}),...(profileCard?{profileCard}:{})}
+  return {...(title?{title}:{}),...(subtitle?{subtitle}:{}),...(isKp?{mode:'kaleidoscope',layout:['editorial','bento','masonry'].includes(raw.layout)?raw.layout:'editorial',cards}:{}),...(seed?{seed}:{}),...(directionPrompts.length?{directionPrompts}:{}),...(tasteRaw?{tasteProfile:tasteRaw}:{}),...(selfPortrait?{selfPortrait}:{}),...(memo?{memo}:{}),blocks}
  }
  function wLen(s){
   let w=0
@@ -351,7 +335,6 @@
   if(b.type==='list')return 90+wLen(b.title||'')+(b.items||[]).reduce((s,it)=>s+34+wLen(it),0)
   if(b.type==='pair')return 120+Math.max(wLen(b.left),wLen(b.right))*1.65
   if(b.type==='timeline')return 95+wLen(b.title||'')+(b.items||[]).reduce((s,it)=>s+44+wLen(it.when||'')+wLen(it.text||''),0)
-  if(b.type==='profileCard')return 120+(b.items||[]).reduce((s,it)=>s+48+wLen(it.label||'')+wLen(it.text||''),0)
   return 60
  }
  function splitLongText(text,maxW){
@@ -440,21 +423,11 @@
    if(cur.length)out.push(cur)
    return out.filter(p=>p.some(b=>b.type!=='divider'))
   }
-  const card=fr.profileCard?{type:'profileCard',...fr.profileCard,items:fr.profileCard.items.map(it=>({...it}))}:null
-  let pages=pack(expand(fr.blocks,card))
-  if(pages.length>maxPages&&fr.shareBlocks&&fr.shareBlocks.length){
-   const swc=pack(expand(fr.shareBlocks,card))
-   if(swc.length<=maxPages)pages=swc
-   else{
-    const so=pack(expand(fr.shareBlocks,null))
-    pages=so.length<=maxPages?so:swc
-   }
-  }
+  let pages=pack(expand(fr.blocks,null))
   if(pages.length>maxPages){
-   const src=fr.shareBlocks&&fr.shareBlocks.length?fr.shareBlocks:fr.blocks
+   const src=fr.blocks
    const cands=[]
    for(const b of src)for(const sb of splitLongProse(b,pageBudget-40))cands.push({b:sb,orig:cands.length,prio:sb.priority??2})
-   if(card)cands.push({b:card,orig:cands.length,prio:3})
    const order=cands.filter(c=>c.b.type!=='divider'&&c.b.type!=='heading').sort((a,b)=>(a.prio-b.prio)||(a.orig-b.orig))
    const sel=new Set()
    const build=s=>cleanSeq(cands.filter(c=>c.b.type==='heading'||c.b.type==='divider'||s.has(c.orig)).map(c=>c.b))
@@ -628,19 +601,6 @@
        y+=8
       }
       y+=14;continue
-     }
-     if(b.type==='profileCard'){
-      const top=y+6
-      y=top+22
-      pushText(b.heading||labels.cardHeading,FONT_H3,36,52,'#274963',26)
-      for(const it of (b.items||[])){
-       const line=it.label?(it.label+'：'+it.text):it.text
-       pushText(line,FONT_BODY,33,50,'#2d3741',26)
-       y+=8
-      }
-      y+=14
-      leaf.unshift({box:true,x:88,y:top,w:904,h:y-top,fill:'#fffdf7',stroke:'#d4c6b0'})
-      y+=20
      }
     }
     if(pi===freePages.length-1&&y+40<MAX_Y){
