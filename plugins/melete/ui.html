@@ -2107,7 +2107,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '取消',
       clearDone: '已清空本插件记录。',
       settingsChangelog: '更新日志',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "离线 HTML 可显示记忆空间、AI 的信和自画像展签。来信中的线稿礼物随浅深主题清晰显示，分享长图每组最多九页。",
@@ -2229,7 +2229,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancel',
       clearDone: 'Plugin records cleared.',
       settingsChangelog: 'Changelog',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "Offline HTML can show Memory Space, a Letter from AI, and Self-portrait placards. Outline gifts follow the light or dark theme, and share-image sets run to nine pages.",
@@ -2351,7 +2351,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'キャンセル',
       clearDone: 'プラグイン記録を消去しました。',
       settingsChangelog: '更新履歴',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "オフライン HTML で記憶の空間、AI からの手紙、自画像の展示ラベルを表示できます。贈り物の線画は明暗両モードに対応し、共有画像は最大9ページです。",
@@ -2473,7 +2473,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: '취소',
       clearDone: '플러그인 기록을 모두 지웠습니다.',
       settingsChangelog: '변경 기록',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "오프라인 HTML에서 기억 공간, AI의 편지, 자화상 전시 문구를 볼 수 있습니다. 선물 그림은 밝고 어두운 모드에서 모두 보이며 공유 이미지는 최대 9페이지입니다.",
@@ -2595,7 +2595,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros del plugin borrados.',
       settingsChangelog: 'Registro de cambios',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "El HTML sin conexión puede incluir el Espacio de memoria, la carta de la IA y las cartelas del autorretrato. Los regalos se ven con ambos temas y cada serie de imágenes tiene hasta nueve páginas.",
@@ -2717,7 +2717,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Annuler',
       clearDone: 'Données du plugin effacées.',
       settingsChangelog: 'Journal des changements',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "Le HTML hors ligne peut réunir l’Espace mémoire, la lettre de l’IA et les cartels de l’autoportrait. Les cadeaux restent lisibles dans les deux thèmes et les séries d’images comptent jusqu’à neuf pages.",
@@ -2839,7 +2839,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Abbrechen',
       clearDone: 'Plugin-Aufzeichnungen gelöscht.',
       settingsChangelog: 'Änderungsprotokoll',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "Offline-HTML kann den Erinnerungsraum, den KI-Brief und Schilder zum Selbstporträt zeigen. Gezeichnete Geschenke bleiben in hellen und dunklen Designs sichtbar. Bildserien umfassen bis zu neun Seiten.",
@@ -2961,7 +2961,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Отмена',
       clearDone: 'Записи плагина очищены.',
       settingsChangelog: 'История изменений',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "В офлайн-HTML можно включить пространство памяти, письмо ИИ и подписи к автопортрету. Подарки видны в обеих темах, а в наборе изображений — до девяти страниц.",
@@ -3083,7 +3083,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
       cancelBtn: 'Cancelar',
       clearDone: 'Registros do plugin limpos.',
       settingsChangelog: 'Registro de alterações',
-      changelogVer: '0.6.14',
+      changelogVer: '0.6.15',
       changelogDate: '2026-12-29',
       changelogItems: [
         "O HTML offline pode mostrar Espaço de memória, carta da IA e legendas do autorretrato. Os presentes ficam visíveis nos dois temas e cada série de imagens tem até nove páginas.",
@@ -4212,7 +4212,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
         }
         if (state.kpFilter === 'all' && freeObj.tasteProfile && Array.isArray(freeObj.tasteProfile.items) && freeObj.tasteProfile.items.length) {
           kpRoot.push(el('aside', { className: 'mel-kp-taste', 'data-melete-taste': 'true' }, [
-            el('div', { className: 'mel-kp-kicker', text: fl.tasteKicker || (isZhUi ? '这一段里的你 · 先说底色' : fl.cardHeading) }),
+            el('div', { className: 'mel-kp-kicker', text: fl.tasteKicker || (isZhUi ? '整体印象' : fl.cardHeading) }),
             el('h4', { className: 'mel-kp-title', text: freeObj.tasteProfile.heading || fl.tasteHeading || (isZhUi ? '品味、喜好和怎么拍板' : fl.tab) }),
             el('div', { className: 'mel-kp-taste-grid' }, freeObj.tasteProfile.items.map(function (it) {
               var cs = [];

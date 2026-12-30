@@ -4,7 +4,7 @@
 
 **Melete** vous aide à faire le point sur un extrait de conversation explicitement choisi selon quatre domaines (**Vous → IA**, **IA → Vous**, **Avec le monde**, **Vous-même**), puis à retenir une petite expérience vérifiable.
 
-> **Melete 2026.12.30 · Mneme Pro · 0.6.14 · Aperçu de développement**
+> **Melete 2026.12.31 · Mneme Pro · 0.6.15 · Aperçu de développement**
 
 ## Cibles et état des vérifications
 
@@ -17,14 +17,14 @@ Cible **ChatGPT Desktop (Work)** et **Codex** via `.agents/plugins/marketplace.j
 
 - **Node.js** (v22+ recommandé ; vérifié sur Node.js 24). Zéro dépendance d’exécution.
 
-**Codex CLI · aperçu depuis le tag `v0.6.14`**
+**Codex CLI · aperçu depuis le tag `v0.6.15`**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.14
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.15
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.14.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.15.html`
 
 ## Utilisation, stockage local et désinstallation
 

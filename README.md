@@ -4,7 +4,7 @@
 
 **Melete** helps you look back at how you and AI worked together on a selected piece of conversation—separating what you steered, how the AI behaved, what reached the outside world, and what you noticed about yourself—and pick one concrete small experiment for next time.
 
-> **Melete 2026.12.30 · Mneme Pro · 0.6.14 · Development preview**
+> **Melete 2026.12.31 · Mneme Pro · 0.6.15 · Development preview**
 
 ## Target Surfaces & Verification Status
 
@@ -21,14 +21,14 @@ Target desktop surfaces: **ChatGPT Desktop (Work)** and **Codex**, packaged as a
 
 - **Node.js** (v22 or later recommended; verified on Node.js 24).
 
-**Codex CLI · preview from the `v0.6.14` tag**
+**Codex CLI · preview from the `v0.6.15` tag**
 
 ```sh
-codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.14
+codex plugin marketplace add yancanny/chatgpt-plugin-melete --ref v0.6.15
 codex plugin add melete@melete-desktop
 ```
 
-`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.14.html`
+`Open Melete Review` · `open_melete` · `ui://melete/review-0.6.15.html`
 
 ## First Use & Material Selection
 

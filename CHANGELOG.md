@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.15 — 2026.12.31
+
+### 中文
+
+- 同步 `portrait-traits.js`、`free-review.mjs` 与 `ui.html` 平实文案：更新九语自画像槽位名与提示词（正向引导、无冗余签语标签）及自由复盘小标题（`整体印象` / `执笔 AI 自述` / `留给以后的话`）。
+
+### English
+
+- Synced plain-language updates across `portrait-traits.js`, `free-review.mjs`, and `ui.html`: refreshed 9-language self-portrait placard slots and positive-only prompt guidance, plus Free Review headings (`Overall impression`, `Writer AI note`, `Notes for later`).
+
 ## 0.6.14 — 2026.12.30
 
 ### 中文
